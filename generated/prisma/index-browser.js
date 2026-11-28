@@ -553,6 +553,18 @@ exports.Prisma.PushSubscriptionScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.AIAssistantScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  displayName: 'displayName',
+  roleTitle: 'roleTitle',
+  systemPrompt: 'systemPrompt',
+  model: 'model',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.OrderScalarFieldEnum = {
   id: 'id',
   orderNumber: 'orderNumber',
@@ -996,6 +1008,7 @@ exports.Prisma.ModelName = {
   ChatParticipant: 'ChatParticipant',
   ChatMessage: 'ChatMessage',
   PushSubscription: 'PushSubscription',
+  AIAssistant: 'AIAssistant',
   Order: 'Order',
   Expense: 'Expense',
   shipping: 'shipping',

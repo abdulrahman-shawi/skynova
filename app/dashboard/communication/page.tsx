@@ -20,6 +20,7 @@ import {
   sendChatMessage,
   uploadChatAttachment,
 } from "@/server/chat";
+import { requestAIReply } from "@/server/ai";
 import {
   Bell,
   BellOff,
@@ -52,6 +53,7 @@ type Conversation = {
   unreadCount: number;
   lastMessageAt: string;
   peer?: { avatar?: string | null } | null;
+  peerIsAI?: boolean;
   lastMessage?: {
     type: string;
     content: string;
@@ -177,6 +179,7 @@ export default function CommunicationHubPage() {
   const [draft, setDraft] = React.useState("");
   const [pendingFile, setPendingFile] = React.useState<File | null>(null);
   const [sending, setSending] = React.useState(false);
+  const [aiTyping, setAiTyping] = React.useState(false);
 
   const [isDirectOpen, setIsDirectOpen] = React.useState(false);
   const [directTarget, setDirectTarget] = React.useState<string>("");
@@ -361,7 +364,7 @@ export default function CommunicationHubPage() {
 
   React.useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, loadingMessages]);
+  }, [messages, loadingMessages, aiTyping]);
 
   // استطلاع الإشعارات الفورية
   React.useEffect(() => {
@@ -553,6 +556,44 @@ export default function CommunicationHubPage() {
           )
           .sort((a, b) => new Date(b.lastMessageAt).getTime() - new Date(a.lastMessageAt).getTime())
       );
+      // إذا كانت المحادثة مع موظف افتراضي (AI) → اطلب ردّه فوراً
+      const activeConv = conversationsRef.current.find((c) => c.id === activeId);
+      if (activeConv?.peerIsAI) {
+        setAiTyping(true);
+        try {
+          const aiRes = await requestAIReply(activeId);
+          if (aiRes.success && aiRes.data) {
+            const aiMessage = aiRes.data as ChatMessageItem;
+            setMessages((prev) => {
+              if (prev.some((m) => m.id === aiMessage.id)) return prev;
+              return [...prev, aiMessage];
+            });
+            setConversations((prev) =>
+              prev
+                .map((c) =>
+                  c.id === activeId
+                    ? {
+                        ...c,
+                        lastMessageAt: aiMessage.createdAt,
+                        lastMessage: {
+                          type: aiMessage.type,
+                          content: aiMessage.content,
+                          fileName: aiMessage.fileName,
+                          senderName: activeConv.title,
+                          createdAt: aiMessage.createdAt,
+                        },
+                      }
+                    : c
+                )
+                .sort((a, b) => new Date(b.lastMessageAt).getTime() - new Date(a.lastMessageAt).getTime())
+            );
+          } else if (!aiRes.success) {
+            toast.error(String(aiRes.error || "تعذر الحصول على رد من الموظف الافتراضي"));
+          }
+        } finally {
+          setAiTyping(false);
+        }
+      }
     } catch (error: any) {
       toast.error(error?.message || "حدث خطأ أثناء الإرسال");
     } finally {
@@ -618,7 +659,11 @@ export default function CommunicationHubPage() {
 
   const contactOptions = contacts.map((contact) => ({
     value: String(contact.id),
-    label: contact.jobTitle ? `${contact.username} (${contact.jobTitle})` : contact.username,
+    label: contact.isAI
+      ? `${contact.username} — ${contact.jobTitle || "موظف افتراضي"} (AI)`
+      : contact.jobTitle
+        ? `${contact.username} (${contact.jobTitle})`
+        : contact.username,
   }));
 
   if (!canView) {
@@ -710,6 +755,11 @@ export default function CommunicationHubPage() {
                       <span className="font-bold text-sm text-slate-800 dark:text-slate-100 truncate">
                         {conversation.title}
                       </span>
+                      {conversation.peerIsAI && (
+                        <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-black bg-violet-100 text-violet-700 dark:bg-violet-900/30 dark:text-violet-300 shrink-0">
+                          AI
+                        </span>
+                      )}
                       <span className="text-[10px] text-slate-400 shrink-0">
                         {formatLastMessageAt(conversation.lastMessageAt)}
                       </span>
@@ -754,7 +804,14 @@ export default function CommunicationHubPage() {
                   </button>
                   <Avatar name={activeConversation.title} url={activeConversation.peer?.avatar} />
                   <div className="min-w-0">
-                    <h2 className="font-bold text-slate-800 dark:text-slate-100 truncate">{activeConversation.title}</h2>
+                    <h2 className="font-bold text-slate-800 dark:text-slate-100 truncate flex items-center gap-2">
+                      {activeConversation.title}
+                      {activeConversation.peerIsAI && (
+                        <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-black bg-violet-100 text-violet-700 dark:bg-violet-900/30 dark:text-violet-300 shrink-0">
+                          AI
+                        </span>
+                      )}
+                    </h2>
                     <p className="text-xs text-slate-400 truncate">{activeConversation.subtitle}</p>
                   </div>
                 </div>
@@ -830,6 +887,14 @@ export default function CommunicationHubPage() {
                       </div>
                     );
                   })
+                )}
+                {aiTyping && (
+                  <div className="flex items-start">
+                    <div className="bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-2xl rounded-br-sm px-4 py-2 text-sm text-slate-500 dark:text-slate-400 flex items-center gap-2">
+                      <Loader2 className="animate-spin" size={14} />
+                      {activeConversation.title} يكتب الآن...
+                    </div>
+                  </div>
                 )}
                 <div ref={messagesEndRef} />
               </div>

@@ -55,6 +55,7 @@ function canCreateGroup(user: any) {
 // المستخدمون المؤهلون للمشاركة في التواصل الداخلي
 function isChatEligibleUser(user: any) {
     if (!user || user.accountType === "AFFILIATE") return false;
+    if (user?.aiAssistant?.isActive) return true; // الموظفون الافتراضيون مؤهلون دائماً
     return isAdmin(user) || hasPermission(user, "viewMessages");
 }
 
@@ -91,7 +92,9 @@ async function buildConversationSummary(conversation: any, myUserId: string) {
     if (conversation.type === CHAT_DIRECT) {
         peer = conversation.participants?.find((p: any) => p.userId !== myUserId)?.user || null;
         title = peer?.username || "مستخدم محذوف";
-        subtitle = peer?.jobTitle || (peer?.accountType === "MANAGER" ? "مدير" : peer?.accountType === "ADMIN" ? "مدير النظام" : "موظف");
+        subtitle = peer?.aiAssistant?.roleTitle
+            || peer?.jobTitle
+            || (peer?.accountType === "MANAGER" ? "مدير" : peer?.accountType === "ADMIN" ? "مدير النظام" : "موظف");
     } else {
         subtitle = subtitle
             ? `${subtitle} • ${conversation.participants?.length || 0} أعضاء`
@@ -104,6 +107,7 @@ async function buildConversationSummary(conversation: any, myUserId: string) {
         title,
         subtitle,
         peer,
+        peerIsAI: Boolean(peer?.aiAssistant?.isActive),
         department: conversation.department || null,
         isGroup: conversation.type === CHAT_GROUP,
         memberCount: conversation.participants?.length || 0,
@@ -133,7 +137,16 @@ export async function getChatBootstrap() {
             where: { participants: { some: { userId: currentUser.id } } },
             orderBy: { lastMessageAt: 'desc' },
             include: {
-                participants: { include: { user: { select: userSelect } } },
+                participants: {
+                    include: {
+                        user: {
+                            select: {
+                                ...userSelect,
+                                aiAssistant: { select: { isActive: true, displayName: true, roleTitle: true } },
+                            },
+                        },
+                    },
+                },
                 messages: {
                     orderBy: { createdAt: 'desc' },
                     take: 1,
@@ -147,7 +160,11 @@ export async function getChatBootstrap() {
         );
 
         const allUsers = await prisma.user.findMany({
-            select: { ...userSelect, permission: true },
+            select: {
+                ...userSelect,
+                permission: true,
+                aiAssistant: { select: { isActive: true, displayName: true, roleTitle: true } },
+            },
             orderBy: { username: 'asc' },
         });
 
@@ -157,8 +174,9 @@ export async function getChatBootstrap() {
                 id: user.id,
                 username: user.username,
                 avatar: user.avatar,
-                jobTitle: user.jobTitle,
+                jobTitle: user.aiAssistant?.isActive ? user.aiAssistant.roleTitle : user.jobTitle,
                 accountType: user.accountType,
+                isAI: Boolean(user.aiAssistant?.isActive),
             }));
 
         return {
