@@ -65,7 +65,11 @@ const EXTENDED = [
   },
 ];
 
-const targets = process.argv.includes('--all') ? [...TRIAL, ...EXTENDED] : TRIAL;
+const onlyArg = (process.argv.find((a) => a.startsWith('--only=')) || '').split('=')[1];
+const all = [...TRIAL, ...EXTENDED];
+const targets = onlyArg
+  ? all.filter((a) => a.email.toLowerCase().startsWith(onlyArg.toLowerCase()))
+  : process.argv.includes('--all') ? all : TRIAL;
 
 const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
 await client.connect();

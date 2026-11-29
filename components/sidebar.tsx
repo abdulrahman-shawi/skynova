@@ -17,7 +17,8 @@ import {
   BadgePercent,
   Ticket,
   ChevronDown,
-  MessagesSquare
+  MessagesSquare,
+  Bot
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -219,6 +220,8 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }: { isCollapsed: boolean;
         { icon: Users, label: "المستخدمين", href: "/dashboard/users" },
         (user && hasAnyPermission(user, ["viewPermissions", "addPermissions", "editPermissions", "deletePermissions"])) &&
         { icon: RollerCoasterIcon, label: "الأدوار", href: "/dashboard/permissions" },
+        (user && isAdmin(user)) &&
+        { icon: Bot, label: "الوكلاء الافتراضيون", href: "/dashboard/ai-agents" },
       ].filter(Boolean) as MenuItem[],
     },
     {
