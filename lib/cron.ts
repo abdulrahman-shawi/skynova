@@ -1,6 +1,11 @@
 import "server-only";
 import cron from "node-cron";
 import { prisma } from "@/lib/prisma";
+import {
+  checkDelayedShippingOrders,
+  sendDailyReportQuestions,
+  sendOwnerDailySummary,
+} from "@/lib/ai-proactive";
 
 declare global {
   // eslint-disable-next-line no-var
@@ -26,4 +31,33 @@ if (!global.__monthlyTargetCronStarted) {
       timezone: "UTC",
     }
   );
+
+  // ─── مهام الموظف الرقمي (محمد) — التوقيت المحلي للخادم ───
+
+  // 17:30 من السبت إلى الخميس: سؤال التقرير اليومي لموظفي المبيعات (الجمعة عطلة)
+  cron.schedule("30 17 * * 6,0,1,2,3,4", async () => {
+    try {
+      await sendDailyReportQuestions();
+    } catch (error) {
+      console.error("AI daily report questions failed:", error);
+    }
+  });
+
+  // كل ساعة: فحص الطلبات المتأخرة بالشحن (+3 أيام)
+  cron.schedule("0 * * * *", async () => {
+    try {
+      await checkDelayedShippingOrders();
+    } catch (error) {
+      console.error("AI delayed orders check failed:", error);
+    }
+  });
+
+  // 18:30 من السبت إلى الخميس: الملخص اليومي للمالك
+  cron.schedule("30 18 * * 6,0,1,2,3,4", async () => {
+    try {
+      await sendOwnerDailySummary();
+    } catch (error) {
+      console.error("AI owner daily summary failed:", error);
+    }
+  });
 }

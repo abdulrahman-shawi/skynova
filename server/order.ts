@@ -2,6 +2,7 @@
 
 import { decrypt } from "@/lib/auth";
 import { calculateAffiliateCommissionAmount } from "@/lib/affiliate";
+import { askOrderCancelReason } from "@/lib/ai-proactive";
 import { prisma } from "@/lib/prisma"
 import { cookies } from "next/headers";
 import { createFatihShipment, createBabelExpressShipment } from "@/server/shipping";
@@ -1504,6 +1505,12 @@ export async function updateStaus(status:any , id:any, cancelReason?: string | n
 
             return nextOrder;
         });
+
+        // الموظف الرقمي: سؤال صاحب الطلب عن سبب الإلغاء/الإرجاع (دون إبطاء الاستجابة)
+        const normalizedNextStatus = String(status || "").trim();
+        if (["تم الغاء الطلب", "تم إلغاء الطلب", "فشل التسليم مرتجع"].includes(normalizedNextStatus)) {
+            void askOrderCancelReason(Number(id), normalizedNextStatus);
+        }
 
         return {success :true , data:updatedStatus}
     } catch (error: any) {

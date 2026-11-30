@@ -168,6 +168,8 @@ model User {
   chatMessages              ChatMessage[]
   pushSubscriptions         PushSubscription[]
   aiAssistant               AIAssistant?
+  aiPendingInfo             AIPendingInfo[]      @relation("AIPendingInfoEmployee")
+  aiEscalations             AIEscalation[]       @relation("AIEscalationEmployee")
 }
 
 // ============================================
@@ -851,6 +853,56 @@ model AIAssistant {
   updatedAt    DateTime @updatedAt
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// معلومات يجمعها الموظف الرقمي من الموظفين — بانتظار موافقة الإدارة (لا تعدّل الطلبات)
+model AIPendingInfo {
+  id         String   @id @default(uuid())
+  employeeId String
+  orderId    Int?
+  type       String // CANCEL_REASON | RETURN_REASON | MISSING_INFO | OTHER
+  text       String   @db.Text
+  status     String   @default("PENDING") // PENDING | APPROVED | REJECTED
+  createdAt  DateTime @default(now())
+
+  employee User @relation("AIPendingInfoEmployee", fields: [employeeId], references: [id], onDelete: Cascade)
+
+  @@index([employeeId])
+  @@index([status])
+}
+
+// تحويلات الموظف الرقمي إلى المالك/الإدارة
+model AIEscalation {
+  id         String   @id @default(uuid())
+  employeeId String
+  reason     String
+  summary    String   @db.Text
+  status     String   @default("OPEN") // OPEN | RESOLVED
+  createdAt  DateTime @default(now())
+
+  employee User @relation("AIEscalationEmployee", fields: [employeeId], references: [id], onDelete: Cascade)
+
+  @@index([status])
+}
+
+// سجل استدعاءات Claude: الأدوات، التوكنز، التكلفة، المدة، الأخطاء (لا يُسجل المفتاح أبداً)
+model AILog {
+  id             String   @id @default(uuid())
+  assistantId    String?
+  employeeId     String?
+  conversationId String?
+  model          String?
+  toolsUsed      String? // JSON array لأسماء الأدوات
+  inputTokens    Int      @default(0)
+  outputTokens   Int      @default(0)
+  costUSD        Float    @default(0)
+  durationMs     Int      @default(0)
+  success        Boolean  @default(true)
+  error          String?  @db.Text
+  createdAt      DateTime @default(now())
+
+  @@index([employeeId, createdAt])
+  @@index([createdAt])
 }
 
 // ============================================

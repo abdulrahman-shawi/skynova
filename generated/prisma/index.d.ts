@@ -154,6 +154,21 @@ export type PushSubscription = $Result.DefaultSelection<Prisma.$PushSubscription
  */
 export type AIAssistant = $Result.DefaultSelection<Prisma.$AIAssistantPayload>
 /**
+ * Model AIPendingInfo
+ * 
+ */
+export type AIPendingInfo = $Result.DefaultSelection<Prisma.$AIPendingInfoPayload>
+/**
+ * Model AIEscalation
+ * 
+ */
+export type AIEscalation = $Result.DefaultSelection<Prisma.$AIEscalationPayload>
+/**
+ * Model AILog
+ * 
+ */
+export type AILog = $Result.DefaultSelection<Prisma.$AILogPayload>
+/**
  * Model Order
  * 
  */
@@ -877,6 +892,36 @@ export class PrismaClient<
   get aIAssistant(): Prisma.AIAssistantDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.aIPendingInfo`: Exposes CRUD operations for the **AIPendingInfo** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AIPendingInfos
+    * const aIPendingInfos = await prisma.aIPendingInfo.findMany()
+    * ```
+    */
+  get aIPendingInfo(): Prisma.AIPendingInfoDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.aIEscalation`: Exposes CRUD operations for the **AIEscalation** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AIEscalations
+    * const aIEscalations = await prisma.aIEscalation.findMany()
+    * ```
+    */
+  get aIEscalation(): Prisma.AIEscalationDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.aILog`: Exposes CRUD operations for the **AILog** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AILogs
+    * const aILogs = await prisma.aILog.findMany()
+    * ```
+    */
+  get aILog(): Prisma.AILogDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.order`: Exposes CRUD operations for the **Order** model.
     * Example usage:
     * ```ts
@@ -1547,6 +1592,9 @@ export namespace Prisma {
     ChatMessage: 'ChatMessage',
     PushSubscription: 'PushSubscription',
     AIAssistant: 'AIAssistant',
+    AIPendingInfo: 'AIPendingInfo',
+    AIEscalation: 'AIEscalation',
+    AILog: 'AILog',
     Order: 'Order',
     Expense: 'Expense',
     shipping: 'shipping',
@@ -1583,7 +1631,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "permission" | "category" | "product" | "adPageVisit" | "productLandingPage" | "review" | "warehouse" | "productStock" | "stockMovement" | "userTarget" | "userActivityTarget" | "targetProduct" | "productImage" | "customer" | "wholesaleCustomer" | "productWholesalePriceTier" | "wholesaleOrder" | "wholesaleOrderItem" | "wholesaleVisit" | "warranty" | "wholesaleWarranty" | "message" | "chatConversation" | "chatParticipant" | "chatMessage" | "pushSubscription" | "aIAssistant" | "order" | "expense" | "shipping" | "orderItem" | "trakingCompany" | "generalSetting" | "employeeSalaryAdjustment" | "employeeMonthlyNote" | "page" | "heroSlide" | "affiliateLink" | "offer" | "offerDiscount" | "commission" | "affiliateWalletTransfer" | "coupon" | "whatsAppConversation" | "whatsAppMessage" | "orderStatusLog" | "purchaseInvoice" | "purchaseInvoiceItem"
+      modelProps: "user" | "permission" | "category" | "product" | "adPageVisit" | "productLandingPage" | "review" | "warehouse" | "productStock" | "stockMovement" | "userTarget" | "userActivityTarget" | "targetProduct" | "productImage" | "customer" | "wholesaleCustomer" | "productWholesalePriceTier" | "wholesaleOrder" | "wholesaleOrderItem" | "wholesaleVisit" | "warranty" | "wholesaleWarranty" | "message" | "chatConversation" | "chatParticipant" | "chatMessage" | "pushSubscription" | "aIAssistant" | "aIPendingInfo" | "aIEscalation" | "aILog" | "order" | "expense" | "shipping" | "orderItem" | "trakingCompany" | "generalSetting" | "employeeSalaryAdjustment" | "employeeMonthlyNote" | "page" | "heroSlide" | "affiliateLink" | "offer" | "offerDiscount" | "commission" | "affiliateWalletTransfer" | "coupon" | "whatsAppConversation" | "whatsAppMessage" | "orderStatusLog" | "purchaseInvoice" | "purchaseInvoiceItem"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -3659,6 +3707,228 @@ export namespace Prisma {
           }
         }
       }
+      AIPendingInfo: {
+        payload: Prisma.$AIPendingInfoPayload<ExtArgs>
+        fields: Prisma.AIPendingInfoFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AIPendingInfoFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AIPendingInfoPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AIPendingInfoFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AIPendingInfoPayload>
+          }
+          findFirst: {
+            args: Prisma.AIPendingInfoFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AIPendingInfoPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AIPendingInfoFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AIPendingInfoPayload>
+          }
+          findMany: {
+            args: Prisma.AIPendingInfoFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AIPendingInfoPayload>[]
+          }
+          create: {
+            args: Prisma.AIPendingInfoCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AIPendingInfoPayload>
+          }
+          createMany: {
+            args: Prisma.AIPendingInfoCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AIPendingInfoCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AIPendingInfoPayload>[]
+          }
+          delete: {
+            args: Prisma.AIPendingInfoDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AIPendingInfoPayload>
+          }
+          update: {
+            args: Prisma.AIPendingInfoUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AIPendingInfoPayload>
+          }
+          deleteMany: {
+            args: Prisma.AIPendingInfoDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AIPendingInfoUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AIPendingInfoUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AIPendingInfoPayload>[]
+          }
+          upsert: {
+            args: Prisma.AIPendingInfoUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AIPendingInfoPayload>
+          }
+          aggregate: {
+            args: Prisma.AIPendingInfoAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAIPendingInfo>
+          }
+          groupBy: {
+            args: Prisma.AIPendingInfoGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AIPendingInfoGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AIPendingInfoCountArgs<ExtArgs>
+            result: $Utils.Optional<AIPendingInfoCountAggregateOutputType> | number
+          }
+        }
+      }
+      AIEscalation: {
+        payload: Prisma.$AIEscalationPayload<ExtArgs>
+        fields: Prisma.AIEscalationFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AIEscalationFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AIEscalationPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AIEscalationFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AIEscalationPayload>
+          }
+          findFirst: {
+            args: Prisma.AIEscalationFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AIEscalationPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AIEscalationFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AIEscalationPayload>
+          }
+          findMany: {
+            args: Prisma.AIEscalationFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AIEscalationPayload>[]
+          }
+          create: {
+            args: Prisma.AIEscalationCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AIEscalationPayload>
+          }
+          createMany: {
+            args: Prisma.AIEscalationCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AIEscalationCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AIEscalationPayload>[]
+          }
+          delete: {
+            args: Prisma.AIEscalationDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AIEscalationPayload>
+          }
+          update: {
+            args: Prisma.AIEscalationUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AIEscalationPayload>
+          }
+          deleteMany: {
+            args: Prisma.AIEscalationDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AIEscalationUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AIEscalationUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AIEscalationPayload>[]
+          }
+          upsert: {
+            args: Prisma.AIEscalationUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AIEscalationPayload>
+          }
+          aggregate: {
+            args: Prisma.AIEscalationAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAIEscalation>
+          }
+          groupBy: {
+            args: Prisma.AIEscalationGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AIEscalationGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AIEscalationCountArgs<ExtArgs>
+            result: $Utils.Optional<AIEscalationCountAggregateOutputType> | number
+          }
+        }
+      }
+      AILog: {
+        payload: Prisma.$AILogPayload<ExtArgs>
+        fields: Prisma.AILogFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AILogFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AILogPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AILogFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AILogPayload>
+          }
+          findFirst: {
+            args: Prisma.AILogFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AILogPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AILogFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AILogPayload>
+          }
+          findMany: {
+            args: Prisma.AILogFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AILogPayload>[]
+          }
+          create: {
+            args: Prisma.AILogCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AILogPayload>
+          }
+          createMany: {
+            args: Prisma.AILogCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AILogCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AILogPayload>[]
+          }
+          delete: {
+            args: Prisma.AILogDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AILogPayload>
+          }
+          update: {
+            args: Prisma.AILogUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AILogPayload>
+          }
+          deleteMany: {
+            args: Prisma.AILogDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AILogUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AILogUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AILogPayload>[]
+          }
+          upsert: {
+            args: Prisma.AILogUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AILogPayload>
+          }
+          aggregate: {
+            args: Prisma.AILogAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAILog>
+          }
+          groupBy: {
+            args: Prisma.AILogGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AILogGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AILogCountArgs<ExtArgs>
+            result: $Utils.Optional<AILogCountAggregateOutputType> | number
+          }
+        }
+      }
       Order: {
         payload: Prisma.$OrderPayload<ExtArgs>
         fields: Prisma.OrderFieldRefs
@@ -5349,6 +5619,9 @@ export namespace Prisma {
     chatMessage?: ChatMessageOmit
     pushSubscription?: PushSubscriptionOmit
     aIAssistant?: AIAssistantOmit
+    aIPendingInfo?: AIPendingInfoOmit
+    aIEscalation?: AIEscalationOmit
+    aILog?: AILogOmit
     order?: OrderOmit
     expense?: ExpenseOmit
     shipping?: shippingOmit
@@ -5472,6 +5745,8 @@ export namespace Prisma {
     chatParticipations: number
     chatMessages: number
     pushSubscriptions: number
+    aiPendingInfo: number
+    aiEscalations: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5497,6 +5772,8 @@ export namespace Prisma {
     chatParticipations?: boolean | UserCountOutputTypeCountChatParticipationsArgs
     chatMessages?: boolean | UserCountOutputTypeCountChatMessagesArgs
     pushSubscriptions?: boolean | UserCountOutputTypeCountPushSubscriptionsArgs
+    aiPendingInfo?: boolean | UserCountOutputTypeCountAiPendingInfoArgs
+    aiEscalations?: boolean | UserCountOutputTypeCountAiEscalationsArgs
   }
 
   // Custom InputTypes
@@ -5662,6 +5939,20 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountPushSubscriptionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: PushSubscriptionWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountAiPendingInfoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AIPendingInfoWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountAiEscalationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AIEscalationWhereInput
   }
 
 
@@ -6827,6 +7118,8 @@ export namespace Prisma {
     chatMessages?: boolean | User$chatMessagesArgs<ExtArgs>
     pushSubscriptions?: boolean | User$pushSubscriptionsArgs<ExtArgs>
     aiAssistant?: boolean | User$aiAssistantArgs<ExtArgs>
+    aiPendingInfo?: boolean | User$aiPendingInfoArgs<ExtArgs>
+    aiEscalations?: boolean | User$aiEscalationsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -6930,6 +7223,8 @@ export namespace Prisma {
     chatMessages?: boolean | User$chatMessagesArgs<ExtArgs>
     pushSubscriptions?: boolean | User$pushSubscriptionsArgs<ExtArgs>
     aiAssistant?: boolean | User$aiAssistantArgs<ExtArgs>
+    aiPendingInfo?: boolean | User$aiPendingInfoArgs<ExtArgs>
+    aiEscalations?: boolean | User$aiEscalationsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -6969,6 +7264,8 @@ export namespace Prisma {
       chatMessages: Prisma.$ChatMessagePayload<ExtArgs>[]
       pushSubscriptions: Prisma.$PushSubscriptionPayload<ExtArgs>[]
       aiAssistant: Prisma.$AIAssistantPayload<ExtArgs> | null
+      aiPendingInfo: Prisma.$AIPendingInfoPayload<ExtArgs>[]
+      aiEscalations: Prisma.$AIEscalationPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -7410,6 +7707,8 @@ export namespace Prisma {
     chatMessages<T extends User$chatMessagesArgs<ExtArgs> = {}>(args?: Subset<T, User$chatMessagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChatMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     pushSubscriptions<T extends User$pushSubscriptionsArgs<ExtArgs> = {}>(args?: Subset<T, User$pushSubscriptionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PushSubscriptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     aiAssistant<T extends User$aiAssistantArgs<ExtArgs> = {}>(args?: Subset<T, User$aiAssistantArgs<ExtArgs>>): Prisma__AIAssistantClient<$Result.GetResult<Prisma.$AIAssistantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    aiPendingInfo<T extends User$aiPendingInfoArgs<ExtArgs> = {}>(args?: Subset<T, User$aiPendingInfoArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AIPendingInfoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    aiEscalations<T extends User$aiEscalationsArgs<ExtArgs> = {}>(args?: Subset<T, User$aiEscalationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AIEscalationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -8437,6 +8736,54 @@ export namespace Prisma {
      */
     include?: AIAssistantInclude<ExtArgs> | null
     where?: AIAssistantWhereInput
+  }
+
+  /**
+   * User.aiPendingInfo
+   */
+  export type User$aiPendingInfoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AIPendingInfo
+     */
+    select?: AIPendingInfoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AIPendingInfo
+     */
+    omit?: AIPendingInfoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AIPendingInfoInclude<ExtArgs> | null
+    where?: AIPendingInfoWhereInput
+    orderBy?: AIPendingInfoOrderByWithRelationInput | AIPendingInfoOrderByWithRelationInput[]
+    cursor?: AIPendingInfoWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AIPendingInfoScalarFieldEnum | AIPendingInfoScalarFieldEnum[]
+  }
+
+  /**
+   * User.aiEscalations
+   */
+  export type User$aiEscalationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AIEscalation
+     */
+    select?: AIEscalationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AIEscalation
+     */
+    omit?: AIEscalationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AIEscalationInclude<ExtArgs> | null
+    where?: AIEscalationWhereInput
+    orderBy?: AIEscalationOrderByWithRelationInput | AIEscalationOrderByWithRelationInput[]
+    cursor?: AIEscalationWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AIEscalationScalarFieldEnum | AIEscalationScalarFieldEnum[]
   }
 
   /**
@@ -42159,6 +42506,3340 @@ export namespace Prisma {
 
 
   /**
+   * Model AIPendingInfo
+   */
+
+  export type AggregateAIPendingInfo = {
+    _count: AIPendingInfoCountAggregateOutputType | null
+    _avg: AIPendingInfoAvgAggregateOutputType | null
+    _sum: AIPendingInfoSumAggregateOutputType | null
+    _min: AIPendingInfoMinAggregateOutputType | null
+    _max: AIPendingInfoMaxAggregateOutputType | null
+  }
+
+  export type AIPendingInfoAvgAggregateOutputType = {
+    orderId: number | null
+  }
+
+  export type AIPendingInfoSumAggregateOutputType = {
+    orderId: number | null
+  }
+
+  export type AIPendingInfoMinAggregateOutputType = {
+    id: string | null
+    employeeId: string | null
+    orderId: number | null
+    type: string | null
+    text: string | null
+    status: string | null
+    createdAt: Date | null
+  }
+
+  export type AIPendingInfoMaxAggregateOutputType = {
+    id: string | null
+    employeeId: string | null
+    orderId: number | null
+    type: string | null
+    text: string | null
+    status: string | null
+    createdAt: Date | null
+  }
+
+  export type AIPendingInfoCountAggregateOutputType = {
+    id: number
+    employeeId: number
+    orderId: number
+    type: number
+    text: number
+    status: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type AIPendingInfoAvgAggregateInputType = {
+    orderId?: true
+  }
+
+  export type AIPendingInfoSumAggregateInputType = {
+    orderId?: true
+  }
+
+  export type AIPendingInfoMinAggregateInputType = {
+    id?: true
+    employeeId?: true
+    orderId?: true
+    type?: true
+    text?: true
+    status?: true
+    createdAt?: true
+  }
+
+  export type AIPendingInfoMaxAggregateInputType = {
+    id?: true
+    employeeId?: true
+    orderId?: true
+    type?: true
+    text?: true
+    status?: true
+    createdAt?: true
+  }
+
+  export type AIPendingInfoCountAggregateInputType = {
+    id?: true
+    employeeId?: true
+    orderId?: true
+    type?: true
+    text?: true
+    status?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type AIPendingInfoAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AIPendingInfo to aggregate.
+     */
+    where?: AIPendingInfoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AIPendingInfos to fetch.
+     */
+    orderBy?: AIPendingInfoOrderByWithRelationInput | AIPendingInfoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AIPendingInfoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AIPendingInfos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AIPendingInfos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned AIPendingInfos
+    **/
+    _count?: true | AIPendingInfoCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: AIPendingInfoAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: AIPendingInfoSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AIPendingInfoMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AIPendingInfoMaxAggregateInputType
+  }
+
+  export type GetAIPendingInfoAggregateType<T extends AIPendingInfoAggregateArgs> = {
+        [P in keyof T & keyof AggregateAIPendingInfo]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAIPendingInfo[P]>
+      : GetScalarType<T[P], AggregateAIPendingInfo[P]>
+  }
+
+
+
+
+  export type AIPendingInfoGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AIPendingInfoWhereInput
+    orderBy?: AIPendingInfoOrderByWithAggregationInput | AIPendingInfoOrderByWithAggregationInput[]
+    by: AIPendingInfoScalarFieldEnum[] | AIPendingInfoScalarFieldEnum
+    having?: AIPendingInfoScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AIPendingInfoCountAggregateInputType | true
+    _avg?: AIPendingInfoAvgAggregateInputType
+    _sum?: AIPendingInfoSumAggregateInputType
+    _min?: AIPendingInfoMinAggregateInputType
+    _max?: AIPendingInfoMaxAggregateInputType
+  }
+
+  export type AIPendingInfoGroupByOutputType = {
+    id: string
+    employeeId: string
+    orderId: number | null
+    type: string
+    text: string
+    status: string
+    createdAt: Date
+    _count: AIPendingInfoCountAggregateOutputType | null
+    _avg: AIPendingInfoAvgAggregateOutputType | null
+    _sum: AIPendingInfoSumAggregateOutputType | null
+    _min: AIPendingInfoMinAggregateOutputType | null
+    _max: AIPendingInfoMaxAggregateOutputType | null
+  }
+
+  type GetAIPendingInfoGroupByPayload<T extends AIPendingInfoGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AIPendingInfoGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AIPendingInfoGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AIPendingInfoGroupByOutputType[P]>
+            : GetScalarType<T[P], AIPendingInfoGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AIPendingInfoSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    employeeId?: boolean
+    orderId?: boolean
+    type?: boolean
+    text?: boolean
+    status?: boolean
+    createdAt?: boolean
+    employee?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["aIPendingInfo"]>
+
+  export type AIPendingInfoSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    employeeId?: boolean
+    orderId?: boolean
+    type?: boolean
+    text?: boolean
+    status?: boolean
+    createdAt?: boolean
+    employee?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["aIPendingInfo"]>
+
+  export type AIPendingInfoSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    employeeId?: boolean
+    orderId?: boolean
+    type?: boolean
+    text?: boolean
+    status?: boolean
+    createdAt?: boolean
+    employee?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["aIPendingInfo"]>
+
+  export type AIPendingInfoSelectScalar = {
+    id?: boolean
+    employeeId?: boolean
+    orderId?: boolean
+    type?: boolean
+    text?: boolean
+    status?: boolean
+    createdAt?: boolean
+  }
+
+  export type AIPendingInfoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "employeeId" | "orderId" | "type" | "text" | "status" | "createdAt", ExtArgs["result"]["aIPendingInfo"]>
+  export type AIPendingInfoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    employee?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type AIPendingInfoIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    employee?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type AIPendingInfoIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    employee?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $AIPendingInfoPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AIPendingInfo"
+    objects: {
+      employee: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      employeeId: string
+      orderId: number | null
+      type: string
+      text: string
+      status: string
+      createdAt: Date
+    }, ExtArgs["result"]["aIPendingInfo"]>
+    composites: {}
+  }
+
+  type AIPendingInfoGetPayload<S extends boolean | null | undefined | AIPendingInfoDefaultArgs> = $Result.GetResult<Prisma.$AIPendingInfoPayload, S>
+
+  type AIPendingInfoCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AIPendingInfoFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AIPendingInfoCountAggregateInputType | true
+    }
+
+  export interface AIPendingInfoDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AIPendingInfo'], meta: { name: 'AIPendingInfo' } }
+    /**
+     * Find zero or one AIPendingInfo that matches the filter.
+     * @param {AIPendingInfoFindUniqueArgs} args - Arguments to find a AIPendingInfo
+     * @example
+     * // Get one AIPendingInfo
+     * const aIPendingInfo = await prisma.aIPendingInfo.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AIPendingInfoFindUniqueArgs>(args: SelectSubset<T, AIPendingInfoFindUniqueArgs<ExtArgs>>): Prisma__AIPendingInfoClient<$Result.GetResult<Prisma.$AIPendingInfoPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one AIPendingInfo that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AIPendingInfoFindUniqueOrThrowArgs} args - Arguments to find a AIPendingInfo
+     * @example
+     * // Get one AIPendingInfo
+     * const aIPendingInfo = await prisma.aIPendingInfo.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AIPendingInfoFindUniqueOrThrowArgs>(args: SelectSubset<T, AIPendingInfoFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AIPendingInfoClient<$Result.GetResult<Prisma.$AIPendingInfoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AIPendingInfo that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AIPendingInfoFindFirstArgs} args - Arguments to find a AIPendingInfo
+     * @example
+     * // Get one AIPendingInfo
+     * const aIPendingInfo = await prisma.aIPendingInfo.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AIPendingInfoFindFirstArgs>(args?: SelectSubset<T, AIPendingInfoFindFirstArgs<ExtArgs>>): Prisma__AIPendingInfoClient<$Result.GetResult<Prisma.$AIPendingInfoPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AIPendingInfo that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AIPendingInfoFindFirstOrThrowArgs} args - Arguments to find a AIPendingInfo
+     * @example
+     * // Get one AIPendingInfo
+     * const aIPendingInfo = await prisma.aIPendingInfo.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AIPendingInfoFindFirstOrThrowArgs>(args?: SelectSubset<T, AIPendingInfoFindFirstOrThrowArgs<ExtArgs>>): Prisma__AIPendingInfoClient<$Result.GetResult<Prisma.$AIPendingInfoPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more AIPendingInfos that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AIPendingInfoFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AIPendingInfos
+     * const aIPendingInfos = await prisma.aIPendingInfo.findMany()
+     * 
+     * // Get first 10 AIPendingInfos
+     * const aIPendingInfos = await prisma.aIPendingInfo.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const aIPendingInfoWithIdOnly = await prisma.aIPendingInfo.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AIPendingInfoFindManyArgs>(args?: SelectSubset<T, AIPendingInfoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AIPendingInfoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a AIPendingInfo.
+     * @param {AIPendingInfoCreateArgs} args - Arguments to create a AIPendingInfo.
+     * @example
+     * // Create one AIPendingInfo
+     * const AIPendingInfo = await prisma.aIPendingInfo.create({
+     *   data: {
+     *     // ... data to create a AIPendingInfo
+     *   }
+     * })
+     * 
+     */
+    create<T extends AIPendingInfoCreateArgs>(args: SelectSubset<T, AIPendingInfoCreateArgs<ExtArgs>>): Prisma__AIPendingInfoClient<$Result.GetResult<Prisma.$AIPendingInfoPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many AIPendingInfos.
+     * @param {AIPendingInfoCreateManyArgs} args - Arguments to create many AIPendingInfos.
+     * @example
+     * // Create many AIPendingInfos
+     * const aIPendingInfo = await prisma.aIPendingInfo.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AIPendingInfoCreateManyArgs>(args?: SelectSubset<T, AIPendingInfoCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many AIPendingInfos and returns the data saved in the database.
+     * @param {AIPendingInfoCreateManyAndReturnArgs} args - Arguments to create many AIPendingInfos.
+     * @example
+     * // Create many AIPendingInfos
+     * const aIPendingInfo = await prisma.aIPendingInfo.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many AIPendingInfos and only return the `id`
+     * const aIPendingInfoWithIdOnly = await prisma.aIPendingInfo.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AIPendingInfoCreateManyAndReturnArgs>(args?: SelectSubset<T, AIPendingInfoCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AIPendingInfoPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a AIPendingInfo.
+     * @param {AIPendingInfoDeleteArgs} args - Arguments to delete one AIPendingInfo.
+     * @example
+     * // Delete one AIPendingInfo
+     * const AIPendingInfo = await prisma.aIPendingInfo.delete({
+     *   where: {
+     *     // ... filter to delete one AIPendingInfo
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AIPendingInfoDeleteArgs>(args: SelectSubset<T, AIPendingInfoDeleteArgs<ExtArgs>>): Prisma__AIPendingInfoClient<$Result.GetResult<Prisma.$AIPendingInfoPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one AIPendingInfo.
+     * @param {AIPendingInfoUpdateArgs} args - Arguments to update one AIPendingInfo.
+     * @example
+     * // Update one AIPendingInfo
+     * const aIPendingInfo = await prisma.aIPendingInfo.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AIPendingInfoUpdateArgs>(args: SelectSubset<T, AIPendingInfoUpdateArgs<ExtArgs>>): Prisma__AIPendingInfoClient<$Result.GetResult<Prisma.$AIPendingInfoPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more AIPendingInfos.
+     * @param {AIPendingInfoDeleteManyArgs} args - Arguments to filter AIPendingInfos to delete.
+     * @example
+     * // Delete a few AIPendingInfos
+     * const { count } = await prisma.aIPendingInfo.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AIPendingInfoDeleteManyArgs>(args?: SelectSubset<T, AIPendingInfoDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AIPendingInfos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AIPendingInfoUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AIPendingInfos
+     * const aIPendingInfo = await prisma.aIPendingInfo.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AIPendingInfoUpdateManyArgs>(args: SelectSubset<T, AIPendingInfoUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AIPendingInfos and returns the data updated in the database.
+     * @param {AIPendingInfoUpdateManyAndReturnArgs} args - Arguments to update many AIPendingInfos.
+     * @example
+     * // Update many AIPendingInfos
+     * const aIPendingInfo = await prisma.aIPendingInfo.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more AIPendingInfos and only return the `id`
+     * const aIPendingInfoWithIdOnly = await prisma.aIPendingInfo.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends AIPendingInfoUpdateManyAndReturnArgs>(args: SelectSubset<T, AIPendingInfoUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AIPendingInfoPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one AIPendingInfo.
+     * @param {AIPendingInfoUpsertArgs} args - Arguments to update or create a AIPendingInfo.
+     * @example
+     * // Update or create a AIPendingInfo
+     * const aIPendingInfo = await prisma.aIPendingInfo.upsert({
+     *   create: {
+     *     // ... data to create a AIPendingInfo
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AIPendingInfo we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AIPendingInfoUpsertArgs>(args: SelectSubset<T, AIPendingInfoUpsertArgs<ExtArgs>>): Prisma__AIPendingInfoClient<$Result.GetResult<Prisma.$AIPendingInfoPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of AIPendingInfos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AIPendingInfoCountArgs} args - Arguments to filter AIPendingInfos to count.
+     * @example
+     * // Count the number of AIPendingInfos
+     * const count = await prisma.aIPendingInfo.count({
+     *   where: {
+     *     // ... the filter for the AIPendingInfos we want to count
+     *   }
+     * })
+    **/
+    count<T extends AIPendingInfoCountArgs>(
+      args?: Subset<T, AIPendingInfoCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AIPendingInfoCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AIPendingInfo.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AIPendingInfoAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AIPendingInfoAggregateArgs>(args: Subset<T, AIPendingInfoAggregateArgs>): Prisma.PrismaPromise<GetAIPendingInfoAggregateType<T>>
+
+    /**
+     * Group by AIPendingInfo.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AIPendingInfoGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AIPendingInfoGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AIPendingInfoGroupByArgs['orderBy'] }
+        : { orderBy?: AIPendingInfoGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AIPendingInfoGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAIPendingInfoGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AIPendingInfo model
+   */
+  readonly fields: AIPendingInfoFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AIPendingInfo.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AIPendingInfoClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    employee<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AIPendingInfo model
+   */
+  interface AIPendingInfoFieldRefs {
+    readonly id: FieldRef<"AIPendingInfo", 'String'>
+    readonly employeeId: FieldRef<"AIPendingInfo", 'String'>
+    readonly orderId: FieldRef<"AIPendingInfo", 'Int'>
+    readonly type: FieldRef<"AIPendingInfo", 'String'>
+    readonly text: FieldRef<"AIPendingInfo", 'String'>
+    readonly status: FieldRef<"AIPendingInfo", 'String'>
+    readonly createdAt: FieldRef<"AIPendingInfo", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AIPendingInfo findUnique
+   */
+  export type AIPendingInfoFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AIPendingInfo
+     */
+    select?: AIPendingInfoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AIPendingInfo
+     */
+    omit?: AIPendingInfoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AIPendingInfoInclude<ExtArgs> | null
+    /**
+     * Filter, which AIPendingInfo to fetch.
+     */
+    where: AIPendingInfoWhereUniqueInput
+  }
+
+  /**
+   * AIPendingInfo findUniqueOrThrow
+   */
+  export type AIPendingInfoFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AIPendingInfo
+     */
+    select?: AIPendingInfoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AIPendingInfo
+     */
+    omit?: AIPendingInfoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AIPendingInfoInclude<ExtArgs> | null
+    /**
+     * Filter, which AIPendingInfo to fetch.
+     */
+    where: AIPendingInfoWhereUniqueInput
+  }
+
+  /**
+   * AIPendingInfo findFirst
+   */
+  export type AIPendingInfoFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AIPendingInfo
+     */
+    select?: AIPendingInfoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AIPendingInfo
+     */
+    omit?: AIPendingInfoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AIPendingInfoInclude<ExtArgs> | null
+    /**
+     * Filter, which AIPendingInfo to fetch.
+     */
+    where?: AIPendingInfoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AIPendingInfos to fetch.
+     */
+    orderBy?: AIPendingInfoOrderByWithRelationInput | AIPendingInfoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AIPendingInfos.
+     */
+    cursor?: AIPendingInfoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AIPendingInfos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AIPendingInfos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AIPendingInfos.
+     */
+    distinct?: AIPendingInfoScalarFieldEnum | AIPendingInfoScalarFieldEnum[]
+  }
+
+  /**
+   * AIPendingInfo findFirstOrThrow
+   */
+  export type AIPendingInfoFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AIPendingInfo
+     */
+    select?: AIPendingInfoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AIPendingInfo
+     */
+    omit?: AIPendingInfoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AIPendingInfoInclude<ExtArgs> | null
+    /**
+     * Filter, which AIPendingInfo to fetch.
+     */
+    where?: AIPendingInfoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AIPendingInfos to fetch.
+     */
+    orderBy?: AIPendingInfoOrderByWithRelationInput | AIPendingInfoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AIPendingInfos.
+     */
+    cursor?: AIPendingInfoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AIPendingInfos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AIPendingInfos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AIPendingInfos.
+     */
+    distinct?: AIPendingInfoScalarFieldEnum | AIPendingInfoScalarFieldEnum[]
+  }
+
+  /**
+   * AIPendingInfo findMany
+   */
+  export type AIPendingInfoFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AIPendingInfo
+     */
+    select?: AIPendingInfoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AIPendingInfo
+     */
+    omit?: AIPendingInfoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AIPendingInfoInclude<ExtArgs> | null
+    /**
+     * Filter, which AIPendingInfos to fetch.
+     */
+    where?: AIPendingInfoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AIPendingInfos to fetch.
+     */
+    orderBy?: AIPendingInfoOrderByWithRelationInput | AIPendingInfoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AIPendingInfos.
+     */
+    cursor?: AIPendingInfoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AIPendingInfos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AIPendingInfos.
+     */
+    skip?: number
+    distinct?: AIPendingInfoScalarFieldEnum | AIPendingInfoScalarFieldEnum[]
+  }
+
+  /**
+   * AIPendingInfo create
+   */
+  export type AIPendingInfoCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AIPendingInfo
+     */
+    select?: AIPendingInfoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AIPendingInfo
+     */
+    omit?: AIPendingInfoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AIPendingInfoInclude<ExtArgs> | null
+    /**
+     * The data needed to create a AIPendingInfo.
+     */
+    data: XOR<AIPendingInfoCreateInput, AIPendingInfoUncheckedCreateInput>
+  }
+
+  /**
+   * AIPendingInfo createMany
+   */
+  export type AIPendingInfoCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AIPendingInfos.
+     */
+    data: AIPendingInfoCreateManyInput | AIPendingInfoCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AIPendingInfo createManyAndReturn
+   */
+  export type AIPendingInfoCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AIPendingInfo
+     */
+    select?: AIPendingInfoSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AIPendingInfo
+     */
+    omit?: AIPendingInfoOmit<ExtArgs> | null
+    /**
+     * The data used to create many AIPendingInfos.
+     */
+    data: AIPendingInfoCreateManyInput | AIPendingInfoCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AIPendingInfoIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AIPendingInfo update
+   */
+  export type AIPendingInfoUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AIPendingInfo
+     */
+    select?: AIPendingInfoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AIPendingInfo
+     */
+    omit?: AIPendingInfoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AIPendingInfoInclude<ExtArgs> | null
+    /**
+     * The data needed to update a AIPendingInfo.
+     */
+    data: XOR<AIPendingInfoUpdateInput, AIPendingInfoUncheckedUpdateInput>
+    /**
+     * Choose, which AIPendingInfo to update.
+     */
+    where: AIPendingInfoWhereUniqueInput
+  }
+
+  /**
+   * AIPendingInfo updateMany
+   */
+  export type AIPendingInfoUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AIPendingInfos.
+     */
+    data: XOR<AIPendingInfoUpdateManyMutationInput, AIPendingInfoUncheckedUpdateManyInput>
+    /**
+     * Filter which AIPendingInfos to update
+     */
+    where?: AIPendingInfoWhereInput
+    /**
+     * Limit how many AIPendingInfos to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AIPendingInfo updateManyAndReturn
+   */
+  export type AIPendingInfoUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AIPendingInfo
+     */
+    select?: AIPendingInfoSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AIPendingInfo
+     */
+    omit?: AIPendingInfoOmit<ExtArgs> | null
+    /**
+     * The data used to update AIPendingInfos.
+     */
+    data: XOR<AIPendingInfoUpdateManyMutationInput, AIPendingInfoUncheckedUpdateManyInput>
+    /**
+     * Filter which AIPendingInfos to update
+     */
+    where?: AIPendingInfoWhereInput
+    /**
+     * Limit how many AIPendingInfos to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AIPendingInfoIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AIPendingInfo upsert
+   */
+  export type AIPendingInfoUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AIPendingInfo
+     */
+    select?: AIPendingInfoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AIPendingInfo
+     */
+    omit?: AIPendingInfoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AIPendingInfoInclude<ExtArgs> | null
+    /**
+     * The filter to search for the AIPendingInfo to update in case it exists.
+     */
+    where: AIPendingInfoWhereUniqueInput
+    /**
+     * In case the AIPendingInfo found by the `where` argument doesn't exist, create a new AIPendingInfo with this data.
+     */
+    create: XOR<AIPendingInfoCreateInput, AIPendingInfoUncheckedCreateInput>
+    /**
+     * In case the AIPendingInfo was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AIPendingInfoUpdateInput, AIPendingInfoUncheckedUpdateInput>
+  }
+
+  /**
+   * AIPendingInfo delete
+   */
+  export type AIPendingInfoDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AIPendingInfo
+     */
+    select?: AIPendingInfoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AIPendingInfo
+     */
+    omit?: AIPendingInfoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AIPendingInfoInclude<ExtArgs> | null
+    /**
+     * Filter which AIPendingInfo to delete.
+     */
+    where: AIPendingInfoWhereUniqueInput
+  }
+
+  /**
+   * AIPendingInfo deleteMany
+   */
+  export type AIPendingInfoDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AIPendingInfos to delete
+     */
+    where?: AIPendingInfoWhereInput
+    /**
+     * Limit how many AIPendingInfos to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * AIPendingInfo without action
+   */
+  export type AIPendingInfoDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AIPendingInfo
+     */
+    select?: AIPendingInfoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AIPendingInfo
+     */
+    omit?: AIPendingInfoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AIPendingInfoInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model AIEscalation
+   */
+
+  export type AggregateAIEscalation = {
+    _count: AIEscalationCountAggregateOutputType | null
+    _min: AIEscalationMinAggregateOutputType | null
+    _max: AIEscalationMaxAggregateOutputType | null
+  }
+
+  export type AIEscalationMinAggregateOutputType = {
+    id: string | null
+    employeeId: string | null
+    reason: string | null
+    summary: string | null
+    status: string | null
+    createdAt: Date | null
+  }
+
+  export type AIEscalationMaxAggregateOutputType = {
+    id: string | null
+    employeeId: string | null
+    reason: string | null
+    summary: string | null
+    status: string | null
+    createdAt: Date | null
+  }
+
+  export type AIEscalationCountAggregateOutputType = {
+    id: number
+    employeeId: number
+    reason: number
+    summary: number
+    status: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type AIEscalationMinAggregateInputType = {
+    id?: true
+    employeeId?: true
+    reason?: true
+    summary?: true
+    status?: true
+    createdAt?: true
+  }
+
+  export type AIEscalationMaxAggregateInputType = {
+    id?: true
+    employeeId?: true
+    reason?: true
+    summary?: true
+    status?: true
+    createdAt?: true
+  }
+
+  export type AIEscalationCountAggregateInputType = {
+    id?: true
+    employeeId?: true
+    reason?: true
+    summary?: true
+    status?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type AIEscalationAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AIEscalation to aggregate.
+     */
+    where?: AIEscalationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AIEscalations to fetch.
+     */
+    orderBy?: AIEscalationOrderByWithRelationInput | AIEscalationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AIEscalationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AIEscalations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AIEscalations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned AIEscalations
+    **/
+    _count?: true | AIEscalationCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AIEscalationMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AIEscalationMaxAggregateInputType
+  }
+
+  export type GetAIEscalationAggregateType<T extends AIEscalationAggregateArgs> = {
+        [P in keyof T & keyof AggregateAIEscalation]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAIEscalation[P]>
+      : GetScalarType<T[P], AggregateAIEscalation[P]>
+  }
+
+
+
+
+  export type AIEscalationGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AIEscalationWhereInput
+    orderBy?: AIEscalationOrderByWithAggregationInput | AIEscalationOrderByWithAggregationInput[]
+    by: AIEscalationScalarFieldEnum[] | AIEscalationScalarFieldEnum
+    having?: AIEscalationScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AIEscalationCountAggregateInputType | true
+    _min?: AIEscalationMinAggregateInputType
+    _max?: AIEscalationMaxAggregateInputType
+  }
+
+  export type AIEscalationGroupByOutputType = {
+    id: string
+    employeeId: string
+    reason: string
+    summary: string
+    status: string
+    createdAt: Date
+    _count: AIEscalationCountAggregateOutputType | null
+    _min: AIEscalationMinAggregateOutputType | null
+    _max: AIEscalationMaxAggregateOutputType | null
+  }
+
+  type GetAIEscalationGroupByPayload<T extends AIEscalationGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AIEscalationGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AIEscalationGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AIEscalationGroupByOutputType[P]>
+            : GetScalarType<T[P], AIEscalationGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AIEscalationSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    employeeId?: boolean
+    reason?: boolean
+    summary?: boolean
+    status?: boolean
+    createdAt?: boolean
+    employee?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["aIEscalation"]>
+
+  export type AIEscalationSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    employeeId?: boolean
+    reason?: boolean
+    summary?: boolean
+    status?: boolean
+    createdAt?: boolean
+    employee?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["aIEscalation"]>
+
+  export type AIEscalationSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    employeeId?: boolean
+    reason?: boolean
+    summary?: boolean
+    status?: boolean
+    createdAt?: boolean
+    employee?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["aIEscalation"]>
+
+  export type AIEscalationSelectScalar = {
+    id?: boolean
+    employeeId?: boolean
+    reason?: boolean
+    summary?: boolean
+    status?: boolean
+    createdAt?: boolean
+  }
+
+  export type AIEscalationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "employeeId" | "reason" | "summary" | "status" | "createdAt", ExtArgs["result"]["aIEscalation"]>
+  export type AIEscalationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    employee?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type AIEscalationIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    employee?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type AIEscalationIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    employee?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $AIEscalationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AIEscalation"
+    objects: {
+      employee: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      employeeId: string
+      reason: string
+      summary: string
+      status: string
+      createdAt: Date
+    }, ExtArgs["result"]["aIEscalation"]>
+    composites: {}
+  }
+
+  type AIEscalationGetPayload<S extends boolean | null | undefined | AIEscalationDefaultArgs> = $Result.GetResult<Prisma.$AIEscalationPayload, S>
+
+  type AIEscalationCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AIEscalationFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AIEscalationCountAggregateInputType | true
+    }
+
+  export interface AIEscalationDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AIEscalation'], meta: { name: 'AIEscalation' } }
+    /**
+     * Find zero or one AIEscalation that matches the filter.
+     * @param {AIEscalationFindUniqueArgs} args - Arguments to find a AIEscalation
+     * @example
+     * // Get one AIEscalation
+     * const aIEscalation = await prisma.aIEscalation.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AIEscalationFindUniqueArgs>(args: SelectSubset<T, AIEscalationFindUniqueArgs<ExtArgs>>): Prisma__AIEscalationClient<$Result.GetResult<Prisma.$AIEscalationPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one AIEscalation that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AIEscalationFindUniqueOrThrowArgs} args - Arguments to find a AIEscalation
+     * @example
+     * // Get one AIEscalation
+     * const aIEscalation = await prisma.aIEscalation.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AIEscalationFindUniqueOrThrowArgs>(args: SelectSubset<T, AIEscalationFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AIEscalationClient<$Result.GetResult<Prisma.$AIEscalationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AIEscalation that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AIEscalationFindFirstArgs} args - Arguments to find a AIEscalation
+     * @example
+     * // Get one AIEscalation
+     * const aIEscalation = await prisma.aIEscalation.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AIEscalationFindFirstArgs>(args?: SelectSubset<T, AIEscalationFindFirstArgs<ExtArgs>>): Prisma__AIEscalationClient<$Result.GetResult<Prisma.$AIEscalationPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AIEscalation that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AIEscalationFindFirstOrThrowArgs} args - Arguments to find a AIEscalation
+     * @example
+     * // Get one AIEscalation
+     * const aIEscalation = await prisma.aIEscalation.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AIEscalationFindFirstOrThrowArgs>(args?: SelectSubset<T, AIEscalationFindFirstOrThrowArgs<ExtArgs>>): Prisma__AIEscalationClient<$Result.GetResult<Prisma.$AIEscalationPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more AIEscalations that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AIEscalationFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AIEscalations
+     * const aIEscalations = await prisma.aIEscalation.findMany()
+     * 
+     * // Get first 10 AIEscalations
+     * const aIEscalations = await prisma.aIEscalation.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const aIEscalationWithIdOnly = await prisma.aIEscalation.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AIEscalationFindManyArgs>(args?: SelectSubset<T, AIEscalationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AIEscalationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a AIEscalation.
+     * @param {AIEscalationCreateArgs} args - Arguments to create a AIEscalation.
+     * @example
+     * // Create one AIEscalation
+     * const AIEscalation = await prisma.aIEscalation.create({
+     *   data: {
+     *     // ... data to create a AIEscalation
+     *   }
+     * })
+     * 
+     */
+    create<T extends AIEscalationCreateArgs>(args: SelectSubset<T, AIEscalationCreateArgs<ExtArgs>>): Prisma__AIEscalationClient<$Result.GetResult<Prisma.$AIEscalationPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many AIEscalations.
+     * @param {AIEscalationCreateManyArgs} args - Arguments to create many AIEscalations.
+     * @example
+     * // Create many AIEscalations
+     * const aIEscalation = await prisma.aIEscalation.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AIEscalationCreateManyArgs>(args?: SelectSubset<T, AIEscalationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many AIEscalations and returns the data saved in the database.
+     * @param {AIEscalationCreateManyAndReturnArgs} args - Arguments to create many AIEscalations.
+     * @example
+     * // Create many AIEscalations
+     * const aIEscalation = await prisma.aIEscalation.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many AIEscalations and only return the `id`
+     * const aIEscalationWithIdOnly = await prisma.aIEscalation.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AIEscalationCreateManyAndReturnArgs>(args?: SelectSubset<T, AIEscalationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AIEscalationPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a AIEscalation.
+     * @param {AIEscalationDeleteArgs} args - Arguments to delete one AIEscalation.
+     * @example
+     * // Delete one AIEscalation
+     * const AIEscalation = await prisma.aIEscalation.delete({
+     *   where: {
+     *     // ... filter to delete one AIEscalation
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AIEscalationDeleteArgs>(args: SelectSubset<T, AIEscalationDeleteArgs<ExtArgs>>): Prisma__AIEscalationClient<$Result.GetResult<Prisma.$AIEscalationPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one AIEscalation.
+     * @param {AIEscalationUpdateArgs} args - Arguments to update one AIEscalation.
+     * @example
+     * // Update one AIEscalation
+     * const aIEscalation = await prisma.aIEscalation.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AIEscalationUpdateArgs>(args: SelectSubset<T, AIEscalationUpdateArgs<ExtArgs>>): Prisma__AIEscalationClient<$Result.GetResult<Prisma.$AIEscalationPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more AIEscalations.
+     * @param {AIEscalationDeleteManyArgs} args - Arguments to filter AIEscalations to delete.
+     * @example
+     * // Delete a few AIEscalations
+     * const { count } = await prisma.aIEscalation.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AIEscalationDeleteManyArgs>(args?: SelectSubset<T, AIEscalationDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AIEscalations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AIEscalationUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AIEscalations
+     * const aIEscalation = await prisma.aIEscalation.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AIEscalationUpdateManyArgs>(args: SelectSubset<T, AIEscalationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AIEscalations and returns the data updated in the database.
+     * @param {AIEscalationUpdateManyAndReturnArgs} args - Arguments to update many AIEscalations.
+     * @example
+     * // Update many AIEscalations
+     * const aIEscalation = await prisma.aIEscalation.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more AIEscalations and only return the `id`
+     * const aIEscalationWithIdOnly = await prisma.aIEscalation.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends AIEscalationUpdateManyAndReturnArgs>(args: SelectSubset<T, AIEscalationUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AIEscalationPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one AIEscalation.
+     * @param {AIEscalationUpsertArgs} args - Arguments to update or create a AIEscalation.
+     * @example
+     * // Update or create a AIEscalation
+     * const aIEscalation = await prisma.aIEscalation.upsert({
+     *   create: {
+     *     // ... data to create a AIEscalation
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AIEscalation we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AIEscalationUpsertArgs>(args: SelectSubset<T, AIEscalationUpsertArgs<ExtArgs>>): Prisma__AIEscalationClient<$Result.GetResult<Prisma.$AIEscalationPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of AIEscalations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AIEscalationCountArgs} args - Arguments to filter AIEscalations to count.
+     * @example
+     * // Count the number of AIEscalations
+     * const count = await prisma.aIEscalation.count({
+     *   where: {
+     *     // ... the filter for the AIEscalations we want to count
+     *   }
+     * })
+    **/
+    count<T extends AIEscalationCountArgs>(
+      args?: Subset<T, AIEscalationCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AIEscalationCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AIEscalation.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AIEscalationAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AIEscalationAggregateArgs>(args: Subset<T, AIEscalationAggregateArgs>): Prisma.PrismaPromise<GetAIEscalationAggregateType<T>>
+
+    /**
+     * Group by AIEscalation.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AIEscalationGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AIEscalationGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AIEscalationGroupByArgs['orderBy'] }
+        : { orderBy?: AIEscalationGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AIEscalationGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAIEscalationGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AIEscalation model
+   */
+  readonly fields: AIEscalationFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AIEscalation.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AIEscalationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    employee<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AIEscalation model
+   */
+  interface AIEscalationFieldRefs {
+    readonly id: FieldRef<"AIEscalation", 'String'>
+    readonly employeeId: FieldRef<"AIEscalation", 'String'>
+    readonly reason: FieldRef<"AIEscalation", 'String'>
+    readonly summary: FieldRef<"AIEscalation", 'String'>
+    readonly status: FieldRef<"AIEscalation", 'String'>
+    readonly createdAt: FieldRef<"AIEscalation", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AIEscalation findUnique
+   */
+  export type AIEscalationFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AIEscalation
+     */
+    select?: AIEscalationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AIEscalation
+     */
+    omit?: AIEscalationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AIEscalationInclude<ExtArgs> | null
+    /**
+     * Filter, which AIEscalation to fetch.
+     */
+    where: AIEscalationWhereUniqueInput
+  }
+
+  /**
+   * AIEscalation findUniqueOrThrow
+   */
+  export type AIEscalationFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AIEscalation
+     */
+    select?: AIEscalationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AIEscalation
+     */
+    omit?: AIEscalationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AIEscalationInclude<ExtArgs> | null
+    /**
+     * Filter, which AIEscalation to fetch.
+     */
+    where: AIEscalationWhereUniqueInput
+  }
+
+  /**
+   * AIEscalation findFirst
+   */
+  export type AIEscalationFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AIEscalation
+     */
+    select?: AIEscalationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AIEscalation
+     */
+    omit?: AIEscalationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AIEscalationInclude<ExtArgs> | null
+    /**
+     * Filter, which AIEscalation to fetch.
+     */
+    where?: AIEscalationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AIEscalations to fetch.
+     */
+    orderBy?: AIEscalationOrderByWithRelationInput | AIEscalationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AIEscalations.
+     */
+    cursor?: AIEscalationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AIEscalations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AIEscalations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AIEscalations.
+     */
+    distinct?: AIEscalationScalarFieldEnum | AIEscalationScalarFieldEnum[]
+  }
+
+  /**
+   * AIEscalation findFirstOrThrow
+   */
+  export type AIEscalationFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AIEscalation
+     */
+    select?: AIEscalationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AIEscalation
+     */
+    omit?: AIEscalationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AIEscalationInclude<ExtArgs> | null
+    /**
+     * Filter, which AIEscalation to fetch.
+     */
+    where?: AIEscalationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AIEscalations to fetch.
+     */
+    orderBy?: AIEscalationOrderByWithRelationInput | AIEscalationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AIEscalations.
+     */
+    cursor?: AIEscalationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AIEscalations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AIEscalations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AIEscalations.
+     */
+    distinct?: AIEscalationScalarFieldEnum | AIEscalationScalarFieldEnum[]
+  }
+
+  /**
+   * AIEscalation findMany
+   */
+  export type AIEscalationFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AIEscalation
+     */
+    select?: AIEscalationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AIEscalation
+     */
+    omit?: AIEscalationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AIEscalationInclude<ExtArgs> | null
+    /**
+     * Filter, which AIEscalations to fetch.
+     */
+    where?: AIEscalationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AIEscalations to fetch.
+     */
+    orderBy?: AIEscalationOrderByWithRelationInput | AIEscalationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AIEscalations.
+     */
+    cursor?: AIEscalationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AIEscalations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AIEscalations.
+     */
+    skip?: number
+    distinct?: AIEscalationScalarFieldEnum | AIEscalationScalarFieldEnum[]
+  }
+
+  /**
+   * AIEscalation create
+   */
+  export type AIEscalationCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AIEscalation
+     */
+    select?: AIEscalationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AIEscalation
+     */
+    omit?: AIEscalationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AIEscalationInclude<ExtArgs> | null
+    /**
+     * The data needed to create a AIEscalation.
+     */
+    data: XOR<AIEscalationCreateInput, AIEscalationUncheckedCreateInput>
+  }
+
+  /**
+   * AIEscalation createMany
+   */
+  export type AIEscalationCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AIEscalations.
+     */
+    data: AIEscalationCreateManyInput | AIEscalationCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AIEscalation createManyAndReturn
+   */
+  export type AIEscalationCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AIEscalation
+     */
+    select?: AIEscalationSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AIEscalation
+     */
+    omit?: AIEscalationOmit<ExtArgs> | null
+    /**
+     * The data used to create many AIEscalations.
+     */
+    data: AIEscalationCreateManyInput | AIEscalationCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AIEscalationIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AIEscalation update
+   */
+  export type AIEscalationUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AIEscalation
+     */
+    select?: AIEscalationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AIEscalation
+     */
+    omit?: AIEscalationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AIEscalationInclude<ExtArgs> | null
+    /**
+     * The data needed to update a AIEscalation.
+     */
+    data: XOR<AIEscalationUpdateInput, AIEscalationUncheckedUpdateInput>
+    /**
+     * Choose, which AIEscalation to update.
+     */
+    where: AIEscalationWhereUniqueInput
+  }
+
+  /**
+   * AIEscalation updateMany
+   */
+  export type AIEscalationUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AIEscalations.
+     */
+    data: XOR<AIEscalationUpdateManyMutationInput, AIEscalationUncheckedUpdateManyInput>
+    /**
+     * Filter which AIEscalations to update
+     */
+    where?: AIEscalationWhereInput
+    /**
+     * Limit how many AIEscalations to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AIEscalation updateManyAndReturn
+   */
+  export type AIEscalationUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AIEscalation
+     */
+    select?: AIEscalationSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AIEscalation
+     */
+    omit?: AIEscalationOmit<ExtArgs> | null
+    /**
+     * The data used to update AIEscalations.
+     */
+    data: XOR<AIEscalationUpdateManyMutationInput, AIEscalationUncheckedUpdateManyInput>
+    /**
+     * Filter which AIEscalations to update
+     */
+    where?: AIEscalationWhereInput
+    /**
+     * Limit how many AIEscalations to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AIEscalationIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AIEscalation upsert
+   */
+  export type AIEscalationUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AIEscalation
+     */
+    select?: AIEscalationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AIEscalation
+     */
+    omit?: AIEscalationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AIEscalationInclude<ExtArgs> | null
+    /**
+     * The filter to search for the AIEscalation to update in case it exists.
+     */
+    where: AIEscalationWhereUniqueInput
+    /**
+     * In case the AIEscalation found by the `where` argument doesn't exist, create a new AIEscalation with this data.
+     */
+    create: XOR<AIEscalationCreateInput, AIEscalationUncheckedCreateInput>
+    /**
+     * In case the AIEscalation was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AIEscalationUpdateInput, AIEscalationUncheckedUpdateInput>
+  }
+
+  /**
+   * AIEscalation delete
+   */
+  export type AIEscalationDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AIEscalation
+     */
+    select?: AIEscalationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AIEscalation
+     */
+    omit?: AIEscalationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AIEscalationInclude<ExtArgs> | null
+    /**
+     * Filter which AIEscalation to delete.
+     */
+    where: AIEscalationWhereUniqueInput
+  }
+
+  /**
+   * AIEscalation deleteMany
+   */
+  export type AIEscalationDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AIEscalations to delete
+     */
+    where?: AIEscalationWhereInput
+    /**
+     * Limit how many AIEscalations to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * AIEscalation without action
+   */
+  export type AIEscalationDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AIEscalation
+     */
+    select?: AIEscalationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AIEscalation
+     */
+    omit?: AIEscalationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AIEscalationInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model AILog
+   */
+
+  export type AggregateAILog = {
+    _count: AILogCountAggregateOutputType | null
+    _avg: AILogAvgAggregateOutputType | null
+    _sum: AILogSumAggregateOutputType | null
+    _min: AILogMinAggregateOutputType | null
+    _max: AILogMaxAggregateOutputType | null
+  }
+
+  export type AILogAvgAggregateOutputType = {
+    inputTokens: number | null
+    outputTokens: number | null
+    costUSD: number | null
+    durationMs: number | null
+  }
+
+  export type AILogSumAggregateOutputType = {
+    inputTokens: number | null
+    outputTokens: number | null
+    costUSD: number | null
+    durationMs: number | null
+  }
+
+  export type AILogMinAggregateOutputType = {
+    id: string | null
+    assistantId: string | null
+    employeeId: string | null
+    conversationId: string | null
+    model: string | null
+    toolsUsed: string | null
+    inputTokens: number | null
+    outputTokens: number | null
+    costUSD: number | null
+    durationMs: number | null
+    success: boolean | null
+    error: string | null
+    createdAt: Date | null
+  }
+
+  export type AILogMaxAggregateOutputType = {
+    id: string | null
+    assistantId: string | null
+    employeeId: string | null
+    conversationId: string | null
+    model: string | null
+    toolsUsed: string | null
+    inputTokens: number | null
+    outputTokens: number | null
+    costUSD: number | null
+    durationMs: number | null
+    success: boolean | null
+    error: string | null
+    createdAt: Date | null
+  }
+
+  export type AILogCountAggregateOutputType = {
+    id: number
+    assistantId: number
+    employeeId: number
+    conversationId: number
+    model: number
+    toolsUsed: number
+    inputTokens: number
+    outputTokens: number
+    costUSD: number
+    durationMs: number
+    success: number
+    error: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type AILogAvgAggregateInputType = {
+    inputTokens?: true
+    outputTokens?: true
+    costUSD?: true
+    durationMs?: true
+  }
+
+  export type AILogSumAggregateInputType = {
+    inputTokens?: true
+    outputTokens?: true
+    costUSD?: true
+    durationMs?: true
+  }
+
+  export type AILogMinAggregateInputType = {
+    id?: true
+    assistantId?: true
+    employeeId?: true
+    conversationId?: true
+    model?: true
+    toolsUsed?: true
+    inputTokens?: true
+    outputTokens?: true
+    costUSD?: true
+    durationMs?: true
+    success?: true
+    error?: true
+    createdAt?: true
+  }
+
+  export type AILogMaxAggregateInputType = {
+    id?: true
+    assistantId?: true
+    employeeId?: true
+    conversationId?: true
+    model?: true
+    toolsUsed?: true
+    inputTokens?: true
+    outputTokens?: true
+    costUSD?: true
+    durationMs?: true
+    success?: true
+    error?: true
+    createdAt?: true
+  }
+
+  export type AILogCountAggregateInputType = {
+    id?: true
+    assistantId?: true
+    employeeId?: true
+    conversationId?: true
+    model?: true
+    toolsUsed?: true
+    inputTokens?: true
+    outputTokens?: true
+    costUSD?: true
+    durationMs?: true
+    success?: true
+    error?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type AILogAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AILog to aggregate.
+     */
+    where?: AILogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AILogs to fetch.
+     */
+    orderBy?: AILogOrderByWithRelationInput | AILogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AILogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AILogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AILogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned AILogs
+    **/
+    _count?: true | AILogCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: AILogAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: AILogSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AILogMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AILogMaxAggregateInputType
+  }
+
+  export type GetAILogAggregateType<T extends AILogAggregateArgs> = {
+        [P in keyof T & keyof AggregateAILog]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAILog[P]>
+      : GetScalarType<T[P], AggregateAILog[P]>
+  }
+
+
+
+
+  export type AILogGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AILogWhereInput
+    orderBy?: AILogOrderByWithAggregationInput | AILogOrderByWithAggregationInput[]
+    by: AILogScalarFieldEnum[] | AILogScalarFieldEnum
+    having?: AILogScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AILogCountAggregateInputType | true
+    _avg?: AILogAvgAggregateInputType
+    _sum?: AILogSumAggregateInputType
+    _min?: AILogMinAggregateInputType
+    _max?: AILogMaxAggregateInputType
+  }
+
+  export type AILogGroupByOutputType = {
+    id: string
+    assistantId: string | null
+    employeeId: string | null
+    conversationId: string | null
+    model: string | null
+    toolsUsed: string | null
+    inputTokens: number
+    outputTokens: number
+    costUSD: number
+    durationMs: number
+    success: boolean
+    error: string | null
+    createdAt: Date
+    _count: AILogCountAggregateOutputType | null
+    _avg: AILogAvgAggregateOutputType | null
+    _sum: AILogSumAggregateOutputType | null
+    _min: AILogMinAggregateOutputType | null
+    _max: AILogMaxAggregateOutputType | null
+  }
+
+  type GetAILogGroupByPayload<T extends AILogGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AILogGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AILogGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AILogGroupByOutputType[P]>
+            : GetScalarType<T[P], AILogGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AILogSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    assistantId?: boolean
+    employeeId?: boolean
+    conversationId?: boolean
+    model?: boolean
+    toolsUsed?: boolean
+    inputTokens?: boolean
+    outputTokens?: boolean
+    costUSD?: boolean
+    durationMs?: boolean
+    success?: boolean
+    error?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["aILog"]>
+
+  export type AILogSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    assistantId?: boolean
+    employeeId?: boolean
+    conversationId?: boolean
+    model?: boolean
+    toolsUsed?: boolean
+    inputTokens?: boolean
+    outputTokens?: boolean
+    costUSD?: boolean
+    durationMs?: boolean
+    success?: boolean
+    error?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["aILog"]>
+
+  export type AILogSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    assistantId?: boolean
+    employeeId?: boolean
+    conversationId?: boolean
+    model?: boolean
+    toolsUsed?: boolean
+    inputTokens?: boolean
+    outputTokens?: boolean
+    costUSD?: boolean
+    durationMs?: boolean
+    success?: boolean
+    error?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["aILog"]>
+
+  export type AILogSelectScalar = {
+    id?: boolean
+    assistantId?: boolean
+    employeeId?: boolean
+    conversationId?: boolean
+    model?: boolean
+    toolsUsed?: boolean
+    inputTokens?: boolean
+    outputTokens?: boolean
+    costUSD?: boolean
+    durationMs?: boolean
+    success?: boolean
+    error?: boolean
+    createdAt?: boolean
+  }
+
+  export type AILogOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "assistantId" | "employeeId" | "conversationId" | "model" | "toolsUsed" | "inputTokens" | "outputTokens" | "costUSD" | "durationMs" | "success" | "error" | "createdAt", ExtArgs["result"]["aILog"]>
+
+  export type $AILogPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AILog"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      assistantId: string | null
+      employeeId: string | null
+      conversationId: string | null
+      model: string | null
+      toolsUsed: string | null
+      inputTokens: number
+      outputTokens: number
+      costUSD: number
+      durationMs: number
+      success: boolean
+      error: string | null
+      createdAt: Date
+    }, ExtArgs["result"]["aILog"]>
+    composites: {}
+  }
+
+  type AILogGetPayload<S extends boolean | null | undefined | AILogDefaultArgs> = $Result.GetResult<Prisma.$AILogPayload, S>
+
+  type AILogCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AILogFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AILogCountAggregateInputType | true
+    }
+
+  export interface AILogDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AILog'], meta: { name: 'AILog' } }
+    /**
+     * Find zero or one AILog that matches the filter.
+     * @param {AILogFindUniqueArgs} args - Arguments to find a AILog
+     * @example
+     * // Get one AILog
+     * const aILog = await prisma.aILog.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AILogFindUniqueArgs>(args: SelectSubset<T, AILogFindUniqueArgs<ExtArgs>>): Prisma__AILogClient<$Result.GetResult<Prisma.$AILogPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one AILog that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AILogFindUniqueOrThrowArgs} args - Arguments to find a AILog
+     * @example
+     * // Get one AILog
+     * const aILog = await prisma.aILog.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AILogFindUniqueOrThrowArgs>(args: SelectSubset<T, AILogFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AILogClient<$Result.GetResult<Prisma.$AILogPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AILog that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AILogFindFirstArgs} args - Arguments to find a AILog
+     * @example
+     * // Get one AILog
+     * const aILog = await prisma.aILog.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AILogFindFirstArgs>(args?: SelectSubset<T, AILogFindFirstArgs<ExtArgs>>): Prisma__AILogClient<$Result.GetResult<Prisma.$AILogPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AILog that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AILogFindFirstOrThrowArgs} args - Arguments to find a AILog
+     * @example
+     * // Get one AILog
+     * const aILog = await prisma.aILog.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AILogFindFirstOrThrowArgs>(args?: SelectSubset<T, AILogFindFirstOrThrowArgs<ExtArgs>>): Prisma__AILogClient<$Result.GetResult<Prisma.$AILogPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more AILogs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AILogFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AILogs
+     * const aILogs = await prisma.aILog.findMany()
+     * 
+     * // Get first 10 AILogs
+     * const aILogs = await prisma.aILog.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const aILogWithIdOnly = await prisma.aILog.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AILogFindManyArgs>(args?: SelectSubset<T, AILogFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AILogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a AILog.
+     * @param {AILogCreateArgs} args - Arguments to create a AILog.
+     * @example
+     * // Create one AILog
+     * const AILog = await prisma.aILog.create({
+     *   data: {
+     *     // ... data to create a AILog
+     *   }
+     * })
+     * 
+     */
+    create<T extends AILogCreateArgs>(args: SelectSubset<T, AILogCreateArgs<ExtArgs>>): Prisma__AILogClient<$Result.GetResult<Prisma.$AILogPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many AILogs.
+     * @param {AILogCreateManyArgs} args - Arguments to create many AILogs.
+     * @example
+     * // Create many AILogs
+     * const aILog = await prisma.aILog.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AILogCreateManyArgs>(args?: SelectSubset<T, AILogCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many AILogs and returns the data saved in the database.
+     * @param {AILogCreateManyAndReturnArgs} args - Arguments to create many AILogs.
+     * @example
+     * // Create many AILogs
+     * const aILog = await prisma.aILog.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many AILogs and only return the `id`
+     * const aILogWithIdOnly = await prisma.aILog.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AILogCreateManyAndReturnArgs>(args?: SelectSubset<T, AILogCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AILogPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a AILog.
+     * @param {AILogDeleteArgs} args - Arguments to delete one AILog.
+     * @example
+     * // Delete one AILog
+     * const AILog = await prisma.aILog.delete({
+     *   where: {
+     *     // ... filter to delete one AILog
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AILogDeleteArgs>(args: SelectSubset<T, AILogDeleteArgs<ExtArgs>>): Prisma__AILogClient<$Result.GetResult<Prisma.$AILogPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one AILog.
+     * @param {AILogUpdateArgs} args - Arguments to update one AILog.
+     * @example
+     * // Update one AILog
+     * const aILog = await prisma.aILog.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AILogUpdateArgs>(args: SelectSubset<T, AILogUpdateArgs<ExtArgs>>): Prisma__AILogClient<$Result.GetResult<Prisma.$AILogPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more AILogs.
+     * @param {AILogDeleteManyArgs} args - Arguments to filter AILogs to delete.
+     * @example
+     * // Delete a few AILogs
+     * const { count } = await prisma.aILog.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AILogDeleteManyArgs>(args?: SelectSubset<T, AILogDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AILogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AILogUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AILogs
+     * const aILog = await prisma.aILog.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AILogUpdateManyArgs>(args: SelectSubset<T, AILogUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AILogs and returns the data updated in the database.
+     * @param {AILogUpdateManyAndReturnArgs} args - Arguments to update many AILogs.
+     * @example
+     * // Update many AILogs
+     * const aILog = await prisma.aILog.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more AILogs and only return the `id`
+     * const aILogWithIdOnly = await prisma.aILog.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends AILogUpdateManyAndReturnArgs>(args: SelectSubset<T, AILogUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AILogPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one AILog.
+     * @param {AILogUpsertArgs} args - Arguments to update or create a AILog.
+     * @example
+     * // Update or create a AILog
+     * const aILog = await prisma.aILog.upsert({
+     *   create: {
+     *     // ... data to create a AILog
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AILog we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AILogUpsertArgs>(args: SelectSubset<T, AILogUpsertArgs<ExtArgs>>): Prisma__AILogClient<$Result.GetResult<Prisma.$AILogPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of AILogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AILogCountArgs} args - Arguments to filter AILogs to count.
+     * @example
+     * // Count the number of AILogs
+     * const count = await prisma.aILog.count({
+     *   where: {
+     *     // ... the filter for the AILogs we want to count
+     *   }
+     * })
+    **/
+    count<T extends AILogCountArgs>(
+      args?: Subset<T, AILogCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AILogCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AILog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AILogAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AILogAggregateArgs>(args: Subset<T, AILogAggregateArgs>): Prisma.PrismaPromise<GetAILogAggregateType<T>>
+
+    /**
+     * Group by AILog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AILogGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AILogGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AILogGroupByArgs['orderBy'] }
+        : { orderBy?: AILogGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AILogGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAILogGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AILog model
+   */
+  readonly fields: AILogFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AILog.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AILogClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AILog model
+   */
+  interface AILogFieldRefs {
+    readonly id: FieldRef<"AILog", 'String'>
+    readonly assistantId: FieldRef<"AILog", 'String'>
+    readonly employeeId: FieldRef<"AILog", 'String'>
+    readonly conversationId: FieldRef<"AILog", 'String'>
+    readonly model: FieldRef<"AILog", 'String'>
+    readonly toolsUsed: FieldRef<"AILog", 'String'>
+    readonly inputTokens: FieldRef<"AILog", 'Int'>
+    readonly outputTokens: FieldRef<"AILog", 'Int'>
+    readonly costUSD: FieldRef<"AILog", 'Float'>
+    readonly durationMs: FieldRef<"AILog", 'Int'>
+    readonly success: FieldRef<"AILog", 'Boolean'>
+    readonly error: FieldRef<"AILog", 'String'>
+    readonly createdAt: FieldRef<"AILog", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AILog findUnique
+   */
+  export type AILogFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AILog
+     */
+    select?: AILogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AILog
+     */
+    omit?: AILogOmit<ExtArgs> | null
+    /**
+     * Filter, which AILog to fetch.
+     */
+    where: AILogWhereUniqueInput
+  }
+
+  /**
+   * AILog findUniqueOrThrow
+   */
+  export type AILogFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AILog
+     */
+    select?: AILogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AILog
+     */
+    omit?: AILogOmit<ExtArgs> | null
+    /**
+     * Filter, which AILog to fetch.
+     */
+    where: AILogWhereUniqueInput
+  }
+
+  /**
+   * AILog findFirst
+   */
+  export type AILogFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AILog
+     */
+    select?: AILogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AILog
+     */
+    omit?: AILogOmit<ExtArgs> | null
+    /**
+     * Filter, which AILog to fetch.
+     */
+    where?: AILogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AILogs to fetch.
+     */
+    orderBy?: AILogOrderByWithRelationInput | AILogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AILogs.
+     */
+    cursor?: AILogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AILogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AILogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AILogs.
+     */
+    distinct?: AILogScalarFieldEnum | AILogScalarFieldEnum[]
+  }
+
+  /**
+   * AILog findFirstOrThrow
+   */
+  export type AILogFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AILog
+     */
+    select?: AILogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AILog
+     */
+    omit?: AILogOmit<ExtArgs> | null
+    /**
+     * Filter, which AILog to fetch.
+     */
+    where?: AILogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AILogs to fetch.
+     */
+    orderBy?: AILogOrderByWithRelationInput | AILogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AILogs.
+     */
+    cursor?: AILogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AILogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AILogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AILogs.
+     */
+    distinct?: AILogScalarFieldEnum | AILogScalarFieldEnum[]
+  }
+
+  /**
+   * AILog findMany
+   */
+  export type AILogFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AILog
+     */
+    select?: AILogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AILog
+     */
+    omit?: AILogOmit<ExtArgs> | null
+    /**
+     * Filter, which AILogs to fetch.
+     */
+    where?: AILogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AILogs to fetch.
+     */
+    orderBy?: AILogOrderByWithRelationInput | AILogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AILogs.
+     */
+    cursor?: AILogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AILogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AILogs.
+     */
+    skip?: number
+    distinct?: AILogScalarFieldEnum | AILogScalarFieldEnum[]
+  }
+
+  /**
+   * AILog create
+   */
+  export type AILogCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AILog
+     */
+    select?: AILogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AILog
+     */
+    omit?: AILogOmit<ExtArgs> | null
+    /**
+     * The data needed to create a AILog.
+     */
+    data?: XOR<AILogCreateInput, AILogUncheckedCreateInput>
+  }
+
+  /**
+   * AILog createMany
+   */
+  export type AILogCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AILogs.
+     */
+    data: AILogCreateManyInput | AILogCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AILog createManyAndReturn
+   */
+  export type AILogCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AILog
+     */
+    select?: AILogSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AILog
+     */
+    omit?: AILogOmit<ExtArgs> | null
+    /**
+     * The data used to create many AILogs.
+     */
+    data: AILogCreateManyInput | AILogCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AILog update
+   */
+  export type AILogUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AILog
+     */
+    select?: AILogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AILog
+     */
+    omit?: AILogOmit<ExtArgs> | null
+    /**
+     * The data needed to update a AILog.
+     */
+    data: XOR<AILogUpdateInput, AILogUncheckedUpdateInput>
+    /**
+     * Choose, which AILog to update.
+     */
+    where: AILogWhereUniqueInput
+  }
+
+  /**
+   * AILog updateMany
+   */
+  export type AILogUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AILogs.
+     */
+    data: XOR<AILogUpdateManyMutationInput, AILogUncheckedUpdateManyInput>
+    /**
+     * Filter which AILogs to update
+     */
+    where?: AILogWhereInput
+    /**
+     * Limit how many AILogs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AILog updateManyAndReturn
+   */
+  export type AILogUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AILog
+     */
+    select?: AILogSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AILog
+     */
+    omit?: AILogOmit<ExtArgs> | null
+    /**
+     * The data used to update AILogs.
+     */
+    data: XOR<AILogUpdateManyMutationInput, AILogUncheckedUpdateManyInput>
+    /**
+     * Filter which AILogs to update
+     */
+    where?: AILogWhereInput
+    /**
+     * Limit how many AILogs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AILog upsert
+   */
+  export type AILogUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AILog
+     */
+    select?: AILogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AILog
+     */
+    omit?: AILogOmit<ExtArgs> | null
+    /**
+     * The filter to search for the AILog to update in case it exists.
+     */
+    where: AILogWhereUniqueInput
+    /**
+     * In case the AILog found by the `where` argument doesn't exist, create a new AILog with this data.
+     */
+    create: XOR<AILogCreateInput, AILogUncheckedCreateInput>
+    /**
+     * In case the AILog was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AILogUpdateInput, AILogUncheckedUpdateInput>
+  }
+
+  /**
+   * AILog delete
+   */
+  export type AILogDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AILog
+     */
+    select?: AILogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AILog
+     */
+    omit?: AILogOmit<ExtArgs> | null
+    /**
+     * Filter which AILog to delete.
+     */
+    where: AILogWhereUniqueInput
+  }
+
+  /**
+   * AILog deleteMany
+   */
+  export type AILogDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AILogs to delete
+     */
+    where?: AILogWhereInput
+    /**
+     * Limit how many AILogs to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * AILog without action
+   */
+  export type AILogDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AILog
+     */
+    select?: AILogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AILog
+     */
+    omit?: AILogOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Model Order
    */
 
@@ -67612,6 +71293,50 @@ export namespace Prisma {
   export type AIAssistantScalarFieldEnum = (typeof AIAssistantScalarFieldEnum)[keyof typeof AIAssistantScalarFieldEnum]
 
 
+  export const AIPendingInfoScalarFieldEnum: {
+    id: 'id',
+    employeeId: 'employeeId',
+    orderId: 'orderId',
+    type: 'type',
+    text: 'text',
+    status: 'status',
+    createdAt: 'createdAt'
+  };
+
+  export type AIPendingInfoScalarFieldEnum = (typeof AIPendingInfoScalarFieldEnum)[keyof typeof AIPendingInfoScalarFieldEnum]
+
+
+  export const AIEscalationScalarFieldEnum: {
+    id: 'id',
+    employeeId: 'employeeId',
+    reason: 'reason',
+    summary: 'summary',
+    status: 'status',
+    createdAt: 'createdAt'
+  };
+
+  export type AIEscalationScalarFieldEnum = (typeof AIEscalationScalarFieldEnum)[keyof typeof AIEscalationScalarFieldEnum]
+
+
+  export const AILogScalarFieldEnum: {
+    id: 'id',
+    assistantId: 'assistantId',
+    employeeId: 'employeeId',
+    conversationId: 'conversationId',
+    model: 'model',
+    toolsUsed: 'toolsUsed',
+    inputTokens: 'inputTokens',
+    outputTokens: 'outputTokens',
+    costUSD: 'costUSD',
+    durationMs: 'durationMs',
+    success: 'success',
+    error: 'error',
+    createdAt: 'createdAt'
+  };
+
+  export type AILogScalarFieldEnum = (typeof AILogScalarFieldEnum)[keyof typeof AILogScalarFieldEnum]
+
+
   export const OrderScalarFieldEnum: {
     id: 'id',
     orderNumber: 'orderNumber',
@@ -68353,6 +72078,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageListRelationFilter
     pushSubscriptions?: PushSubscriptionListRelationFilter
     aiAssistant?: XOR<AIAssistantNullableScalarRelationFilter, AIAssistantWhereInput> | null
+    aiPendingInfo?: AIPendingInfoListRelationFilter
+    aiEscalations?: AIEscalationListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -68401,6 +72128,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageOrderByRelationAggregateInput
     pushSubscriptions?: PushSubscriptionOrderByRelationAggregateInput
     aiAssistant?: AIAssistantOrderByWithRelationInput
+    aiPendingInfo?: AIPendingInfoOrderByRelationAggregateInput
+    aiEscalations?: AIEscalationOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -68452,6 +72181,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageListRelationFilter
     pushSubscriptions?: PushSubscriptionListRelationFilter
     aiAssistant?: XOR<AIAssistantNullableScalarRelationFilter, AIAssistantWhereInput> | null
+    aiPendingInfo?: AIPendingInfoListRelationFilter
+    aiEscalations?: AIEscalationListRelationFilter
   }, "id" | "email" | "affiliateCode">
 
   export type UserOrderByWithAggregationInput = {
@@ -71240,6 +74971,227 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"AIAssistant"> | Date | string
   }
 
+  export type AIPendingInfoWhereInput = {
+    AND?: AIPendingInfoWhereInput | AIPendingInfoWhereInput[]
+    OR?: AIPendingInfoWhereInput[]
+    NOT?: AIPendingInfoWhereInput | AIPendingInfoWhereInput[]
+    id?: StringFilter<"AIPendingInfo"> | string
+    employeeId?: StringFilter<"AIPendingInfo"> | string
+    orderId?: IntNullableFilter<"AIPendingInfo"> | number | null
+    type?: StringFilter<"AIPendingInfo"> | string
+    text?: StringFilter<"AIPendingInfo"> | string
+    status?: StringFilter<"AIPendingInfo"> | string
+    createdAt?: DateTimeFilter<"AIPendingInfo"> | Date | string
+    employee?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type AIPendingInfoOrderByWithRelationInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    orderId?: SortOrderInput | SortOrder
+    type?: SortOrder
+    text?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    employee?: UserOrderByWithRelationInput
+  }
+
+  export type AIPendingInfoWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: AIPendingInfoWhereInput | AIPendingInfoWhereInput[]
+    OR?: AIPendingInfoWhereInput[]
+    NOT?: AIPendingInfoWhereInput | AIPendingInfoWhereInput[]
+    employeeId?: StringFilter<"AIPendingInfo"> | string
+    orderId?: IntNullableFilter<"AIPendingInfo"> | number | null
+    type?: StringFilter<"AIPendingInfo"> | string
+    text?: StringFilter<"AIPendingInfo"> | string
+    status?: StringFilter<"AIPendingInfo"> | string
+    createdAt?: DateTimeFilter<"AIPendingInfo"> | Date | string
+    employee?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type AIPendingInfoOrderByWithAggregationInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    orderId?: SortOrderInput | SortOrder
+    type?: SortOrder
+    text?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    _count?: AIPendingInfoCountOrderByAggregateInput
+    _avg?: AIPendingInfoAvgOrderByAggregateInput
+    _max?: AIPendingInfoMaxOrderByAggregateInput
+    _min?: AIPendingInfoMinOrderByAggregateInput
+    _sum?: AIPendingInfoSumOrderByAggregateInput
+  }
+
+  export type AIPendingInfoScalarWhereWithAggregatesInput = {
+    AND?: AIPendingInfoScalarWhereWithAggregatesInput | AIPendingInfoScalarWhereWithAggregatesInput[]
+    OR?: AIPendingInfoScalarWhereWithAggregatesInput[]
+    NOT?: AIPendingInfoScalarWhereWithAggregatesInput | AIPendingInfoScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"AIPendingInfo"> | string
+    employeeId?: StringWithAggregatesFilter<"AIPendingInfo"> | string
+    orderId?: IntNullableWithAggregatesFilter<"AIPendingInfo"> | number | null
+    type?: StringWithAggregatesFilter<"AIPendingInfo"> | string
+    text?: StringWithAggregatesFilter<"AIPendingInfo"> | string
+    status?: StringWithAggregatesFilter<"AIPendingInfo"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"AIPendingInfo"> | Date | string
+  }
+
+  export type AIEscalationWhereInput = {
+    AND?: AIEscalationWhereInput | AIEscalationWhereInput[]
+    OR?: AIEscalationWhereInput[]
+    NOT?: AIEscalationWhereInput | AIEscalationWhereInput[]
+    id?: StringFilter<"AIEscalation"> | string
+    employeeId?: StringFilter<"AIEscalation"> | string
+    reason?: StringFilter<"AIEscalation"> | string
+    summary?: StringFilter<"AIEscalation"> | string
+    status?: StringFilter<"AIEscalation"> | string
+    createdAt?: DateTimeFilter<"AIEscalation"> | Date | string
+    employee?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type AIEscalationOrderByWithRelationInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    reason?: SortOrder
+    summary?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    employee?: UserOrderByWithRelationInput
+  }
+
+  export type AIEscalationWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: AIEscalationWhereInput | AIEscalationWhereInput[]
+    OR?: AIEscalationWhereInput[]
+    NOT?: AIEscalationWhereInput | AIEscalationWhereInput[]
+    employeeId?: StringFilter<"AIEscalation"> | string
+    reason?: StringFilter<"AIEscalation"> | string
+    summary?: StringFilter<"AIEscalation"> | string
+    status?: StringFilter<"AIEscalation"> | string
+    createdAt?: DateTimeFilter<"AIEscalation"> | Date | string
+    employee?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type AIEscalationOrderByWithAggregationInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    reason?: SortOrder
+    summary?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    _count?: AIEscalationCountOrderByAggregateInput
+    _max?: AIEscalationMaxOrderByAggregateInput
+    _min?: AIEscalationMinOrderByAggregateInput
+  }
+
+  export type AIEscalationScalarWhereWithAggregatesInput = {
+    AND?: AIEscalationScalarWhereWithAggregatesInput | AIEscalationScalarWhereWithAggregatesInput[]
+    OR?: AIEscalationScalarWhereWithAggregatesInput[]
+    NOT?: AIEscalationScalarWhereWithAggregatesInput | AIEscalationScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"AIEscalation"> | string
+    employeeId?: StringWithAggregatesFilter<"AIEscalation"> | string
+    reason?: StringWithAggregatesFilter<"AIEscalation"> | string
+    summary?: StringWithAggregatesFilter<"AIEscalation"> | string
+    status?: StringWithAggregatesFilter<"AIEscalation"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"AIEscalation"> | Date | string
+  }
+
+  export type AILogWhereInput = {
+    AND?: AILogWhereInput | AILogWhereInput[]
+    OR?: AILogWhereInput[]
+    NOT?: AILogWhereInput | AILogWhereInput[]
+    id?: StringFilter<"AILog"> | string
+    assistantId?: StringNullableFilter<"AILog"> | string | null
+    employeeId?: StringNullableFilter<"AILog"> | string | null
+    conversationId?: StringNullableFilter<"AILog"> | string | null
+    model?: StringNullableFilter<"AILog"> | string | null
+    toolsUsed?: StringNullableFilter<"AILog"> | string | null
+    inputTokens?: IntFilter<"AILog"> | number
+    outputTokens?: IntFilter<"AILog"> | number
+    costUSD?: FloatFilter<"AILog"> | number
+    durationMs?: IntFilter<"AILog"> | number
+    success?: BoolFilter<"AILog"> | boolean
+    error?: StringNullableFilter<"AILog"> | string | null
+    createdAt?: DateTimeFilter<"AILog"> | Date | string
+  }
+
+  export type AILogOrderByWithRelationInput = {
+    id?: SortOrder
+    assistantId?: SortOrderInput | SortOrder
+    employeeId?: SortOrderInput | SortOrder
+    conversationId?: SortOrderInput | SortOrder
+    model?: SortOrderInput | SortOrder
+    toolsUsed?: SortOrderInput | SortOrder
+    inputTokens?: SortOrder
+    outputTokens?: SortOrder
+    costUSD?: SortOrder
+    durationMs?: SortOrder
+    success?: SortOrder
+    error?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AILogWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: AILogWhereInput | AILogWhereInput[]
+    OR?: AILogWhereInput[]
+    NOT?: AILogWhereInput | AILogWhereInput[]
+    assistantId?: StringNullableFilter<"AILog"> | string | null
+    employeeId?: StringNullableFilter<"AILog"> | string | null
+    conversationId?: StringNullableFilter<"AILog"> | string | null
+    model?: StringNullableFilter<"AILog"> | string | null
+    toolsUsed?: StringNullableFilter<"AILog"> | string | null
+    inputTokens?: IntFilter<"AILog"> | number
+    outputTokens?: IntFilter<"AILog"> | number
+    costUSD?: FloatFilter<"AILog"> | number
+    durationMs?: IntFilter<"AILog"> | number
+    success?: BoolFilter<"AILog"> | boolean
+    error?: StringNullableFilter<"AILog"> | string | null
+    createdAt?: DateTimeFilter<"AILog"> | Date | string
+  }, "id">
+
+  export type AILogOrderByWithAggregationInput = {
+    id?: SortOrder
+    assistantId?: SortOrderInput | SortOrder
+    employeeId?: SortOrderInput | SortOrder
+    conversationId?: SortOrderInput | SortOrder
+    model?: SortOrderInput | SortOrder
+    toolsUsed?: SortOrderInput | SortOrder
+    inputTokens?: SortOrder
+    outputTokens?: SortOrder
+    costUSD?: SortOrder
+    durationMs?: SortOrder
+    success?: SortOrder
+    error?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: AILogCountOrderByAggregateInput
+    _avg?: AILogAvgOrderByAggregateInput
+    _max?: AILogMaxOrderByAggregateInput
+    _min?: AILogMinOrderByAggregateInput
+    _sum?: AILogSumOrderByAggregateInput
+  }
+
+  export type AILogScalarWhereWithAggregatesInput = {
+    AND?: AILogScalarWhereWithAggregatesInput | AILogScalarWhereWithAggregatesInput[]
+    OR?: AILogScalarWhereWithAggregatesInput[]
+    NOT?: AILogScalarWhereWithAggregatesInput | AILogScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"AILog"> | string
+    assistantId?: StringNullableWithAggregatesFilter<"AILog"> | string | null
+    employeeId?: StringNullableWithAggregatesFilter<"AILog"> | string | null
+    conversationId?: StringNullableWithAggregatesFilter<"AILog"> | string | null
+    model?: StringNullableWithAggregatesFilter<"AILog"> | string | null
+    toolsUsed?: StringNullableWithAggregatesFilter<"AILog"> | string | null
+    inputTokens?: IntWithAggregatesFilter<"AILog"> | number
+    outputTokens?: IntWithAggregatesFilter<"AILog"> | number
+    costUSD?: FloatWithAggregatesFilter<"AILog"> | number
+    durationMs?: IntWithAggregatesFilter<"AILog"> | number
+    success?: BoolWithAggregatesFilter<"AILog"> | boolean
+    error?: StringNullableWithAggregatesFilter<"AILog"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"AILog"> | Date | string
+  }
+
   export type OrderWhereInput = {
     AND?: OrderWhereInput | OrderWhereInput[]
     OR?: OrderWhereInput[]
@@ -73150,6 +77102,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -73196,6 +77150,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantUncheckedCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoUncheckedCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserUpdateInput = {
@@ -73242,6 +77198,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUpdateManyWithoutEmployeeNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -73288,6 +77246,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUncheckedUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUncheckedUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -76408,6 +80368,249 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type AIPendingInfoCreateInput = {
+    id?: string
+    orderId?: number | null
+    type: string
+    text: string
+    status?: string
+    createdAt?: Date | string
+    employee: UserCreateNestedOneWithoutAiPendingInfoInput
+  }
+
+  export type AIPendingInfoUncheckedCreateInput = {
+    id?: string
+    employeeId: string
+    orderId?: number | null
+    type: string
+    text: string
+    status?: string
+    createdAt?: Date | string
+  }
+
+  export type AIPendingInfoUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    orderId?: NullableIntFieldUpdateOperationsInput | number | null
+    type?: StringFieldUpdateOperationsInput | string
+    text?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    employee?: UserUpdateOneRequiredWithoutAiPendingInfoNestedInput
+  }
+
+  export type AIPendingInfoUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    employeeId?: StringFieldUpdateOperationsInput | string
+    orderId?: NullableIntFieldUpdateOperationsInput | number | null
+    type?: StringFieldUpdateOperationsInput | string
+    text?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AIPendingInfoCreateManyInput = {
+    id?: string
+    employeeId: string
+    orderId?: number | null
+    type: string
+    text: string
+    status?: string
+    createdAt?: Date | string
+  }
+
+  export type AIPendingInfoUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    orderId?: NullableIntFieldUpdateOperationsInput | number | null
+    type?: StringFieldUpdateOperationsInput | string
+    text?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AIPendingInfoUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    employeeId?: StringFieldUpdateOperationsInput | string
+    orderId?: NullableIntFieldUpdateOperationsInput | number | null
+    type?: StringFieldUpdateOperationsInput | string
+    text?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AIEscalationCreateInput = {
+    id?: string
+    reason: string
+    summary: string
+    status?: string
+    createdAt?: Date | string
+    employee: UserCreateNestedOneWithoutAiEscalationsInput
+  }
+
+  export type AIEscalationUncheckedCreateInput = {
+    id?: string
+    employeeId: string
+    reason: string
+    summary: string
+    status?: string
+    createdAt?: Date | string
+  }
+
+  export type AIEscalationUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    summary?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    employee?: UserUpdateOneRequiredWithoutAiEscalationsNestedInput
+  }
+
+  export type AIEscalationUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    employeeId?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    summary?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AIEscalationCreateManyInput = {
+    id?: string
+    employeeId: string
+    reason: string
+    summary: string
+    status?: string
+    createdAt?: Date | string
+  }
+
+  export type AIEscalationUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    summary?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AIEscalationUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    employeeId?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    summary?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AILogCreateInput = {
+    id?: string
+    assistantId?: string | null
+    employeeId?: string | null
+    conversationId?: string | null
+    model?: string | null
+    toolsUsed?: string | null
+    inputTokens?: number
+    outputTokens?: number
+    costUSD?: number
+    durationMs?: number
+    success?: boolean
+    error?: string | null
+    createdAt?: Date | string
+  }
+
+  export type AILogUncheckedCreateInput = {
+    id?: string
+    assistantId?: string | null
+    employeeId?: string | null
+    conversationId?: string | null
+    model?: string | null
+    toolsUsed?: string | null
+    inputTokens?: number
+    outputTokens?: number
+    costUSD?: number
+    durationMs?: number
+    success?: boolean
+    error?: string | null
+    createdAt?: Date | string
+  }
+
+  export type AILogUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    assistantId?: NullableStringFieldUpdateOperationsInput | string | null
+    employeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    conversationId?: NullableStringFieldUpdateOperationsInput | string | null
+    model?: NullableStringFieldUpdateOperationsInput | string | null
+    toolsUsed?: NullableStringFieldUpdateOperationsInput | string | null
+    inputTokens?: IntFieldUpdateOperationsInput | number
+    outputTokens?: IntFieldUpdateOperationsInput | number
+    costUSD?: FloatFieldUpdateOperationsInput | number
+    durationMs?: IntFieldUpdateOperationsInput | number
+    success?: BoolFieldUpdateOperationsInput | boolean
+    error?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AILogUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    assistantId?: NullableStringFieldUpdateOperationsInput | string | null
+    employeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    conversationId?: NullableStringFieldUpdateOperationsInput | string | null
+    model?: NullableStringFieldUpdateOperationsInput | string | null
+    toolsUsed?: NullableStringFieldUpdateOperationsInput | string | null
+    inputTokens?: IntFieldUpdateOperationsInput | number
+    outputTokens?: IntFieldUpdateOperationsInput | number
+    costUSD?: FloatFieldUpdateOperationsInput | number
+    durationMs?: IntFieldUpdateOperationsInput | number
+    success?: BoolFieldUpdateOperationsInput | boolean
+    error?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AILogCreateManyInput = {
+    id?: string
+    assistantId?: string | null
+    employeeId?: string | null
+    conversationId?: string | null
+    model?: string | null
+    toolsUsed?: string | null
+    inputTokens?: number
+    outputTokens?: number
+    costUSD?: number
+    durationMs?: number
+    success?: boolean
+    error?: string | null
+    createdAt?: Date | string
+  }
+
+  export type AILogUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    assistantId?: NullableStringFieldUpdateOperationsInput | string | null
+    employeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    conversationId?: NullableStringFieldUpdateOperationsInput | string | null
+    model?: NullableStringFieldUpdateOperationsInput | string | null
+    toolsUsed?: NullableStringFieldUpdateOperationsInput | string | null
+    inputTokens?: IntFieldUpdateOperationsInput | number
+    outputTokens?: IntFieldUpdateOperationsInput | number
+    costUSD?: FloatFieldUpdateOperationsInput | number
+    durationMs?: IntFieldUpdateOperationsInput | number
+    success?: BoolFieldUpdateOperationsInput | boolean
+    error?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AILogUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    assistantId?: NullableStringFieldUpdateOperationsInput | string | null
+    employeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    conversationId?: NullableStringFieldUpdateOperationsInput | string | null
+    model?: NullableStringFieldUpdateOperationsInput | string | null
+    toolsUsed?: NullableStringFieldUpdateOperationsInput | string | null
+    inputTokens?: IntFieldUpdateOperationsInput | number
+    outputTokens?: IntFieldUpdateOperationsInput | number
+    costUSD?: FloatFieldUpdateOperationsInput | number
+    durationMs?: IntFieldUpdateOperationsInput | number
+    success?: BoolFieldUpdateOperationsInput | boolean
+    error?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type OrderCreateInput = {
     orderNumber: string
     usdToTryRateAtOrder?: number | null
@@ -78686,6 +82889,18 @@ export namespace Prisma {
     isNot?: AIAssistantWhereInput | null
   }
 
+  export type AIPendingInfoListRelationFilter = {
+    every?: AIPendingInfoWhereInput
+    some?: AIPendingInfoWhereInput
+    none?: AIPendingInfoWhereInput
+  }
+
+  export type AIEscalationListRelationFilter = {
+    every?: AIEscalationWhereInput
+    some?: AIEscalationWhereInput
+    none?: AIEscalationWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -78776,6 +82991,14 @@ export namespace Prisma {
   }
 
   export type PushSubscriptionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type AIPendingInfoOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type AIEscalationOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -80981,6 +85204,133 @@ export namespace Prisma {
     updatedAt?: SortOrder
   }
 
+  export type AIPendingInfoCountOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    orderId?: SortOrder
+    type?: SortOrder
+    text?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AIPendingInfoAvgOrderByAggregateInput = {
+    orderId?: SortOrder
+  }
+
+  export type AIPendingInfoMaxOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    orderId?: SortOrder
+    type?: SortOrder
+    text?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AIPendingInfoMinOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    orderId?: SortOrder
+    type?: SortOrder
+    text?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AIPendingInfoSumOrderByAggregateInput = {
+    orderId?: SortOrder
+  }
+
+  export type AIEscalationCountOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    reason?: SortOrder
+    summary?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AIEscalationMaxOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    reason?: SortOrder
+    summary?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AIEscalationMinOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    reason?: SortOrder
+    summary?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AILogCountOrderByAggregateInput = {
+    id?: SortOrder
+    assistantId?: SortOrder
+    employeeId?: SortOrder
+    conversationId?: SortOrder
+    model?: SortOrder
+    toolsUsed?: SortOrder
+    inputTokens?: SortOrder
+    outputTokens?: SortOrder
+    costUSD?: SortOrder
+    durationMs?: SortOrder
+    success?: SortOrder
+    error?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AILogAvgOrderByAggregateInput = {
+    inputTokens?: SortOrder
+    outputTokens?: SortOrder
+    costUSD?: SortOrder
+    durationMs?: SortOrder
+  }
+
+  export type AILogMaxOrderByAggregateInput = {
+    id?: SortOrder
+    assistantId?: SortOrder
+    employeeId?: SortOrder
+    conversationId?: SortOrder
+    model?: SortOrder
+    toolsUsed?: SortOrder
+    inputTokens?: SortOrder
+    outputTokens?: SortOrder
+    costUSD?: SortOrder
+    durationMs?: SortOrder
+    success?: SortOrder
+    error?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AILogMinOrderByAggregateInput = {
+    id?: SortOrder
+    assistantId?: SortOrder
+    employeeId?: SortOrder
+    conversationId?: SortOrder
+    model?: SortOrder
+    toolsUsed?: SortOrder
+    inputTokens?: SortOrder
+    outputTokens?: SortOrder
+    costUSD?: SortOrder
+    durationMs?: SortOrder
+    success?: SortOrder
+    error?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AILogSumOrderByAggregateInput = {
+    inputTokens?: SortOrder
+    outputTokens?: SortOrder
+    costUSD?: SortOrder
+    durationMs?: SortOrder
+  }
+
   export type CommissionListRelationFilter = {
     every?: CommissionWhereInput
     some?: CommissionWhereInput
@@ -82455,6 +86805,20 @@ export namespace Prisma {
     connect?: AIAssistantWhereUniqueInput
   }
 
+  export type AIPendingInfoCreateNestedManyWithoutEmployeeInput = {
+    create?: XOR<AIPendingInfoCreateWithoutEmployeeInput, AIPendingInfoUncheckedCreateWithoutEmployeeInput> | AIPendingInfoCreateWithoutEmployeeInput[] | AIPendingInfoUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: AIPendingInfoCreateOrConnectWithoutEmployeeInput | AIPendingInfoCreateOrConnectWithoutEmployeeInput[]
+    createMany?: AIPendingInfoCreateManyEmployeeInputEnvelope
+    connect?: AIPendingInfoWhereUniqueInput | AIPendingInfoWhereUniqueInput[]
+  }
+
+  export type AIEscalationCreateNestedManyWithoutEmployeeInput = {
+    create?: XOR<AIEscalationCreateWithoutEmployeeInput, AIEscalationUncheckedCreateWithoutEmployeeInput> | AIEscalationCreateWithoutEmployeeInput[] | AIEscalationUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: AIEscalationCreateOrConnectWithoutEmployeeInput | AIEscalationCreateOrConnectWithoutEmployeeInput[]
+    createMany?: AIEscalationCreateManyEmployeeInputEnvelope
+    connect?: AIEscalationWhereUniqueInput | AIEscalationWhereUniqueInput[]
+  }
+
   export type UserUncheckedCreateNestedManyWithoutParentInput = {
     create?: XOR<UserCreateWithoutParentInput, UserUncheckedCreateWithoutParentInput> | UserCreateWithoutParentInput[] | UserUncheckedCreateWithoutParentInput[]
     connectOrCreate?: UserCreateOrConnectWithoutParentInput | UserCreateOrConnectWithoutParentInput[]
@@ -82612,6 +86976,20 @@ export namespace Prisma {
     create?: XOR<AIAssistantCreateWithoutUserInput, AIAssistantUncheckedCreateWithoutUserInput>
     connectOrCreate?: AIAssistantCreateOrConnectWithoutUserInput
     connect?: AIAssistantWhereUniqueInput
+  }
+
+  export type AIPendingInfoUncheckedCreateNestedManyWithoutEmployeeInput = {
+    create?: XOR<AIPendingInfoCreateWithoutEmployeeInput, AIPendingInfoUncheckedCreateWithoutEmployeeInput> | AIPendingInfoCreateWithoutEmployeeInput[] | AIPendingInfoUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: AIPendingInfoCreateOrConnectWithoutEmployeeInput | AIPendingInfoCreateOrConnectWithoutEmployeeInput[]
+    createMany?: AIPendingInfoCreateManyEmployeeInputEnvelope
+    connect?: AIPendingInfoWhereUniqueInput | AIPendingInfoWhereUniqueInput[]
+  }
+
+  export type AIEscalationUncheckedCreateNestedManyWithoutEmployeeInput = {
+    create?: XOR<AIEscalationCreateWithoutEmployeeInput, AIEscalationUncheckedCreateWithoutEmployeeInput> | AIEscalationCreateWithoutEmployeeInput[] | AIEscalationUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: AIEscalationCreateOrConnectWithoutEmployeeInput | AIEscalationCreateOrConnectWithoutEmployeeInput[]
+    createMany?: AIEscalationCreateManyEmployeeInputEnvelope
+    connect?: AIEscalationWhereUniqueInput | AIEscalationWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -82991,6 +87369,34 @@ export namespace Prisma {
     update?: XOR<XOR<AIAssistantUpdateToOneWithWhereWithoutUserInput, AIAssistantUpdateWithoutUserInput>, AIAssistantUncheckedUpdateWithoutUserInput>
   }
 
+  export type AIPendingInfoUpdateManyWithoutEmployeeNestedInput = {
+    create?: XOR<AIPendingInfoCreateWithoutEmployeeInput, AIPendingInfoUncheckedCreateWithoutEmployeeInput> | AIPendingInfoCreateWithoutEmployeeInput[] | AIPendingInfoUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: AIPendingInfoCreateOrConnectWithoutEmployeeInput | AIPendingInfoCreateOrConnectWithoutEmployeeInput[]
+    upsert?: AIPendingInfoUpsertWithWhereUniqueWithoutEmployeeInput | AIPendingInfoUpsertWithWhereUniqueWithoutEmployeeInput[]
+    createMany?: AIPendingInfoCreateManyEmployeeInputEnvelope
+    set?: AIPendingInfoWhereUniqueInput | AIPendingInfoWhereUniqueInput[]
+    disconnect?: AIPendingInfoWhereUniqueInput | AIPendingInfoWhereUniqueInput[]
+    delete?: AIPendingInfoWhereUniqueInput | AIPendingInfoWhereUniqueInput[]
+    connect?: AIPendingInfoWhereUniqueInput | AIPendingInfoWhereUniqueInput[]
+    update?: AIPendingInfoUpdateWithWhereUniqueWithoutEmployeeInput | AIPendingInfoUpdateWithWhereUniqueWithoutEmployeeInput[]
+    updateMany?: AIPendingInfoUpdateManyWithWhereWithoutEmployeeInput | AIPendingInfoUpdateManyWithWhereWithoutEmployeeInput[]
+    deleteMany?: AIPendingInfoScalarWhereInput | AIPendingInfoScalarWhereInput[]
+  }
+
+  export type AIEscalationUpdateManyWithoutEmployeeNestedInput = {
+    create?: XOR<AIEscalationCreateWithoutEmployeeInput, AIEscalationUncheckedCreateWithoutEmployeeInput> | AIEscalationCreateWithoutEmployeeInput[] | AIEscalationUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: AIEscalationCreateOrConnectWithoutEmployeeInput | AIEscalationCreateOrConnectWithoutEmployeeInput[]
+    upsert?: AIEscalationUpsertWithWhereUniqueWithoutEmployeeInput | AIEscalationUpsertWithWhereUniqueWithoutEmployeeInput[]
+    createMany?: AIEscalationCreateManyEmployeeInputEnvelope
+    set?: AIEscalationWhereUniqueInput | AIEscalationWhereUniqueInput[]
+    disconnect?: AIEscalationWhereUniqueInput | AIEscalationWhereUniqueInput[]
+    delete?: AIEscalationWhereUniqueInput | AIEscalationWhereUniqueInput[]
+    connect?: AIEscalationWhereUniqueInput | AIEscalationWhereUniqueInput[]
+    update?: AIEscalationUpdateWithWhereUniqueWithoutEmployeeInput | AIEscalationUpdateWithWhereUniqueWithoutEmployeeInput[]
+    updateMany?: AIEscalationUpdateManyWithWhereWithoutEmployeeInput | AIEscalationUpdateManyWithWhereWithoutEmployeeInput[]
+    deleteMany?: AIEscalationScalarWhereInput | AIEscalationScalarWhereInput[]
+  }
+
   export type UserUncheckedUpdateManyWithoutParentNestedInput = {
     create?: XOR<UserCreateWithoutParentInput, UserUncheckedCreateWithoutParentInput> | UserCreateWithoutParentInput[] | UserUncheckedCreateWithoutParentInput[]
     connectOrCreate?: UserCreateOrConnectWithoutParentInput | UserCreateOrConnectWithoutParentInput[]
@@ -83306,6 +87712,34 @@ export namespace Prisma {
     delete?: AIAssistantWhereInput | boolean
     connect?: AIAssistantWhereUniqueInput
     update?: XOR<XOR<AIAssistantUpdateToOneWithWhereWithoutUserInput, AIAssistantUpdateWithoutUserInput>, AIAssistantUncheckedUpdateWithoutUserInput>
+  }
+
+  export type AIPendingInfoUncheckedUpdateManyWithoutEmployeeNestedInput = {
+    create?: XOR<AIPendingInfoCreateWithoutEmployeeInput, AIPendingInfoUncheckedCreateWithoutEmployeeInput> | AIPendingInfoCreateWithoutEmployeeInput[] | AIPendingInfoUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: AIPendingInfoCreateOrConnectWithoutEmployeeInput | AIPendingInfoCreateOrConnectWithoutEmployeeInput[]
+    upsert?: AIPendingInfoUpsertWithWhereUniqueWithoutEmployeeInput | AIPendingInfoUpsertWithWhereUniqueWithoutEmployeeInput[]
+    createMany?: AIPendingInfoCreateManyEmployeeInputEnvelope
+    set?: AIPendingInfoWhereUniqueInput | AIPendingInfoWhereUniqueInput[]
+    disconnect?: AIPendingInfoWhereUniqueInput | AIPendingInfoWhereUniqueInput[]
+    delete?: AIPendingInfoWhereUniqueInput | AIPendingInfoWhereUniqueInput[]
+    connect?: AIPendingInfoWhereUniqueInput | AIPendingInfoWhereUniqueInput[]
+    update?: AIPendingInfoUpdateWithWhereUniqueWithoutEmployeeInput | AIPendingInfoUpdateWithWhereUniqueWithoutEmployeeInput[]
+    updateMany?: AIPendingInfoUpdateManyWithWhereWithoutEmployeeInput | AIPendingInfoUpdateManyWithWhereWithoutEmployeeInput[]
+    deleteMany?: AIPendingInfoScalarWhereInput | AIPendingInfoScalarWhereInput[]
+  }
+
+  export type AIEscalationUncheckedUpdateManyWithoutEmployeeNestedInput = {
+    create?: XOR<AIEscalationCreateWithoutEmployeeInput, AIEscalationUncheckedCreateWithoutEmployeeInput> | AIEscalationCreateWithoutEmployeeInput[] | AIEscalationUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: AIEscalationCreateOrConnectWithoutEmployeeInput | AIEscalationCreateOrConnectWithoutEmployeeInput[]
+    upsert?: AIEscalationUpsertWithWhereUniqueWithoutEmployeeInput | AIEscalationUpsertWithWhereUniqueWithoutEmployeeInput[]
+    createMany?: AIEscalationCreateManyEmployeeInputEnvelope
+    set?: AIEscalationWhereUniqueInput | AIEscalationWhereUniqueInput[]
+    disconnect?: AIEscalationWhereUniqueInput | AIEscalationWhereUniqueInput[]
+    delete?: AIEscalationWhereUniqueInput | AIEscalationWhereUniqueInput[]
+    connect?: AIEscalationWhereUniqueInput | AIEscalationWhereUniqueInput[]
+    update?: AIEscalationUpdateWithWhereUniqueWithoutEmployeeInput | AIEscalationUpdateWithWhereUniqueWithoutEmployeeInput[]
+    updateMany?: AIEscalationUpdateManyWithWhereWithoutEmployeeInput | AIEscalationUpdateManyWithWhereWithoutEmployeeInput[]
+    deleteMany?: AIEscalationScalarWhereInput | AIEscalationScalarWhereInput[]
   }
 
   export type UserCreateNestedManyWithoutPermissionInput = {
@@ -85769,6 +90203,34 @@ export namespace Prisma {
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutAiAssistantInput, UserUpdateWithoutAiAssistantInput>, UserUncheckedUpdateWithoutAiAssistantInput>
   }
 
+  export type UserCreateNestedOneWithoutAiPendingInfoInput = {
+    create?: XOR<UserCreateWithoutAiPendingInfoInput, UserUncheckedCreateWithoutAiPendingInfoInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAiPendingInfoInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutAiPendingInfoNestedInput = {
+    create?: XOR<UserCreateWithoutAiPendingInfoInput, UserUncheckedCreateWithoutAiPendingInfoInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAiPendingInfoInput
+    upsert?: UserUpsertWithoutAiPendingInfoInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutAiPendingInfoInput, UserUpdateWithoutAiPendingInfoInput>, UserUncheckedUpdateWithoutAiPendingInfoInput>
+  }
+
+  export type UserCreateNestedOneWithoutAiEscalationsInput = {
+    create?: XOR<UserCreateWithoutAiEscalationsInput, UserUncheckedCreateWithoutAiEscalationsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAiEscalationsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutAiEscalationsNestedInput = {
+    create?: XOR<UserCreateWithoutAiEscalationsInput, UserUncheckedCreateWithoutAiEscalationsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAiEscalationsInput
+    upsert?: UserUpsertWithoutAiEscalationsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutAiEscalationsInput, UserUpdateWithoutAiEscalationsInput>, UserUncheckedUpdateWithoutAiEscalationsInput>
+  }
+
   export type OrderCreatereceiverPhoneInput = {
     set: string[]
   }
@@ -87208,6 +91670,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserUncheckedCreateWithoutSubordinatesInput = {
@@ -87253,6 +91717,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantUncheckedCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoUncheckedCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserCreateOrConnectWithoutSubordinatesInput = {
@@ -87303,6 +91769,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserUncheckedCreateWithoutParentInput = {
@@ -87348,6 +91816,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantUncheckedCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoUncheckedCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserCreateOrConnectWithoutParentInput = {
@@ -88378,6 +92848,60 @@ export namespace Prisma {
     create: XOR<AIAssistantCreateWithoutUserInput, AIAssistantUncheckedCreateWithoutUserInput>
   }
 
+  export type AIPendingInfoCreateWithoutEmployeeInput = {
+    id?: string
+    orderId?: number | null
+    type: string
+    text: string
+    status?: string
+    createdAt?: Date | string
+  }
+
+  export type AIPendingInfoUncheckedCreateWithoutEmployeeInput = {
+    id?: string
+    orderId?: number | null
+    type: string
+    text: string
+    status?: string
+    createdAt?: Date | string
+  }
+
+  export type AIPendingInfoCreateOrConnectWithoutEmployeeInput = {
+    where: AIPendingInfoWhereUniqueInput
+    create: XOR<AIPendingInfoCreateWithoutEmployeeInput, AIPendingInfoUncheckedCreateWithoutEmployeeInput>
+  }
+
+  export type AIPendingInfoCreateManyEmployeeInputEnvelope = {
+    data: AIPendingInfoCreateManyEmployeeInput | AIPendingInfoCreateManyEmployeeInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AIEscalationCreateWithoutEmployeeInput = {
+    id?: string
+    reason: string
+    summary: string
+    status?: string
+    createdAt?: Date | string
+  }
+
+  export type AIEscalationUncheckedCreateWithoutEmployeeInput = {
+    id?: string
+    reason: string
+    summary: string
+    status?: string
+    createdAt?: Date | string
+  }
+
+  export type AIEscalationCreateOrConnectWithoutEmployeeInput = {
+    where: AIEscalationWhereUniqueInput
+    create: XOR<AIEscalationCreateWithoutEmployeeInput, AIEscalationUncheckedCreateWithoutEmployeeInput>
+  }
+
+  export type AIEscalationCreateManyEmployeeInputEnvelope = {
+    data: AIEscalationCreateManyEmployeeInput | AIEscalationCreateManyEmployeeInput[]
+    skipDuplicates?: boolean
+  }
+
   export type UserUpsertWithoutSubordinatesInput = {
     update: XOR<UserUpdateWithoutSubordinatesInput, UserUncheckedUpdateWithoutSubordinatesInput>
     create: XOR<UserCreateWithoutSubordinatesInput, UserUncheckedCreateWithoutSubordinatesInput>
@@ -88432,6 +92956,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUpdateManyWithoutEmployeeNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSubordinatesInput = {
@@ -88477,6 +93003,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUncheckedUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUncheckedUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type UserUpsertWithWhereUniqueWithoutParentInput = {
@@ -89417,6 +93945,63 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type AIPendingInfoUpsertWithWhereUniqueWithoutEmployeeInput = {
+    where: AIPendingInfoWhereUniqueInput
+    update: XOR<AIPendingInfoUpdateWithoutEmployeeInput, AIPendingInfoUncheckedUpdateWithoutEmployeeInput>
+    create: XOR<AIPendingInfoCreateWithoutEmployeeInput, AIPendingInfoUncheckedCreateWithoutEmployeeInput>
+  }
+
+  export type AIPendingInfoUpdateWithWhereUniqueWithoutEmployeeInput = {
+    where: AIPendingInfoWhereUniqueInput
+    data: XOR<AIPendingInfoUpdateWithoutEmployeeInput, AIPendingInfoUncheckedUpdateWithoutEmployeeInput>
+  }
+
+  export type AIPendingInfoUpdateManyWithWhereWithoutEmployeeInput = {
+    where: AIPendingInfoScalarWhereInput
+    data: XOR<AIPendingInfoUpdateManyMutationInput, AIPendingInfoUncheckedUpdateManyWithoutEmployeeInput>
+  }
+
+  export type AIPendingInfoScalarWhereInput = {
+    AND?: AIPendingInfoScalarWhereInput | AIPendingInfoScalarWhereInput[]
+    OR?: AIPendingInfoScalarWhereInput[]
+    NOT?: AIPendingInfoScalarWhereInput | AIPendingInfoScalarWhereInput[]
+    id?: StringFilter<"AIPendingInfo"> | string
+    employeeId?: StringFilter<"AIPendingInfo"> | string
+    orderId?: IntNullableFilter<"AIPendingInfo"> | number | null
+    type?: StringFilter<"AIPendingInfo"> | string
+    text?: StringFilter<"AIPendingInfo"> | string
+    status?: StringFilter<"AIPendingInfo"> | string
+    createdAt?: DateTimeFilter<"AIPendingInfo"> | Date | string
+  }
+
+  export type AIEscalationUpsertWithWhereUniqueWithoutEmployeeInput = {
+    where: AIEscalationWhereUniqueInput
+    update: XOR<AIEscalationUpdateWithoutEmployeeInput, AIEscalationUncheckedUpdateWithoutEmployeeInput>
+    create: XOR<AIEscalationCreateWithoutEmployeeInput, AIEscalationUncheckedCreateWithoutEmployeeInput>
+  }
+
+  export type AIEscalationUpdateWithWhereUniqueWithoutEmployeeInput = {
+    where: AIEscalationWhereUniqueInput
+    data: XOR<AIEscalationUpdateWithoutEmployeeInput, AIEscalationUncheckedUpdateWithoutEmployeeInput>
+  }
+
+  export type AIEscalationUpdateManyWithWhereWithoutEmployeeInput = {
+    where: AIEscalationScalarWhereInput
+    data: XOR<AIEscalationUpdateManyMutationInput, AIEscalationUncheckedUpdateManyWithoutEmployeeInput>
+  }
+
+  export type AIEscalationScalarWhereInput = {
+    AND?: AIEscalationScalarWhereInput | AIEscalationScalarWhereInput[]
+    OR?: AIEscalationScalarWhereInput[]
+    NOT?: AIEscalationScalarWhereInput | AIEscalationScalarWhereInput[]
+    id?: StringFilter<"AIEscalation"> | string
+    employeeId?: StringFilter<"AIEscalation"> | string
+    reason?: StringFilter<"AIEscalation"> | string
+    summary?: StringFilter<"AIEscalation"> | string
+    status?: StringFilter<"AIEscalation"> | string
+    createdAt?: DateTimeFilter<"AIEscalation"> | Date | string
+  }
+
   export type UserCreateWithoutPermissionInput = {
     id?: string
     username: string
@@ -89460,6 +94045,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserUncheckedCreateWithoutPermissionInput = {
@@ -89505,6 +94092,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantUncheckedCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoUncheckedCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserCreateOrConnectWithoutPermissionInput = {
@@ -91118,6 +95707,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserUncheckedCreateWithoutReviewsInput = {
@@ -91163,6 +95754,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantUncheckedCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoUncheckedCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserCreateOrConnectWithoutReviewsInput = {
@@ -91298,6 +95891,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUpdateManyWithoutEmployeeNestedInput
   }
 
   export type UserUncheckedUpdateWithoutReviewsInput = {
@@ -91343,6 +95938,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUncheckedUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUncheckedUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type ProductStockCreateWithoutWarehouseInput = {
@@ -92382,6 +96979,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserUncheckedCreateWithoutStockMovementsInput = {
@@ -92427,6 +97026,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantUncheckedCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoUncheckedCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserCreateOrConnectWithoutStockMovementsInput = {
@@ -92602,6 +97203,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUpdateManyWithoutEmployeeNestedInput
   }
 
   export type UserUncheckedUpdateWithoutStockMovementsInput = {
@@ -92647,6 +97250,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUncheckedUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUncheckedUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type UserCreateWithoutTargetsInput = {
@@ -92692,6 +97297,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserUncheckedCreateWithoutTargetsInput = {
@@ -92737,6 +97344,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantUncheckedCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoUncheckedCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserCreateOrConnectWithoutTargetsInput = {
@@ -92822,6 +97431,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUpdateManyWithoutEmployeeNestedInput
   }
 
   export type UserUncheckedUpdateWithoutTargetsInput = {
@@ -92867,6 +97478,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUncheckedUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUncheckedUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type TargetProductUpsertWithWhereUniqueWithoutTargetInput = {
@@ -92928,6 +97541,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserUncheckedCreateWithoutActivityTargetsInput = {
@@ -92973,6 +97588,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantUncheckedCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoUncheckedCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserCreateOrConnectWithoutActivityTargetsInput = {
@@ -93034,6 +97651,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUpdateManyWithoutEmployeeNestedInput
   }
 
   export type UserUncheckedUpdateWithoutActivityTargetsInput = {
@@ -93079,6 +97698,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUncheckedUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUncheckedUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type UserTargetCreateWithoutProductsInput = {
@@ -93579,6 +98200,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserUncheckedCreateWithoutCustomersInput = {
@@ -93624,6 +98247,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantUncheckedCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoUncheckedCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserCreateOrConnectWithoutCustomersInput = {
@@ -93802,6 +98427,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserUncheckedCreateWithoutAssignedWholesaleCustomersInput = {
@@ -93847,6 +98474,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantUncheckedCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoUncheckedCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserCreateOrConnectWithoutAssignedWholesaleCustomersInput = {
@@ -94085,6 +98714,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUpdateManyWithoutEmployeeNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAssignedWholesaleCustomersInput = {
@@ -94130,6 +98761,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUncheckedUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUncheckedUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type WholesaleVisitUpsertWithWhereUniqueWithoutWholesaleCustomerInput = {
@@ -94473,6 +99106,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserUncheckedCreateWithoutWholesaleOrdersInput = {
@@ -94518,6 +99153,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantUncheckedCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoUncheckedCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserCreateOrConnectWithoutWholesaleOrdersInput = {
@@ -94800,6 +99437,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUpdateManyWithoutEmployeeNestedInput
   }
 
   export type UserUncheckedUpdateWithoutWholesaleOrdersInput = {
@@ -94845,6 +99484,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUncheckedUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUncheckedUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type WholesaleOrderItemUpsertWithWhereUniqueWithoutOrderInput = {
@@ -95443,6 +100084,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserUncheckedCreateWithoutWholesaleVisitsInput = {
@@ -95488,6 +100131,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantUncheckedCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoUncheckedCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserCreateOrConnectWithoutWholesaleVisitsInput = {
@@ -95620,6 +100265,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUpdateManyWithoutEmployeeNestedInput
   }
 
   export type UserUncheckedUpdateWithoutWholesaleVisitsInput = {
@@ -95665,6 +100312,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUncheckedUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUncheckedUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type ProductCreateWithoutWarrantiesAsProductInput = {
@@ -96811,6 +101460,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserUncheckedCreateWithoutMessageInput = {
@@ -96856,6 +101507,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantUncheckedCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoUncheckedCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserCreateOrConnectWithoutMessageInput = {
@@ -96968,6 +101621,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUpdateManyWithoutEmployeeNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMessageInput = {
@@ -97013,6 +101668,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUncheckedUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUncheckedUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type UserCreateWithoutChatConversationsCreatedInput = {
@@ -97058,6 +101715,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserUncheckedCreateWithoutChatConversationsCreatedInput = {
@@ -97103,6 +101762,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantUncheckedCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoUncheckedCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserCreateOrConnectWithoutChatConversationsCreatedInput = {
@@ -97224,6 +101885,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUpdateManyWithoutEmployeeNestedInput
   }
 
   export type UserUncheckedUpdateWithoutChatConversationsCreatedInput = {
@@ -97269,6 +101932,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUncheckedUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUncheckedUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type ChatParticipantUpsertWithWhereUniqueWithoutConversationInput = {
@@ -97375,6 +102040,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserUncheckedCreateWithoutChatParticipationsInput = {
@@ -97420,6 +102087,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantUncheckedCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoUncheckedCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserCreateOrConnectWithoutChatParticipationsInput = {
@@ -97516,6 +102185,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUpdateManyWithoutEmployeeNestedInput
   }
 
   export type UserUncheckedUpdateWithoutChatParticipationsInput = {
@@ -97561,6 +102232,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUncheckedUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUncheckedUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type ChatConversationCreateWithoutMessagesInput = {
@@ -97635,6 +102308,8 @@ export namespace Prisma {
     chatParticipations?: ChatParticipantCreateNestedManyWithoutUserInput
     pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserUncheckedCreateWithoutChatMessagesInput = {
@@ -97680,6 +102355,8 @@ export namespace Prisma {
     chatParticipations?: ChatParticipantUncheckedCreateNestedManyWithoutUserInput
     pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantUncheckedCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoUncheckedCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserCreateOrConnectWithoutChatMessagesInput = {
@@ -97776,6 +102453,8 @@ export namespace Prisma {
     chatParticipations?: ChatParticipantUpdateManyWithoutUserNestedInput
     pushSubscriptions?: PushSubscriptionUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUpdateManyWithoutEmployeeNestedInput
   }
 
   export type UserUncheckedUpdateWithoutChatMessagesInput = {
@@ -97821,6 +102500,8 @@ export namespace Prisma {
     chatParticipations?: ChatParticipantUncheckedUpdateManyWithoutUserNestedInput
     pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUncheckedUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUncheckedUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type UserCreateWithoutPushSubscriptionsInput = {
@@ -97866,6 +102547,8 @@ export namespace Prisma {
     chatParticipations?: ChatParticipantCreateNestedManyWithoutUserInput
     chatMessages?: ChatMessageCreateNestedManyWithoutSenderInput
     aiAssistant?: AIAssistantCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserUncheckedCreateWithoutPushSubscriptionsInput = {
@@ -97911,6 +102594,8 @@ export namespace Prisma {
     chatParticipations?: ChatParticipantUncheckedCreateNestedManyWithoutUserInput
     chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutSenderInput
     aiAssistant?: AIAssistantUncheckedCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoUncheckedCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserCreateOrConnectWithoutPushSubscriptionsInput = {
@@ -97972,6 +102657,8 @@ export namespace Prisma {
     chatParticipations?: ChatParticipantUpdateManyWithoutUserNestedInput
     chatMessages?: ChatMessageUpdateManyWithoutSenderNestedInput
     aiAssistant?: AIAssistantUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUpdateManyWithoutEmployeeNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPushSubscriptionsInput = {
@@ -98017,6 +102704,8 @@ export namespace Prisma {
     chatParticipations?: ChatParticipantUncheckedUpdateManyWithoutUserNestedInput
     chatMessages?: ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
     aiAssistant?: AIAssistantUncheckedUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUncheckedUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type UserCreateWithoutAiAssistantInput = {
@@ -98062,6 +102751,8 @@ export namespace Prisma {
     chatParticipations?: ChatParticipantCreateNestedManyWithoutUserInput
     chatMessages?: ChatMessageCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutUserInput
+    aiPendingInfo?: AIPendingInfoCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserUncheckedCreateWithoutAiAssistantInput = {
@@ -98107,6 +102798,8 @@ export namespace Prisma {
     chatParticipations?: ChatParticipantUncheckedCreateNestedManyWithoutUserInput
     chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
+    aiPendingInfo?: AIPendingInfoUncheckedCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserCreateOrConnectWithoutAiAssistantInput = {
@@ -98168,6 +102861,8 @@ export namespace Prisma {
     chatParticipations?: ChatParticipantUpdateManyWithoutUserNestedInput
     chatMessages?: ChatMessageUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUpdateManyWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUpdateManyWithoutEmployeeNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAiAssistantInput = {
@@ -98213,6 +102908,416 @@ export namespace Prisma {
     chatParticipations?: ChatParticipantUncheckedUpdateManyWithoutUserNestedInput
     chatMessages?: ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUncheckedUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUncheckedUpdateManyWithoutEmployeeNestedInput
+  }
+
+  export type UserCreateWithoutAiPendingInfoInput = {
+    id?: string
+    username: string
+    email: string
+    phone?: string | null
+    notes?: string | null
+    jobTitle?: string | null
+    avatar?: string | null
+    accountType?: $Enums.AccountType
+    password: string
+    salesCommissionPercent?: number
+    wage?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    isAffiliate?: boolean
+    affiliateApproved?: boolean
+    affiliateCode?: string | null
+    affiliateRequestedAt?: Date | string | null
+    affiliateApprovedAt?: Date | string | null
+    parent?: UserCreateNestedOneWithoutSubordinatesInput
+    subordinates?: UserCreateNestedManyWithoutParentInput
+    orders?: OrderCreateNestedManyWithoutUserInput
+    walletTransfers?: AffiliateWalletTransferCreateNestedManyWithoutUserInput
+    permission?: PermissionCreateNestedOneWithoutUsersInput
+    customers?: CustomerCreateNestedManyWithoutUsersInput
+    message?: MessageCreateNestedManyWithoutUserInput
+    targets?: UserTargetCreateNestedManyWithoutUserInput
+    activityTargets?: UserActivityTargetCreateNestedManyWithoutUserInput
+    salaryAdjustments?: EmployeeSalaryAdjustmentCreateNestedManyWithoutUserInput
+    monthlyNotes?: EmployeeMonthlyNoteCreateNestedManyWithoutUserInput
+    expenses?: ExpenseCreateNestedManyWithoutEmployeeInput
+    stockMovements?: StockMovementCreateNestedManyWithoutUserInput
+    orderStatusLogs?: OrderStatusLogCreateNestedManyWithoutUserInput
+    purchaseInvoices?: PurchaseInvoiceCreateNestedManyWithoutUserInput
+    affiliateLinks?: AffiliateLinkCreateNestedManyWithoutUserInput
+    reviews?: ReviewCreateNestedManyWithoutUserInput
+    assignedWholesaleCustomers?: WholesaleCustomerCreateNestedManyWithoutAssignedUserInput
+    wholesaleVisits?: WholesaleVisitCreateNestedManyWithoutUserInput
+    wholesaleOrders?: WholesaleOrderCreateNestedManyWithoutUserInput
+    chatConversationsCreated?: ChatConversationCreateNestedManyWithoutCreatedByInput
+    chatParticipations?: ChatParticipantCreateNestedManyWithoutUserInput
+    chatMessages?: ChatMessageCreateNestedManyWithoutSenderInput
+    pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutUserInput
+    aiAssistant?: AIAssistantCreateNestedOneWithoutUserInput
+    aiEscalations?: AIEscalationCreateNestedManyWithoutEmployeeInput
+  }
+
+  export type UserUncheckedCreateWithoutAiPendingInfoInput = {
+    id?: string
+    username: string
+    email: string
+    phone?: string | null
+    notes?: string | null
+    jobTitle?: string | null
+    avatar?: string | null
+    accountType?: $Enums.AccountType
+    password: string
+    salesCommissionPercent?: number
+    wage?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    permissionId?: string | null
+    parentId?: string | null
+    isAffiliate?: boolean
+    affiliateApproved?: boolean
+    affiliateCode?: string | null
+    affiliateRequestedAt?: Date | string | null
+    affiliateApprovedAt?: Date | string | null
+    subordinates?: UserUncheckedCreateNestedManyWithoutParentInput
+    orders?: OrderUncheckedCreateNestedManyWithoutUserInput
+    walletTransfers?: AffiliateWalletTransferUncheckedCreateNestedManyWithoutUserInput
+    customers?: CustomerUncheckedCreateNestedManyWithoutUsersInput
+    message?: MessageUncheckedCreateNestedManyWithoutUserInput
+    targets?: UserTargetUncheckedCreateNestedManyWithoutUserInput
+    activityTargets?: UserActivityTargetUncheckedCreateNestedManyWithoutUserInput
+    salaryAdjustments?: EmployeeSalaryAdjustmentUncheckedCreateNestedManyWithoutUserInput
+    monthlyNotes?: EmployeeMonthlyNoteUncheckedCreateNestedManyWithoutUserInput
+    expenses?: ExpenseUncheckedCreateNestedManyWithoutEmployeeInput
+    stockMovements?: StockMovementUncheckedCreateNestedManyWithoutUserInput
+    orderStatusLogs?: OrderStatusLogUncheckedCreateNestedManyWithoutUserInput
+    purchaseInvoices?: PurchaseInvoiceUncheckedCreateNestedManyWithoutUserInput
+    affiliateLinks?: AffiliateLinkUncheckedCreateNestedManyWithoutUserInput
+    reviews?: ReviewUncheckedCreateNestedManyWithoutUserInput
+    assignedWholesaleCustomers?: WholesaleCustomerUncheckedCreateNestedManyWithoutAssignedUserInput
+    wholesaleVisits?: WholesaleVisitUncheckedCreateNestedManyWithoutUserInput
+    wholesaleOrders?: WholesaleOrderUncheckedCreateNestedManyWithoutUserInput
+    chatConversationsCreated?: ChatConversationUncheckedCreateNestedManyWithoutCreatedByInput
+    chatParticipations?: ChatParticipantUncheckedCreateNestedManyWithoutUserInput
+    chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutSenderInput
+    pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
+    aiAssistant?: AIAssistantUncheckedCreateNestedOneWithoutUserInput
+    aiEscalations?: AIEscalationUncheckedCreateNestedManyWithoutEmployeeInput
+  }
+
+  export type UserCreateOrConnectWithoutAiPendingInfoInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutAiPendingInfoInput, UserUncheckedCreateWithoutAiPendingInfoInput>
+  }
+
+  export type UserUpsertWithoutAiPendingInfoInput = {
+    update: XOR<UserUpdateWithoutAiPendingInfoInput, UserUncheckedUpdateWithoutAiPendingInfoInput>
+    create: XOR<UserCreateWithoutAiPendingInfoInput, UserUncheckedCreateWithoutAiPendingInfoInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutAiPendingInfoInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutAiPendingInfoInput, UserUncheckedUpdateWithoutAiPendingInfoInput>
+  }
+
+  export type UserUpdateWithoutAiPendingInfoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    username?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    jobTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    accountType?: EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
+    password?: StringFieldUpdateOperationsInput | string
+    salesCommissionPercent?: FloatFieldUpdateOperationsInput | number
+    wage?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isAffiliate?: BoolFieldUpdateOperationsInput | boolean
+    affiliateApproved?: BoolFieldUpdateOperationsInput | boolean
+    affiliateCode?: NullableStringFieldUpdateOperationsInput | string | null
+    affiliateRequestedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    affiliateApprovedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    parent?: UserUpdateOneWithoutSubordinatesNestedInput
+    subordinates?: UserUpdateManyWithoutParentNestedInput
+    orders?: OrderUpdateManyWithoutUserNestedInput
+    walletTransfers?: AffiliateWalletTransferUpdateManyWithoutUserNestedInput
+    permission?: PermissionUpdateOneWithoutUsersNestedInput
+    customers?: CustomerUpdateManyWithoutUsersNestedInput
+    message?: MessageUpdateManyWithoutUserNestedInput
+    targets?: UserTargetUpdateManyWithoutUserNestedInput
+    activityTargets?: UserActivityTargetUpdateManyWithoutUserNestedInput
+    salaryAdjustments?: EmployeeSalaryAdjustmentUpdateManyWithoutUserNestedInput
+    monthlyNotes?: EmployeeMonthlyNoteUpdateManyWithoutUserNestedInput
+    expenses?: ExpenseUpdateManyWithoutEmployeeNestedInput
+    stockMovements?: StockMovementUpdateManyWithoutUserNestedInput
+    orderStatusLogs?: OrderStatusLogUpdateManyWithoutUserNestedInput
+    purchaseInvoices?: PurchaseInvoiceUpdateManyWithoutUserNestedInput
+    affiliateLinks?: AffiliateLinkUpdateManyWithoutUserNestedInput
+    reviews?: ReviewUpdateManyWithoutUserNestedInput
+    assignedWholesaleCustomers?: WholesaleCustomerUpdateManyWithoutAssignedUserNestedInput
+    wholesaleVisits?: WholesaleVisitUpdateManyWithoutUserNestedInput
+    wholesaleOrders?: WholesaleOrderUpdateManyWithoutUserNestedInput
+    chatConversationsCreated?: ChatConversationUpdateManyWithoutCreatedByNestedInput
+    chatParticipations?: ChatParticipantUpdateManyWithoutUserNestedInput
+    chatMessages?: ChatMessageUpdateManyWithoutSenderNestedInput
+    pushSubscriptions?: PushSubscriptionUpdateManyWithoutUserNestedInput
+    aiAssistant?: AIAssistantUpdateOneWithoutUserNestedInput
+    aiEscalations?: AIEscalationUpdateManyWithoutEmployeeNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutAiPendingInfoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    username?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    jobTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    accountType?: EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
+    password?: StringFieldUpdateOperationsInput | string
+    salesCommissionPercent?: FloatFieldUpdateOperationsInput | number
+    wage?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    permissionId?: NullableStringFieldUpdateOperationsInput | string | null
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    isAffiliate?: BoolFieldUpdateOperationsInput | boolean
+    affiliateApproved?: BoolFieldUpdateOperationsInput | boolean
+    affiliateCode?: NullableStringFieldUpdateOperationsInput | string | null
+    affiliateRequestedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    affiliateApprovedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    subordinates?: UserUncheckedUpdateManyWithoutParentNestedInput
+    orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
+    walletTransfers?: AffiliateWalletTransferUncheckedUpdateManyWithoutUserNestedInput
+    customers?: CustomerUncheckedUpdateManyWithoutUsersNestedInput
+    message?: MessageUncheckedUpdateManyWithoutUserNestedInput
+    targets?: UserTargetUncheckedUpdateManyWithoutUserNestedInput
+    activityTargets?: UserActivityTargetUncheckedUpdateManyWithoutUserNestedInput
+    salaryAdjustments?: EmployeeSalaryAdjustmentUncheckedUpdateManyWithoutUserNestedInput
+    monthlyNotes?: EmployeeMonthlyNoteUncheckedUpdateManyWithoutUserNestedInput
+    expenses?: ExpenseUncheckedUpdateManyWithoutEmployeeNestedInput
+    stockMovements?: StockMovementUncheckedUpdateManyWithoutUserNestedInput
+    orderStatusLogs?: OrderStatusLogUncheckedUpdateManyWithoutUserNestedInput
+    purchaseInvoices?: PurchaseInvoiceUncheckedUpdateManyWithoutUserNestedInput
+    affiliateLinks?: AffiliateLinkUncheckedUpdateManyWithoutUserNestedInput
+    reviews?: ReviewUncheckedUpdateManyWithoutUserNestedInput
+    assignedWholesaleCustomers?: WholesaleCustomerUncheckedUpdateManyWithoutAssignedUserNestedInput
+    wholesaleVisits?: WholesaleVisitUncheckedUpdateManyWithoutUserNestedInput
+    wholesaleOrders?: WholesaleOrderUncheckedUpdateManyWithoutUserNestedInput
+    chatConversationsCreated?: ChatConversationUncheckedUpdateManyWithoutCreatedByNestedInput
+    chatParticipations?: ChatParticipantUncheckedUpdateManyWithoutUserNestedInput
+    chatMessages?: ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+    pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+    aiAssistant?: AIAssistantUncheckedUpdateOneWithoutUserNestedInput
+    aiEscalations?: AIEscalationUncheckedUpdateManyWithoutEmployeeNestedInput
+  }
+
+  export type UserCreateWithoutAiEscalationsInput = {
+    id?: string
+    username: string
+    email: string
+    phone?: string | null
+    notes?: string | null
+    jobTitle?: string | null
+    avatar?: string | null
+    accountType?: $Enums.AccountType
+    password: string
+    salesCommissionPercent?: number
+    wage?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    isAffiliate?: boolean
+    affiliateApproved?: boolean
+    affiliateCode?: string | null
+    affiliateRequestedAt?: Date | string | null
+    affiliateApprovedAt?: Date | string | null
+    parent?: UserCreateNestedOneWithoutSubordinatesInput
+    subordinates?: UserCreateNestedManyWithoutParentInput
+    orders?: OrderCreateNestedManyWithoutUserInput
+    walletTransfers?: AffiliateWalletTransferCreateNestedManyWithoutUserInput
+    permission?: PermissionCreateNestedOneWithoutUsersInput
+    customers?: CustomerCreateNestedManyWithoutUsersInput
+    message?: MessageCreateNestedManyWithoutUserInput
+    targets?: UserTargetCreateNestedManyWithoutUserInput
+    activityTargets?: UserActivityTargetCreateNestedManyWithoutUserInput
+    salaryAdjustments?: EmployeeSalaryAdjustmentCreateNestedManyWithoutUserInput
+    monthlyNotes?: EmployeeMonthlyNoteCreateNestedManyWithoutUserInput
+    expenses?: ExpenseCreateNestedManyWithoutEmployeeInput
+    stockMovements?: StockMovementCreateNestedManyWithoutUserInput
+    orderStatusLogs?: OrderStatusLogCreateNestedManyWithoutUserInput
+    purchaseInvoices?: PurchaseInvoiceCreateNestedManyWithoutUserInput
+    affiliateLinks?: AffiliateLinkCreateNestedManyWithoutUserInput
+    reviews?: ReviewCreateNestedManyWithoutUserInput
+    assignedWholesaleCustomers?: WholesaleCustomerCreateNestedManyWithoutAssignedUserInput
+    wholesaleVisits?: WholesaleVisitCreateNestedManyWithoutUserInput
+    wholesaleOrders?: WholesaleOrderCreateNestedManyWithoutUserInput
+    chatConversationsCreated?: ChatConversationCreateNestedManyWithoutCreatedByInput
+    chatParticipations?: ChatParticipantCreateNestedManyWithoutUserInput
+    chatMessages?: ChatMessageCreateNestedManyWithoutSenderInput
+    pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutUserInput
+    aiAssistant?: AIAssistantCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoCreateNestedManyWithoutEmployeeInput
+  }
+
+  export type UserUncheckedCreateWithoutAiEscalationsInput = {
+    id?: string
+    username: string
+    email: string
+    phone?: string | null
+    notes?: string | null
+    jobTitle?: string | null
+    avatar?: string | null
+    accountType?: $Enums.AccountType
+    password: string
+    salesCommissionPercent?: number
+    wage?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    permissionId?: string | null
+    parentId?: string | null
+    isAffiliate?: boolean
+    affiliateApproved?: boolean
+    affiliateCode?: string | null
+    affiliateRequestedAt?: Date | string | null
+    affiliateApprovedAt?: Date | string | null
+    subordinates?: UserUncheckedCreateNestedManyWithoutParentInput
+    orders?: OrderUncheckedCreateNestedManyWithoutUserInput
+    walletTransfers?: AffiliateWalletTransferUncheckedCreateNestedManyWithoutUserInput
+    customers?: CustomerUncheckedCreateNestedManyWithoutUsersInput
+    message?: MessageUncheckedCreateNestedManyWithoutUserInput
+    targets?: UserTargetUncheckedCreateNestedManyWithoutUserInput
+    activityTargets?: UserActivityTargetUncheckedCreateNestedManyWithoutUserInput
+    salaryAdjustments?: EmployeeSalaryAdjustmentUncheckedCreateNestedManyWithoutUserInput
+    monthlyNotes?: EmployeeMonthlyNoteUncheckedCreateNestedManyWithoutUserInput
+    expenses?: ExpenseUncheckedCreateNestedManyWithoutEmployeeInput
+    stockMovements?: StockMovementUncheckedCreateNestedManyWithoutUserInput
+    orderStatusLogs?: OrderStatusLogUncheckedCreateNestedManyWithoutUserInput
+    purchaseInvoices?: PurchaseInvoiceUncheckedCreateNestedManyWithoutUserInput
+    affiliateLinks?: AffiliateLinkUncheckedCreateNestedManyWithoutUserInput
+    reviews?: ReviewUncheckedCreateNestedManyWithoutUserInput
+    assignedWholesaleCustomers?: WholesaleCustomerUncheckedCreateNestedManyWithoutAssignedUserInput
+    wholesaleVisits?: WholesaleVisitUncheckedCreateNestedManyWithoutUserInput
+    wholesaleOrders?: WholesaleOrderUncheckedCreateNestedManyWithoutUserInput
+    chatConversationsCreated?: ChatConversationUncheckedCreateNestedManyWithoutCreatedByInput
+    chatParticipations?: ChatParticipantUncheckedCreateNestedManyWithoutUserInput
+    chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutSenderInput
+    pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
+    aiAssistant?: AIAssistantUncheckedCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoUncheckedCreateNestedManyWithoutEmployeeInput
+  }
+
+  export type UserCreateOrConnectWithoutAiEscalationsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutAiEscalationsInput, UserUncheckedCreateWithoutAiEscalationsInput>
+  }
+
+  export type UserUpsertWithoutAiEscalationsInput = {
+    update: XOR<UserUpdateWithoutAiEscalationsInput, UserUncheckedUpdateWithoutAiEscalationsInput>
+    create: XOR<UserCreateWithoutAiEscalationsInput, UserUncheckedCreateWithoutAiEscalationsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutAiEscalationsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutAiEscalationsInput, UserUncheckedUpdateWithoutAiEscalationsInput>
+  }
+
+  export type UserUpdateWithoutAiEscalationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    username?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    jobTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    accountType?: EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
+    password?: StringFieldUpdateOperationsInput | string
+    salesCommissionPercent?: FloatFieldUpdateOperationsInput | number
+    wage?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isAffiliate?: BoolFieldUpdateOperationsInput | boolean
+    affiliateApproved?: BoolFieldUpdateOperationsInput | boolean
+    affiliateCode?: NullableStringFieldUpdateOperationsInput | string | null
+    affiliateRequestedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    affiliateApprovedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    parent?: UserUpdateOneWithoutSubordinatesNestedInput
+    subordinates?: UserUpdateManyWithoutParentNestedInput
+    orders?: OrderUpdateManyWithoutUserNestedInput
+    walletTransfers?: AffiliateWalletTransferUpdateManyWithoutUserNestedInput
+    permission?: PermissionUpdateOneWithoutUsersNestedInput
+    customers?: CustomerUpdateManyWithoutUsersNestedInput
+    message?: MessageUpdateManyWithoutUserNestedInput
+    targets?: UserTargetUpdateManyWithoutUserNestedInput
+    activityTargets?: UserActivityTargetUpdateManyWithoutUserNestedInput
+    salaryAdjustments?: EmployeeSalaryAdjustmentUpdateManyWithoutUserNestedInput
+    monthlyNotes?: EmployeeMonthlyNoteUpdateManyWithoutUserNestedInput
+    expenses?: ExpenseUpdateManyWithoutEmployeeNestedInput
+    stockMovements?: StockMovementUpdateManyWithoutUserNestedInput
+    orderStatusLogs?: OrderStatusLogUpdateManyWithoutUserNestedInput
+    purchaseInvoices?: PurchaseInvoiceUpdateManyWithoutUserNestedInput
+    affiliateLinks?: AffiliateLinkUpdateManyWithoutUserNestedInput
+    reviews?: ReviewUpdateManyWithoutUserNestedInput
+    assignedWholesaleCustomers?: WholesaleCustomerUpdateManyWithoutAssignedUserNestedInput
+    wholesaleVisits?: WholesaleVisitUpdateManyWithoutUserNestedInput
+    wholesaleOrders?: WholesaleOrderUpdateManyWithoutUserNestedInput
+    chatConversationsCreated?: ChatConversationUpdateManyWithoutCreatedByNestedInput
+    chatParticipations?: ChatParticipantUpdateManyWithoutUserNestedInput
+    chatMessages?: ChatMessageUpdateManyWithoutSenderNestedInput
+    pushSubscriptions?: PushSubscriptionUpdateManyWithoutUserNestedInput
+    aiAssistant?: AIAssistantUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUpdateManyWithoutEmployeeNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutAiEscalationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    username?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    jobTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    accountType?: EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
+    password?: StringFieldUpdateOperationsInput | string
+    salesCommissionPercent?: FloatFieldUpdateOperationsInput | number
+    wage?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    permissionId?: NullableStringFieldUpdateOperationsInput | string | null
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    isAffiliate?: BoolFieldUpdateOperationsInput | boolean
+    affiliateApproved?: BoolFieldUpdateOperationsInput | boolean
+    affiliateCode?: NullableStringFieldUpdateOperationsInput | string | null
+    affiliateRequestedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    affiliateApprovedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    subordinates?: UserUncheckedUpdateManyWithoutParentNestedInput
+    orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
+    walletTransfers?: AffiliateWalletTransferUncheckedUpdateManyWithoutUserNestedInput
+    customers?: CustomerUncheckedUpdateManyWithoutUsersNestedInput
+    message?: MessageUncheckedUpdateManyWithoutUserNestedInput
+    targets?: UserTargetUncheckedUpdateManyWithoutUserNestedInput
+    activityTargets?: UserActivityTargetUncheckedUpdateManyWithoutUserNestedInput
+    salaryAdjustments?: EmployeeSalaryAdjustmentUncheckedUpdateManyWithoutUserNestedInput
+    monthlyNotes?: EmployeeMonthlyNoteUncheckedUpdateManyWithoutUserNestedInput
+    expenses?: ExpenseUncheckedUpdateManyWithoutEmployeeNestedInput
+    stockMovements?: StockMovementUncheckedUpdateManyWithoutUserNestedInput
+    orderStatusLogs?: OrderStatusLogUncheckedUpdateManyWithoutUserNestedInput
+    purchaseInvoices?: PurchaseInvoiceUncheckedUpdateManyWithoutUserNestedInput
+    affiliateLinks?: AffiliateLinkUncheckedUpdateManyWithoutUserNestedInput
+    reviews?: ReviewUncheckedUpdateManyWithoutUserNestedInput
+    assignedWholesaleCustomers?: WholesaleCustomerUncheckedUpdateManyWithoutAssignedUserNestedInput
+    wholesaleVisits?: WholesaleVisitUncheckedUpdateManyWithoutUserNestedInput
+    wholesaleOrders?: WholesaleOrderUncheckedUpdateManyWithoutUserNestedInput
+    chatConversationsCreated?: ChatConversationUncheckedUpdateManyWithoutCreatedByNestedInput
+    chatParticipations?: ChatParticipantUncheckedUpdateManyWithoutUserNestedInput
+    chatMessages?: ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+    pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+    aiAssistant?: AIAssistantUncheckedUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type CustomerCreateWithoutOrdersInput = {
@@ -98303,6 +103408,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserUncheckedCreateWithoutOrdersInput = {
@@ -98348,6 +103455,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantUncheckedCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoUncheckedCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserCreateOrConnectWithoutOrdersInput = {
@@ -98638,6 +103747,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUpdateManyWithoutEmployeeNestedInput
   }
 
   export type UserUncheckedUpdateWithoutOrdersInput = {
@@ -98683,6 +103794,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUncheckedUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUncheckedUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type OrderItemUpsertWithWhereUniqueWithoutOrderInput = {
@@ -98875,6 +103988,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserUncheckedCreateWithoutExpensesInput = {
@@ -98920,6 +104035,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantUncheckedCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoUncheckedCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserCreateOrConnectWithoutExpensesInput = {
@@ -98981,6 +104098,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUpdateManyWithoutEmployeeNestedInput
   }
 
   export type UserUncheckedUpdateWithoutExpensesInput = {
@@ -99026,6 +104145,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUncheckedUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUncheckedUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type OrderCreateWithoutShippingInput = {
@@ -99727,6 +104848,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserUncheckedCreateWithoutSalaryAdjustmentsInput = {
@@ -99772,6 +104895,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantUncheckedCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoUncheckedCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserCreateOrConnectWithoutSalaryAdjustmentsInput = {
@@ -99833,6 +104958,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUpdateManyWithoutEmployeeNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSalaryAdjustmentsInput = {
@@ -99878,6 +105005,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUncheckedUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUncheckedUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type UserCreateWithoutMonthlyNotesInput = {
@@ -99923,6 +105052,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserUncheckedCreateWithoutMonthlyNotesInput = {
@@ -99968,6 +105099,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantUncheckedCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoUncheckedCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserCreateOrConnectWithoutMonthlyNotesInput = {
@@ -100029,6 +105162,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUpdateManyWithoutEmployeeNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMonthlyNotesInput = {
@@ -100074,6 +105209,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUncheckedUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUncheckedUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type UserCreateWithoutAffiliateLinksInput = {
@@ -100119,6 +105256,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserUncheckedCreateWithoutAffiliateLinksInput = {
@@ -100164,6 +105303,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantUncheckedCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoUncheckedCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserCreateOrConnectWithoutAffiliateLinksInput = {
@@ -100348,6 +105489,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUpdateManyWithoutEmployeeNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAffiliateLinksInput = {
@@ -100393,6 +105536,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUncheckedUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUncheckedUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type ProductUpsertWithoutAffiliateLinksInput = {
@@ -101170,6 +106315,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserUncheckedCreateWithoutWalletTransfersInput = {
@@ -101215,6 +106362,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantUncheckedCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoUncheckedCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserCreateOrConnectWithoutWalletTransfersInput = {
@@ -101276,6 +106425,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUpdateManyWithoutEmployeeNestedInput
   }
 
   export type UserUncheckedUpdateWithoutWalletTransfersInput = {
@@ -101321,6 +106472,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUncheckedUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUncheckedUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type WhatsAppMessageCreateWithoutConversationInput = {
@@ -101683,6 +106836,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserUncheckedCreateWithoutOrderStatusLogsInput = {
@@ -101728,6 +106883,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantUncheckedCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoUncheckedCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserCreateOrConnectWithoutOrderStatusLogsInput = {
@@ -101991,6 +107148,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUpdateManyWithoutEmployeeNestedInput
   }
 
   export type UserUncheckedUpdateWithoutOrderStatusLogsInput = {
@@ -102036,6 +107195,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUncheckedUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUncheckedUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type WarehouseCreateWithoutPurchaseInvoicesInput = {
@@ -102115,6 +107276,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserUncheckedCreateWithoutPurchaseInvoicesInput = {
@@ -102160,6 +107323,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedCreateNestedManyWithoutSenderInput
     pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
     aiAssistant?: AIAssistantUncheckedCreateNestedOneWithoutUserInput
+    aiPendingInfo?: AIPendingInfoUncheckedCreateNestedManyWithoutEmployeeInput
+    aiEscalations?: AIEscalationUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type UserCreateOrConnectWithoutPurchaseInvoicesInput = {
@@ -102284,6 +107449,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUpdateManyWithoutEmployeeNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPurchaseInvoicesInput = {
@@ -102329,6 +107496,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUncheckedUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUncheckedUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type PurchaseInvoiceItemUpsertWithWhereUniqueWithoutInvoiceInput = {
@@ -102871,6 +108040,23 @@ export namespace Prisma {
     createdAt?: Date | string
   }
 
+  export type AIPendingInfoCreateManyEmployeeInput = {
+    id?: string
+    orderId?: number | null
+    type: string
+    text: string
+    status?: string
+    createdAt?: Date | string
+  }
+
+  export type AIEscalationCreateManyEmployeeInput = {
+    id?: string
+    reason: string
+    summary: string
+    status?: string
+    createdAt?: Date | string
+  }
+
   export type UserUpdateWithoutParentInput = {
     id?: StringFieldUpdateOperationsInput | string
     username?: StringFieldUpdateOperationsInput | string
@@ -102914,6 +108100,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUpdateManyWithoutEmployeeNestedInput
   }
 
   export type UserUncheckedUpdateWithoutParentInput = {
@@ -102959,6 +108147,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUncheckedUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUncheckedUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type UserUncheckedUpdateManyWithoutParentInput = {
@@ -103961,6 +109151,57 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type AIPendingInfoUpdateWithoutEmployeeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    orderId?: NullableIntFieldUpdateOperationsInput | number | null
+    type?: StringFieldUpdateOperationsInput | string
+    text?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AIPendingInfoUncheckedUpdateWithoutEmployeeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    orderId?: NullableIntFieldUpdateOperationsInput | number | null
+    type?: StringFieldUpdateOperationsInput | string
+    text?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AIPendingInfoUncheckedUpdateManyWithoutEmployeeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    orderId?: NullableIntFieldUpdateOperationsInput | number | null
+    type?: StringFieldUpdateOperationsInput | string
+    text?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AIEscalationUpdateWithoutEmployeeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    summary?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AIEscalationUncheckedUpdateWithoutEmployeeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    summary?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AIEscalationUncheckedUpdateManyWithoutEmployeeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    summary?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type UserCreateManyPermissionInput = {
     id?: string
     username: string
@@ -104026,6 +109267,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUpdateManyWithoutEmployeeNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPermissionInput = {
@@ -104071,6 +109314,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUncheckedUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUncheckedUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type UserUncheckedUpdateManyWithoutPermissionInput = {
@@ -105913,6 +111158,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUpdateManyWithoutEmployeeNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCustomersInput = {
@@ -105958,6 +111205,8 @@ export namespace Prisma {
     chatMessages?: ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
     pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUncheckedUpdateOneWithoutUserNestedInput
+    aiPendingInfo?: AIPendingInfoUncheckedUpdateManyWithoutEmployeeNestedInput
+    aiEscalations?: AIEscalationUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type UserUncheckedUpdateManyWithoutCustomersInput = {

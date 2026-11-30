@@ -565,6 +565,41 @@ exports.Prisma.AIAssistantScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.AIPendingInfoScalarFieldEnum = {
+  id: 'id',
+  employeeId: 'employeeId',
+  orderId: 'orderId',
+  type: 'type',
+  text: 'text',
+  status: 'status',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.AIEscalationScalarFieldEnum = {
+  id: 'id',
+  employeeId: 'employeeId',
+  reason: 'reason',
+  summary: 'summary',
+  status: 'status',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.AILogScalarFieldEnum = {
+  id: 'id',
+  assistantId: 'assistantId',
+  employeeId: 'employeeId',
+  conversationId: 'conversationId',
+  model: 'model',
+  toolsUsed: 'toolsUsed',
+  inputTokens: 'inputTokens',
+  outputTokens: 'outputTokens',
+  costUSD: 'costUSD',
+  durationMs: 'durationMs',
+  success: 'success',
+  error: 'error',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.OrderScalarFieldEnum = {
   id: 'id',
   orderNumber: 'orderNumber',
@@ -1009,6 +1044,9 @@ exports.Prisma.ModelName = {
   ChatMessage: 'ChatMessage',
   PushSubscription: 'PushSubscription',
   AIAssistant: 'AIAssistant',
+  AIPendingInfo: 'AIPendingInfo',
+  AIEscalation: 'AIEscalation',
+  AILog: 'AILog',
   Order: 'Order',
   Expense: 'Expense',
   shipping: 'shipping',
