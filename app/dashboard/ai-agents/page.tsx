@@ -15,8 +15,10 @@ import toast from "react-hot-toast";
 
 const MODEL_OPTIONS = [
   { value: "claude-haiku-4-5", label: "Claude Haiku 4.5 — سريع واقتصادي (موصى به)" },
-  { value: "claude-sonnet-4-5", label: "Claude Sonnet 4.5 — متوازن" },
-  { value: "claude-opus-4-1", label: "Claude Opus 4.1 — الأقوى (أعلى تكلفة)" },
+  { value: "claude-sonnet-4-6", label: "Claude Sonnet 4.6 — متوازن" },
+  { value: "claude-sonnet-5-5", label: "Claude Sonnet 5.5 — الأحدث والأدق" },
+  { value: "claude-opus-4-8", label: "Claude Opus 4.8 — قوي" },
+  { value: "claude-opus-5-5", label: "Claude Opus 5.5 — الأقوى (أعلى تكلفة)" },
 ];
 
 const PERMISSION_GROUPS = [

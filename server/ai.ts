@@ -23,9 +23,27 @@ const DEFAULT_MODEL = "claude-haiku-4-5";
 // أسعار التوكنز بالدولار لكل مليون توكن (تقدير التكلفة في ai_logs)
 const MODEL_RATES: Record<string, { input: number; output: number }> = {
     "claude-haiku-4-5": { input: 1, output: 5 },
-    "claude-sonnet-4-5": { input: 3, output: 15 },
-    "claude-opus-4-1": { input: 15, output: 75 },
+    "claude-sonnet-4-6": { input: 3, output: 15 },
+    "claude-sonnet-5-5": { input: 2, output: 10 },
+    "claude-opus-4-8": { input: 5, output: 25 },
+    "claude-opus-5-5": { input: 4, output: 20 },
 };
+
+// إذا كان النموذج المطلوب متقاعداً لدى Anthropic (404 not_found_error)
+// نعيد المحاولة مرة واحدة بالنموذج الافتراضي بدل فشل الرد كله
+async function createWithModelFallback(
+    client: Anthropic,
+    params: Anthropic.MessageCreateParamsNonStreaming
+) {
+    try {
+        return await client.messages.create(params);
+    } catch (error: any) {
+        const isRetiredModel =
+            error?.status === 404 && String(error?.message || "").includes("not_found_error");
+        if (!isRetiredModel || params.model === DEFAULT_MODEL) throw error;
+        return await client.messages.create({ ...params, model: DEFAULT_MODEL });
+    }
+}
 
 const DELIVERED_STATUSES = ["تم تسليم الطلب"];
 const CANCELLED_RETURNED_STATUSES = ["تم الغاء الطلب", "تم إلغاء الطلب", "فشل التسليم مرتجع"];
@@ -545,7 +563,7 @@ export async function requestAIReply(conversationId: string) {
         let replyText = "";
 
         for (let iteration = 0; iteration < MAX_TOOL_ITERATIONS; iteration++) {
-            const response = await client.messages.create({
+            const response = await createWithModelFallback(client, {
                 model,
                 max_tokens: MAX_REPLY_TOKENS,
                 system: systemPrompt,
