@@ -159,10 +159,16 @@ export async function createAIAgent(input: {
     }
 }
 
-// تعديل إعدادات وكيل (التعليمات/النموذج/المسمى/التفعيل) — للأدمن فقط
+// تعديل إعدادات وكيل (التعليمات/النموذج/المسمى/التفعيل/الصلاحيات) — للأدمن فقط
 export async function updateAIAgent(
     agentId: string,
-    input: { roleTitle?: string; systemPrompt?: string; model?: string; isActive?: boolean }
+    input: {
+        roleTitle?: string;
+        systemPrompt?: string;
+        model?: string;
+        isActive?: boolean;
+        permissions?: Record<string, boolean>;
+    }
 ) {
     try {
         const currentUser = await getCurrentSessionUser();
@@ -176,14 +182,54 @@ export async function updateAIAgent(
         if (input.model !== undefined) data.model = String(input.model).trim() || DEFAULT_MODEL;
         if (input.isActive !== undefined) data.isActive = Boolean(input.isActive);
 
-        if (Object.keys(data).length === 0) {
+        // undefined = لا تغيير في الصلاحيات؛ كائن = استبدال كامل لأعلام الصلاحيات
+        const permissionData: Record<string, boolean> | null =
+            input.permissions === undefined
+                ? null
+                : Object.fromEntries(PERMISSION_KEYS.map((key) => [key, Boolean(input.permissions?.[key])]));
+
+        if (Object.keys(data).length === 0 && !permissionData) {
             return { success: false, error: "لا توجد تغييرات لحفظها" };
         }
 
-        await prisma.aIAssistant.update({
-            where: { id: String(agentId || '') },
-            data,
-        });
+        // حفظ الصلاحيات في دور مخصص بالوكيل — الأدوار المشتركة (مثل "AI Assistant" لدور seed)
+        // لا تُعدّل أبداً حتى لا تتأثر وكلاء آخرون مرتبطون بالدور نفسه
+        if (permissionData) {
+            const assistant = await prisma.aIAssistant.findUnique({
+                where: { id: String(agentId || '') },
+                include: { user: { include: { permission: true } } },
+            });
+            if (!assistant?.user) {
+                return { success: false, error: "الوكيل غير موجود" };
+            }
+
+            const dedicatedRoleName = `AI: ${assistant.user.username}`;
+            const currentPermission = assistant.user.permission;
+
+            await prisma.$transaction(async (tx) => {
+                if (currentPermission && currentPermission.roleName === dedicatedRoleName) {
+                    await tx.permission.update({
+                        where: { id: currentPermission.id },
+                        data: permissionData,
+                    });
+                } else {
+                    const permission = await tx.permission.create({
+                        data: { roleName: dedicatedRoleName, ...permissionData },
+                    });
+                    await tx.user.update({
+                        where: { id: assistant.userId },
+                        data: { permissionId: permission.id },
+                    });
+                }
+            });
+        }
+
+        if (Object.keys(data).length > 0) {
+            await prisma.aIAssistant.update({
+                where: { id: String(agentId || '') },
+                data,
+            });
+        }
 
         return { success: true };
     } catch (error: any) {

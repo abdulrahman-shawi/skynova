@@ -49,6 +49,109 @@ const SINGLE_PERMISSIONS = [
   { key: "accessTurkey", label: "مستودعات تركيا" },
 ];
 
+const ALL_PERMISSION_KEYS = [
+  ...PERMISSION_GROUPS.flatMap((group) => ACTIONS.map((action) => `${action.id}${group.suffix}`)),
+  ...SINGLE_PERMISSIONS.map((single) => single.key),
+];
+
+// خريطة صلاحيات كاملة بقيمة واحدة (لأزرار تحديد الكل / إلغاء الكل)
+function buildAllPermissions(value: boolean): Record<string, boolean> {
+  return Object.fromEntries(ALL_PERMISSION_KEYS.map((key) => [key, value]));
+}
+
+// استخراج أعلام الصلاحيات من سجل Permission الخاص بالوكيل (يُهيأ بها نموذج التعديل)
+function extractPermissions(permission: any): Record<string, boolean> {
+  const next: Record<string, boolean> = {};
+  for (const key of ALL_PERMISSION_KEYS) {
+    next[key] = Boolean(permission?.[key]);
+  }
+  return next;
+}
+
+// مصفوفة الصلاحيات المشتركة بين نافذتي الإنشاء والتعديل
+function PermissionMatrix({
+  permissions,
+  onToggle,
+  onSetAll,
+}: {
+  permissions: Record<string, boolean>;
+  onToggle: (key: string) => void;
+  onSetAll: (value: boolean) => void;
+}) {
+  return (
+    <div>
+      <div className="flex items-center justify-between mb-3">
+        <label className="text-sm font-medium text-slate-700 dark:text-slate-200">صلاحيات الوكيل</label>
+        <div className="flex gap-2">
+          <button
+            type="button"
+            onClick={() => onSetAll(true)}
+            className="text-xs font-bold text-violet-600 hover:underline"
+          >
+            تحديد الكل
+          </button>
+          <button
+            type="button"
+            onClick={() => onSetAll(false)}
+            className="text-xs font-bold text-slate-400 hover:underline"
+          >
+            إلغاء الكل
+          </button>
+        </div>
+      </div>
+      <div className="space-y-3">
+        {PERMISSION_GROUPS.map((group) => (
+          <div key={group.suffix} className="border border-slate-100 dark:border-slate-800 rounded-xl p-3">
+            <p className="text-xs font-black text-slate-600 dark:text-slate-300 mb-2">{group.title}</p>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+              {ACTIONS.map((action) => {
+                const key = `${action.id}${group.suffix}`;
+                const active = Boolean(permissions?.[key]);
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => onToggle(key)}
+                    className={`px-3 py-2 rounded-lg border text-xs font-bold transition-all ${
+                      active
+                        ? "bg-violet-50 border-violet-500 text-violet-700 dark:bg-violet-900/20 dark:text-violet-300"
+                        : "border-slate-200 dark:border-slate-700 text-slate-400 hover:border-slate-300"
+                    }`}
+                  >
+                    {action.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+        <div className="border border-slate-100 dark:border-slate-800 rounded-xl p-3">
+          <p className="text-xs font-black text-slate-600 dark:text-slate-300 mb-2">صلاحيات عامة</p>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
+            {SINGLE_PERMISSIONS.map((single) => {
+              const active = Boolean(permissions?.[single.key]);
+              return (
+                <button
+                  key={single.key}
+                  type="button"
+                  onClick={() => onToggle(single.key)}
+                  className={`px-3 py-2 rounded-lg border text-xs font-bold transition-all ${
+                    active
+                      ? "bg-violet-50 border-violet-500 text-violet-700 dark:bg-violet-900/20 dark:text-violet-300"
+                      : "border-slate-200 dark:border-slate-700 text-slate-400 hover:border-slate-300"
+                  }`}
+                >
+                  {single.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 const emptyForm = {
   username: "",
   roleTitle: "",
@@ -92,17 +195,19 @@ export default function AIAgentsPage() {
     }));
   };
 
+  const toggleEditingPermission = (key: string) => {
+    setEditingAgent((prev: any) => ({
+      ...prev,
+      permissions: { ...prev.permissions, [key]: !prev.permissions?.[key] },
+    }));
+  };
+
   const setAllPermissions = (value: boolean) => {
-    const next: Record<string, boolean> = {};
-    PERMISSION_GROUPS.forEach((group) => {
-      ACTIONS.forEach((action) => {
-        next[`${action.id}${group.suffix}`] = value;
-      });
-    });
-    SINGLE_PERMISSIONS.forEach((single) => {
-      next[single.key] = value;
-    });
-    setForm((prev: any) => ({ ...prev, permissions: next }));
+    setForm((prev: any) => ({ ...prev, permissions: buildAllPermissions(value) }));
+  };
+
+  const setAllEditingPermissions = (value: boolean) => {
+    setEditingAgent((prev: any) => ({ ...prev, permissions: buildAllPermissions(value) }));
   };
 
   const handleCreate = async () => {
@@ -132,6 +237,7 @@ export default function AIAgentsPage() {
         systemPrompt: editingAgent.systemPrompt,
         model: editingAgent.model,
         isActive: editingAgent.isActive,
+        permissions: editingAgent.permissions,
       });
       if (!res.success) {
         throw new Error(String(res.error || "تعذر التحديث"));
@@ -246,7 +352,7 @@ export default function AIAgentsPage() {
                 <Button
                   variant="outline"
                   size="sm"
-                  onClick={() => setEditingAgent({ ...agent })}
+                  onClick={() => setEditingAgent({ ...agent, permissions: extractPermissions(agent.user?.permission) })}
                 >
                   <Pencil size={14} className="ml-1" />
                   تعديل
@@ -309,76 +415,7 @@ export default function AIAgentsPage() {
             />
           </div>
 
-          <div>
-            <div className="flex items-center justify-between mb-3">
-              <label className="text-sm font-medium text-slate-700 dark:text-slate-200">صلاحيات الوكيل</label>
-              <div className="flex gap-2">
-                <button
-                  type="button"
-                  onClick={() => setAllPermissions(true)}
-                  className="text-xs font-bold text-violet-600 hover:underline"
-                >
-                  تحديد الكل
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setAllPermissions(false)}
-                  className="text-xs font-bold text-slate-400 hover:underline"
-                >
-                  إلغاء الكل
-                </button>
-              </div>
-            </div>
-            <div className="space-y-3">
-              {PERMISSION_GROUPS.map((group) => (
-                <div key={group.suffix} className="border border-slate-100 dark:border-slate-800 rounded-xl p-3">
-                  <p className="text-xs font-black text-slate-600 dark:text-slate-300 mb-2">{group.title}</p>
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-                    {ACTIONS.map((action) => {
-                      const key = `${action.id}${group.suffix}`;
-                      const active = Boolean(form.permissions?.[key]);
-                      return (
-                        <button
-                          key={key}
-                          type="button"
-                          onClick={() => togglePermission(key)}
-                          className={`px-3 py-2 rounded-lg border text-xs font-bold transition-all ${
-                            active
-                              ? "bg-violet-50 border-violet-500 text-violet-700 dark:bg-violet-900/20 dark:text-violet-300"
-                              : "border-slate-200 dark:border-slate-700 text-slate-400 hover:border-slate-300"
-                          }`}
-                        >
-                          {action.label}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              ))}
-              <div className="border border-slate-100 dark:border-slate-800 rounded-xl p-3">
-                <p className="text-xs font-black text-slate-600 dark:text-slate-300 mb-2">صلاحيات عامة</p>
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
-                  {SINGLE_PERMISSIONS.map((single) => {
-                    const active = Boolean(form.permissions?.[single.key]);
-                    return (
-                      <button
-                        key={single.key}
-                        type="button"
-                        onClick={() => togglePermission(single.key)}
-                        className={`px-3 py-2 rounded-lg border text-xs font-bold transition-all ${
-                          active
-                            ? "bg-violet-50 border-violet-500 text-violet-700 dark:bg-violet-900/20 dark:text-violet-300"
-                            : "border-slate-200 dark:border-slate-700 text-slate-400 hover:border-slate-300"
-                        }`}
-                      >
-                        {single.label}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-          </div>
+          <PermissionMatrix permissions={form.permissions} onToggle={togglePermission} onSetAll={setAllPermissions} />
 
           <div className="flex justify-end gap-2 border-t pt-4 dark:border-slate-800">
             <Button
@@ -400,10 +437,10 @@ export default function AIAgentsPage() {
         title={`تعديل ${editingAgent?.displayName || ""}`}
         isOpen={Boolean(editingAgent)}
         onClose={() => setEditingAgent(null)}
-        size="lg"
+        size="full"
       >
         {editingAgent && (
-          <div className="p-2 space-y-4">
+          <div className="p-2 space-y-4 max-h-[75vh] overflow-y-auto">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <FormInput
                 label="المسمى الوظيفي"
@@ -428,6 +465,11 @@ export default function AIAgentsPage() {
                 className="w-full border rounded-xl p-3 bg-white dark:bg-slate-950 dark:border-slate-800 dark:text-slate-200 text-sm outline-none focus:ring-2 focus:ring-violet-500"
               />
             </div>
+            <PermissionMatrix
+              permissions={editingAgent.permissions}
+              onToggle={toggleEditingPermission}
+              onSetAll={setAllEditingPermissions}
+            />
             <label className="flex items-center gap-2 cursor-pointer select-none">
               <input
                 type="checkbox"
