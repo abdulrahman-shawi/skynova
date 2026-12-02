@@ -169,6 +169,11 @@ export type AIEscalation = $Result.DefaultSelection<Prisma.$AIEscalationPayload>
  */
 export type AILog = $Result.DefaultSelection<Prisma.$AILogPayload>
 /**
+ * Model AIReport
+ * 
+ */
+export type AIReport = $Result.DefaultSelection<Prisma.$AIReportPayload>
+/**
  * Model Order
  * 
  */
@@ -922,6 +927,16 @@ export class PrismaClient<
   get aILog(): Prisma.AILogDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.aIReport`: Exposes CRUD operations for the **AIReport** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AIReports
+    * const aIReports = await prisma.aIReport.findMany()
+    * ```
+    */
+  get aIReport(): Prisma.AIReportDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.order`: Exposes CRUD operations for the **Order** model.
     * Example usage:
     * ```ts
@@ -1595,6 +1610,7 @@ export namespace Prisma {
     AIPendingInfo: 'AIPendingInfo',
     AIEscalation: 'AIEscalation',
     AILog: 'AILog',
+    AIReport: 'AIReport',
     Order: 'Order',
     Expense: 'Expense',
     shipping: 'shipping',
@@ -1631,7 +1647,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "permission" | "category" | "product" | "adPageVisit" | "productLandingPage" | "review" | "warehouse" | "productStock" | "stockMovement" | "userTarget" | "userActivityTarget" | "targetProduct" | "productImage" | "customer" | "wholesaleCustomer" | "productWholesalePriceTier" | "wholesaleOrder" | "wholesaleOrderItem" | "wholesaleVisit" | "warranty" | "wholesaleWarranty" | "message" | "chatConversation" | "chatParticipant" | "chatMessage" | "pushSubscription" | "aIAssistant" | "aIPendingInfo" | "aIEscalation" | "aILog" | "order" | "expense" | "shipping" | "orderItem" | "trakingCompany" | "generalSetting" | "employeeSalaryAdjustment" | "employeeMonthlyNote" | "page" | "heroSlide" | "affiliateLink" | "offer" | "offerDiscount" | "commission" | "affiliateWalletTransfer" | "coupon" | "whatsAppConversation" | "whatsAppMessage" | "orderStatusLog" | "purchaseInvoice" | "purchaseInvoiceItem"
+      modelProps: "user" | "permission" | "category" | "product" | "adPageVisit" | "productLandingPage" | "review" | "warehouse" | "productStock" | "stockMovement" | "userTarget" | "userActivityTarget" | "targetProduct" | "productImage" | "customer" | "wholesaleCustomer" | "productWholesalePriceTier" | "wholesaleOrder" | "wholesaleOrderItem" | "wholesaleVisit" | "warranty" | "wholesaleWarranty" | "message" | "chatConversation" | "chatParticipant" | "chatMessage" | "pushSubscription" | "aIAssistant" | "aIPendingInfo" | "aIEscalation" | "aILog" | "aIReport" | "order" | "expense" | "shipping" | "orderItem" | "trakingCompany" | "generalSetting" | "employeeSalaryAdjustment" | "employeeMonthlyNote" | "page" | "heroSlide" | "affiliateLink" | "offer" | "offerDiscount" | "commission" | "affiliateWalletTransfer" | "coupon" | "whatsAppConversation" | "whatsAppMessage" | "orderStatusLog" | "purchaseInvoice" | "purchaseInvoiceItem"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -3929,6 +3945,80 @@ export namespace Prisma {
           }
         }
       }
+      AIReport: {
+        payload: Prisma.$AIReportPayload<ExtArgs>
+        fields: Prisma.AIReportFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AIReportFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AIReportPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AIReportFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AIReportPayload>
+          }
+          findFirst: {
+            args: Prisma.AIReportFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AIReportPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AIReportFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AIReportPayload>
+          }
+          findMany: {
+            args: Prisma.AIReportFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AIReportPayload>[]
+          }
+          create: {
+            args: Prisma.AIReportCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AIReportPayload>
+          }
+          createMany: {
+            args: Prisma.AIReportCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AIReportCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AIReportPayload>[]
+          }
+          delete: {
+            args: Prisma.AIReportDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AIReportPayload>
+          }
+          update: {
+            args: Prisma.AIReportUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AIReportPayload>
+          }
+          deleteMany: {
+            args: Prisma.AIReportDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AIReportUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AIReportUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AIReportPayload>[]
+          }
+          upsert: {
+            args: Prisma.AIReportUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AIReportPayload>
+          }
+          aggregate: {
+            args: Prisma.AIReportAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAIReport>
+          }
+          groupBy: {
+            args: Prisma.AIReportGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AIReportGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AIReportCountArgs<ExtArgs>
+            result: $Utils.Optional<AIReportCountAggregateOutputType> | number
+          }
+        }
+      }
       Order: {
         payload: Prisma.$OrderPayload<ExtArgs>
         fields: Prisma.OrderFieldRefs
@@ -5622,6 +5712,7 @@ export namespace Prisma {
     aIPendingInfo?: AIPendingInfoOmit
     aIEscalation?: AIEscalationOmit
     aILog?: AILogOmit
+    aIReport?: AIReportOmit
     order?: OrderOmit
     expense?: ExpenseOmit
     shipping?: shippingOmit
@@ -6533,6 +6624,37 @@ export namespace Prisma {
    */
   export type ChatConversationCountOutputTypeCountMessagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ChatMessageWhereInput
+  }
+
+
+  /**
+   * Count Type AIAssistantCountOutputType
+   */
+
+  export type AIAssistantCountOutputType = {
+    reports: number
+  }
+
+  export type AIAssistantCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    reports?: boolean | AIAssistantCountOutputTypeCountReportsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * AIAssistantCountOutputType without action
+   */
+  export type AIAssistantCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AIAssistantCountOutputType
+     */
+    select?: AIAssistantCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * AIAssistantCountOutputType without action
+   */
+  export type AIAssistantCountOutputTypeCountReportsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AIReportWhereInput
   }
 
 
@@ -41592,6 +41714,8 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
+    reports?: boolean | AIAssistant$reportsArgs<ExtArgs>
+    _count?: boolean | AIAssistantCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["aIAssistant"]>
 
   export type AIAssistantSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -41635,6 +41759,8 @@ export namespace Prisma {
   export type AIAssistantOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "displayName" | "roleTitle" | "systemPrompt" | "model" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["aIAssistant"]>
   export type AIAssistantInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
+    reports?: boolean | AIAssistant$reportsArgs<ExtArgs>
+    _count?: boolean | AIAssistantCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type AIAssistantIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -41647,6 +41773,7 @@ export namespace Prisma {
     name: "AIAssistant"
     objects: {
       user: Prisma.$UserPayload<ExtArgs>
+      reports: Prisma.$AIReportPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -42053,6 +42180,7 @@ export namespace Prisma {
   export interface Prisma__AIAssistantClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    reports<T extends AIAssistant$reportsArgs<ExtArgs> = {}>(args?: Subset<T, AIAssistant$reportsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AIReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -42484,6 +42612,30 @@ export namespace Prisma {
      * Limit how many AIAssistants to delete.
      */
     limit?: number
+  }
+
+  /**
+   * AIAssistant.reports
+   */
+  export type AIAssistant$reportsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AIReport
+     */
+    select?: AIReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AIReport
+     */
+    omit?: AIReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AIReportInclude<ExtArgs> | null
+    where?: AIReportWhereInput
+    orderBy?: AIReportOrderByWithRelationInput | AIReportOrderByWithRelationInput[]
+    cursor?: AIReportWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AIReportScalarFieldEnum | AIReportScalarFieldEnum[]
   }
 
   /**
@@ -45836,6 +45988,1096 @@ export namespace Prisma {
      * Omit specific fields from the AILog
      */
     omit?: AILogOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model AIReport
+   */
+
+  export type AggregateAIReport = {
+    _count: AIReportCountAggregateOutputType | null
+    _min: AIReportMinAggregateOutputType | null
+    _max: AIReportMaxAggregateOutputType | null
+  }
+
+  export type AIReportMinAggregateOutputType = {
+    id: string | null
+    assistantId: string | null
+    title: string | null
+    content: string | null
+    reportDate: Date | null
+    createdAt: Date | null
+  }
+
+  export type AIReportMaxAggregateOutputType = {
+    id: string | null
+    assistantId: string | null
+    title: string | null
+    content: string | null
+    reportDate: Date | null
+    createdAt: Date | null
+  }
+
+  export type AIReportCountAggregateOutputType = {
+    id: number
+    assistantId: number
+    title: number
+    content: number
+    reportDate: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type AIReportMinAggregateInputType = {
+    id?: true
+    assistantId?: true
+    title?: true
+    content?: true
+    reportDate?: true
+    createdAt?: true
+  }
+
+  export type AIReportMaxAggregateInputType = {
+    id?: true
+    assistantId?: true
+    title?: true
+    content?: true
+    reportDate?: true
+    createdAt?: true
+  }
+
+  export type AIReportCountAggregateInputType = {
+    id?: true
+    assistantId?: true
+    title?: true
+    content?: true
+    reportDate?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type AIReportAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AIReport to aggregate.
+     */
+    where?: AIReportWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AIReports to fetch.
+     */
+    orderBy?: AIReportOrderByWithRelationInput | AIReportOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AIReportWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AIReports from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AIReports.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned AIReports
+    **/
+    _count?: true | AIReportCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AIReportMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AIReportMaxAggregateInputType
+  }
+
+  export type GetAIReportAggregateType<T extends AIReportAggregateArgs> = {
+        [P in keyof T & keyof AggregateAIReport]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAIReport[P]>
+      : GetScalarType<T[P], AggregateAIReport[P]>
+  }
+
+
+
+
+  export type AIReportGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AIReportWhereInput
+    orderBy?: AIReportOrderByWithAggregationInput | AIReportOrderByWithAggregationInput[]
+    by: AIReportScalarFieldEnum[] | AIReportScalarFieldEnum
+    having?: AIReportScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AIReportCountAggregateInputType | true
+    _min?: AIReportMinAggregateInputType
+    _max?: AIReportMaxAggregateInputType
+  }
+
+  export type AIReportGroupByOutputType = {
+    id: string
+    assistantId: string | null
+    title: string
+    content: string
+    reportDate: Date
+    createdAt: Date
+    _count: AIReportCountAggregateOutputType | null
+    _min: AIReportMinAggregateOutputType | null
+    _max: AIReportMaxAggregateOutputType | null
+  }
+
+  type GetAIReportGroupByPayload<T extends AIReportGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AIReportGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AIReportGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AIReportGroupByOutputType[P]>
+            : GetScalarType<T[P], AIReportGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AIReportSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    assistantId?: boolean
+    title?: boolean
+    content?: boolean
+    reportDate?: boolean
+    createdAt?: boolean
+    assistant?: boolean | AIReport$assistantArgs<ExtArgs>
+  }, ExtArgs["result"]["aIReport"]>
+
+  export type AIReportSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    assistantId?: boolean
+    title?: boolean
+    content?: boolean
+    reportDate?: boolean
+    createdAt?: boolean
+    assistant?: boolean | AIReport$assistantArgs<ExtArgs>
+  }, ExtArgs["result"]["aIReport"]>
+
+  export type AIReportSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    assistantId?: boolean
+    title?: boolean
+    content?: boolean
+    reportDate?: boolean
+    createdAt?: boolean
+    assistant?: boolean | AIReport$assistantArgs<ExtArgs>
+  }, ExtArgs["result"]["aIReport"]>
+
+  export type AIReportSelectScalar = {
+    id?: boolean
+    assistantId?: boolean
+    title?: boolean
+    content?: boolean
+    reportDate?: boolean
+    createdAt?: boolean
+  }
+
+  export type AIReportOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "assistantId" | "title" | "content" | "reportDate" | "createdAt", ExtArgs["result"]["aIReport"]>
+  export type AIReportInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    assistant?: boolean | AIReport$assistantArgs<ExtArgs>
+  }
+  export type AIReportIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    assistant?: boolean | AIReport$assistantArgs<ExtArgs>
+  }
+  export type AIReportIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    assistant?: boolean | AIReport$assistantArgs<ExtArgs>
+  }
+
+  export type $AIReportPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AIReport"
+    objects: {
+      assistant: Prisma.$AIAssistantPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      assistantId: string | null
+      title: string
+      content: string
+      reportDate: Date
+      createdAt: Date
+    }, ExtArgs["result"]["aIReport"]>
+    composites: {}
+  }
+
+  type AIReportGetPayload<S extends boolean | null | undefined | AIReportDefaultArgs> = $Result.GetResult<Prisma.$AIReportPayload, S>
+
+  type AIReportCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AIReportFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AIReportCountAggregateInputType | true
+    }
+
+  export interface AIReportDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AIReport'], meta: { name: 'AIReport' } }
+    /**
+     * Find zero or one AIReport that matches the filter.
+     * @param {AIReportFindUniqueArgs} args - Arguments to find a AIReport
+     * @example
+     * // Get one AIReport
+     * const aIReport = await prisma.aIReport.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AIReportFindUniqueArgs>(args: SelectSubset<T, AIReportFindUniqueArgs<ExtArgs>>): Prisma__AIReportClient<$Result.GetResult<Prisma.$AIReportPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one AIReport that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AIReportFindUniqueOrThrowArgs} args - Arguments to find a AIReport
+     * @example
+     * // Get one AIReport
+     * const aIReport = await prisma.aIReport.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AIReportFindUniqueOrThrowArgs>(args: SelectSubset<T, AIReportFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AIReportClient<$Result.GetResult<Prisma.$AIReportPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AIReport that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AIReportFindFirstArgs} args - Arguments to find a AIReport
+     * @example
+     * // Get one AIReport
+     * const aIReport = await prisma.aIReport.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AIReportFindFirstArgs>(args?: SelectSubset<T, AIReportFindFirstArgs<ExtArgs>>): Prisma__AIReportClient<$Result.GetResult<Prisma.$AIReportPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AIReport that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AIReportFindFirstOrThrowArgs} args - Arguments to find a AIReport
+     * @example
+     * // Get one AIReport
+     * const aIReport = await prisma.aIReport.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AIReportFindFirstOrThrowArgs>(args?: SelectSubset<T, AIReportFindFirstOrThrowArgs<ExtArgs>>): Prisma__AIReportClient<$Result.GetResult<Prisma.$AIReportPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more AIReports that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AIReportFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AIReports
+     * const aIReports = await prisma.aIReport.findMany()
+     * 
+     * // Get first 10 AIReports
+     * const aIReports = await prisma.aIReport.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const aIReportWithIdOnly = await prisma.aIReport.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AIReportFindManyArgs>(args?: SelectSubset<T, AIReportFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AIReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a AIReport.
+     * @param {AIReportCreateArgs} args - Arguments to create a AIReport.
+     * @example
+     * // Create one AIReport
+     * const AIReport = await prisma.aIReport.create({
+     *   data: {
+     *     // ... data to create a AIReport
+     *   }
+     * })
+     * 
+     */
+    create<T extends AIReportCreateArgs>(args: SelectSubset<T, AIReportCreateArgs<ExtArgs>>): Prisma__AIReportClient<$Result.GetResult<Prisma.$AIReportPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many AIReports.
+     * @param {AIReportCreateManyArgs} args - Arguments to create many AIReports.
+     * @example
+     * // Create many AIReports
+     * const aIReport = await prisma.aIReport.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AIReportCreateManyArgs>(args?: SelectSubset<T, AIReportCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many AIReports and returns the data saved in the database.
+     * @param {AIReportCreateManyAndReturnArgs} args - Arguments to create many AIReports.
+     * @example
+     * // Create many AIReports
+     * const aIReport = await prisma.aIReport.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many AIReports and only return the `id`
+     * const aIReportWithIdOnly = await prisma.aIReport.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AIReportCreateManyAndReturnArgs>(args?: SelectSubset<T, AIReportCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AIReportPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a AIReport.
+     * @param {AIReportDeleteArgs} args - Arguments to delete one AIReport.
+     * @example
+     * // Delete one AIReport
+     * const AIReport = await prisma.aIReport.delete({
+     *   where: {
+     *     // ... filter to delete one AIReport
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AIReportDeleteArgs>(args: SelectSubset<T, AIReportDeleteArgs<ExtArgs>>): Prisma__AIReportClient<$Result.GetResult<Prisma.$AIReportPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one AIReport.
+     * @param {AIReportUpdateArgs} args - Arguments to update one AIReport.
+     * @example
+     * // Update one AIReport
+     * const aIReport = await prisma.aIReport.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AIReportUpdateArgs>(args: SelectSubset<T, AIReportUpdateArgs<ExtArgs>>): Prisma__AIReportClient<$Result.GetResult<Prisma.$AIReportPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more AIReports.
+     * @param {AIReportDeleteManyArgs} args - Arguments to filter AIReports to delete.
+     * @example
+     * // Delete a few AIReports
+     * const { count } = await prisma.aIReport.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AIReportDeleteManyArgs>(args?: SelectSubset<T, AIReportDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AIReports.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AIReportUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AIReports
+     * const aIReport = await prisma.aIReport.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AIReportUpdateManyArgs>(args: SelectSubset<T, AIReportUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AIReports and returns the data updated in the database.
+     * @param {AIReportUpdateManyAndReturnArgs} args - Arguments to update many AIReports.
+     * @example
+     * // Update many AIReports
+     * const aIReport = await prisma.aIReport.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more AIReports and only return the `id`
+     * const aIReportWithIdOnly = await prisma.aIReport.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends AIReportUpdateManyAndReturnArgs>(args: SelectSubset<T, AIReportUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AIReportPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one AIReport.
+     * @param {AIReportUpsertArgs} args - Arguments to update or create a AIReport.
+     * @example
+     * // Update or create a AIReport
+     * const aIReport = await prisma.aIReport.upsert({
+     *   create: {
+     *     // ... data to create a AIReport
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AIReport we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AIReportUpsertArgs>(args: SelectSubset<T, AIReportUpsertArgs<ExtArgs>>): Prisma__AIReportClient<$Result.GetResult<Prisma.$AIReportPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of AIReports.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AIReportCountArgs} args - Arguments to filter AIReports to count.
+     * @example
+     * // Count the number of AIReports
+     * const count = await prisma.aIReport.count({
+     *   where: {
+     *     // ... the filter for the AIReports we want to count
+     *   }
+     * })
+    **/
+    count<T extends AIReportCountArgs>(
+      args?: Subset<T, AIReportCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AIReportCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AIReport.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AIReportAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AIReportAggregateArgs>(args: Subset<T, AIReportAggregateArgs>): Prisma.PrismaPromise<GetAIReportAggregateType<T>>
+
+    /**
+     * Group by AIReport.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AIReportGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AIReportGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AIReportGroupByArgs['orderBy'] }
+        : { orderBy?: AIReportGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AIReportGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAIReportGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AIReport model
+   */
+  readonly fields: AIReportFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AIReport.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AIReportClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    assistant<T extends AIReport$assistantArgs<ExtArgs> = {}>(args?: Subset<T, AIReport$assistantArgs<ExtArgs>>): Prisma__AIAssistantClient<$Result.GetResult<Prisma.$AIAssistantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AIReport model
+   */
+  interface AIReportFieldRefs {
+    readonly id: FieldRef<"AIReport", 'String'>
+    readonly assistantId: FieldRef<"AIReport", 'String'>
+    readonly title: FieldRef<"AIReport", 'String'>
+    readonly content: FieldRef<"AIReport", 'String'>
+    readonly reportDate: FieldRef<"AIReport", 'DateTime'>
+    readonly createdAt: FieldRef<"AIReport", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AIReport findUnique
+   */
+  export type AIReportFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AIReport
+     */
+    select?: AIReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AIReport
+     */
+    omit?: AIReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AIReportInclude<ExtArgs> | null
+    /**
+     * Filter, which AIReport to fetch.
+     */
+    where: AIReportWhereUniqueInput
+  }
+
+  /**
+   * AIReport findUniqueOrThrow
+   */
+  export type AIReportFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AIReport
+     */
+    select?: AIReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AIReport
+     */
+    omit?: AIReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AIReportInclude<ExtArgs> | null
+    /**
+     * Filter, which AIReport to fetch.
+     */
+    where: AIReportWhereUniqueInput
+  }
+
+  /**
+   * AIReport findFirst
+   */
+  export type AIReportFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AIReport
+     */
+    select?: AIReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AIReport
+     */
+    omit?: AIReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AIReportInclude<ExtArgs> | null
+    /**
+     * Filter, which AIReport to fetch.
+     */
+    where?: AIReportWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AIReports to fetch.
+     */
+    orderBy?: AIReportOrderByWithRelationInput | AIReportOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AIReports.
+     */
+    cursor?: AIReportWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AIReports from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AIReports.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AIReports.
+     */
+    distinct?: AIReportScalarFieldEnum | AIReportScalarFieldEnum[]
+  }
+
+  /**
+   * AIReport findFirstOrThrow
+   */
+  export type AIReportFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AIReport
+     */
+    select?: AIReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AIReport
+     */
+    omit?: AIReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AIReportInclude<ExtArgs> | null
+    /**
+     * Filter, which AIReport to fetch.
+     */
+    where?: AIReportWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AIReports to fetch.
+     */
+    orderBy?: AIReportOrderByWithRelationInput | AIReportOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AIReports.
+     */
+    cursor?: AIReportWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AIReports from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AIReports.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AIReports.
+     */
+    distinct?: AIReportScalarFieldEnum | AIReportScalarFieldEnum[]
+  }
+
+  /**
+   * AIReport findMany
+   */
+  export type AIReportFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AIReport
+     */
+    select?: AIReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AIReport
+     */
+    omit?: AIReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AIReportInclude<ExtArgs> | null
+    /**
+     * Filter, which AIReports to fetch.
+     */
+    where?: AIReportWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AIReports to fetch.
+     */
+    orderBy?: AIReportOrderByWithRelationInput | AIReportOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AIReports.
+     */
+    cursor?: AIReportWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AIReports from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AIReports.
+     */
+    skip?: number
+    distinct?: AIReportScalarFieldEnum | AIReportScalarFieldEnum[]
+  }
+
+  /**
+   * AIReport create
+   */
+  export type AIReportCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AIReport
+     */
+    select?: AIReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AIReport
+     */
+    omit?: AIReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AIReportInclude<ExtArgs> | null
+    /**
+     * The data needed to create a AIReport.
+     */
+    data: XOR<AIReportCreateInput, AIReportUncheckedCreateInput>
+  }
+
+  /**
+   * AIReport createMany
+   */
+  export type AIReportCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AIReports.
+     */
+    data: AIReportCreateManyInput | AIReportCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AIReport createManyAndReturn
+   */
+  export type AIReportCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AIReport
+     */
+    select?: AIReportSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AIReport
+     */
+    omit?: AIReportOmit<ExtArgs> | null
+    /**
+     * The data used to create many AIReports.
+     */
+    data: AIReportCreateManyInput | AIReportCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AIReportIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AIReport update
+   */
+  export type AIReportUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AIReport
+     */
+    select?: AIReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AIReport
+     */
+    omit?: AIReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AIReportInclude<ExtArgs> | null
+    /**
+     * The data needed to update a AIReport.
+     */
+    data: XOR<AIReportUpdateInput, AIReportUncheckedUpdateInput>
+    /**
+     * Choose, which AIReport to update.
+     */
+    where: AIReportWhereUniqueInput
+  }
+
+  /**
+   * AIReport updateMany
+   */
+  export type AIReportUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AIReports.
+     */
+    data: XOR<AIReportUpdateManyMutationInput, AIReportUncheckedUpdateManyInput>
+    /**
+     * Filter which AIReports to update
+     */
+    where?: AIReportWhereInput
+    /**
+     * Limit how many AIReports to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AIReport updateManyAndReturn
+   */
+  export type AIReportUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AIReport
+     */
+    select?: AIReportSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AIReport
+     */
+    omit?: AIReportOmit<ExtArgs> | null
+    /**
+     * The data used to update AIReports.
+     */
+    data: XOR<AIReportUpdateManyMutationInput, AIReportUncheckedUpdateManyInput>
+    /**
+     * Filter which AIReports to update
+     */
+    where?: AIReportWhereInput
+    /**
+     * Limit how many AIReports to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AIReportIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AIReport upsert
+   */
+  export type AIReportUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AIReport
+     */
+    select?: AIReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AIReport
+     */
+    omit?: AIReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AIReportInclude<ExtArgs> | null
+    /**
+     * The filter to search for the AIReport to update in case it exists.
+     */
+    where: AIReportWhereUniqueInput
+    /**
+     * In case the AIReport found by the `where` argument doesn't exist, create a new AIReport with this data.
+     */
+    create: XOR<AIReportCreateInput, AIReportUncheckedCreateInput>
+    /**
+     * In case the AIReport was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AIReportUpdateInput, AIReportUncheckedUpdateInput>
+  }
+
+  /**
+   * AIReport delete
+   */
+  export type AIReportDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AIReport
+     */
+    select?: AIReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AIReport
+     */
+    omit?: AIReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AIReportInclude<ExtArgs> | null
+    /**
+     * Filter which AIReport to delete.
+     */
+    where: AIReportWhereUniqueInput
+  }
+
+  /**
+   * AIReport deleteMany
+   */
+  export type AIReportDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AIReports to delete
+     */
+    where?: AIReportWhereInput
+    /**
+     * Limit how many AIReports to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * AIReport.assistant
+   */
+  export type AIReport$assistantArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AIAssistant
+     */
+    select?: AIAssistantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AIAssistant
+     */
+    omit?: AIAssistantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AIAssistantInclude<ExtArgs> | null
+    where?: AIAssistantWhereInput
+  }
+
+  /**
+   * AIReport without action
+   */
+  export type AIReportDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AIReport
+     */
+    select?: AIReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AIReport
+     */
+    omit?: AIReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AIReportInclude<ExtArgs> | null
   }
 
 
@@ -71337,6 +72579,18 @@ export namespace Prisma {
   export type AILogScalarFieldEnum = (typeof AILogScalarFieldEnum)[keyof typeof AILogScalarFieldEnum]
 
 
+  export const AIReportScalarFieldEnum: {
+    id: 'id',
+    assistantId: 'assistantId',
+    title: 'title',
+    content: 'content',
+    reportDate: 'reportDate',
+    createdAt: 'createdAt'
+  };
+
+  export type AIReportScalarFieldEnum = (typeof AIReportScalarFieldEnum)[keyof typeof AIReportScalarFieldEnum]
+
+
   export const OrderScalarFieldEnum: {
     id: 'id',
     orderNumber: 'orderNumber',
@@ -74910,6 +76164,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"AIAssistant"> | Date | string
     updatedAt?: DateTimeFilter<"AIAssistant"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    reports?: AIReportListRelationFilter
   }
 
   export type AIAssistantOrderByWithRelationInput = {
@@ -74923,6 +76178,7 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
     user?: UserOrderByWithRelationInput
+    reports?: AIReportOrderByRelationAggregateInput
   }
 
   export type AIAssistantWhereUniqueInput = Prisma.AtLeast<{
@@ -74939,6 +76195,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"AIAssistant"> | Date | string
     updatedAt?: DateTimeFilter<"AIAssistant"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    reports?: AIReportListRelationFilter
   }, "id" | "userId">
 
   export type AIAssistantOrderByWithAggregationInput = {
@@ -75190,6 +76447,66 @@ export namespace Prisma {
     success?: BoolWithAggregatesFilter<"AILog"> | boolean
     error?: StringNullableWithAggregatesFilter<"AILog"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"AILog"> | Date | string
+  }
+
+  export type AIReportWhereInput = {
+    AND?: AIReportWhereInput | AIReportWhereInput[]
+    OR?: AIReportWhereInput[]
+    NOT?: AIReportWhereInput | AIReportWhereInput[]
+    id?: StringFilter<"AIReport"> | string
+    assistantId?: StringNullableFilter<"AIReport"> | string | null
+    title?: StringFilter<"AIReport"> | string
+    content?: StringFilter<"AIReport"> | string
+    reportDate?: DateTimeFilter<"AIReport"> | Date | string
+    createdAt?: DateTimeFilter<"AIReport"> | Date | string
+    assistant?: XOR<AIAssistantNullableScalarRelationFilter, AIAssistantWhereInput> | null
+  }
+
+  export type AIReportOrderByWithRelationInput = {
+    id?: SortOrder
+    assistantId?: SortOrderInput | SortOrder
+    title?: SortOrder
+    content?: SortOrder
+    reportDate?: SortOrder
+    createdAt?: SortOrder
+    assistant?: AIAssistantOrderByWithRelationInput
+  }
+
+  export type AIReportWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: AIReportWhereInput | AIReportWhereInput[]
+    OR?: AIReportWhereInput[]
+    NOT?: AIReportWhereInput | AIReportWhereInput[]
+    assistantId?: StringNullableFilter<"AIReport"> | string | null
+    title?: StringFilter<"AIReport"> | string
+    content?: StringFilter<"AIReport"> | string
+    reportDate?: DateTimeFilter<"AIReport"> | Date | string
+    createdAt?: DateTimeFilter<"AIReport"> | Date | string
+    assistant?: XOR<AIAssistantNullableScalarRelationFilter, AIAssistantWhereInput> | null
+  }, "id">
+
+  export type AIReportOrderByWithAggregationInput = {
+    id?: SortOrder
+    assistantId?: SortOrderInput | SortOrder
+    title?: SortOrder
+    content?: SortOrder
+    reportDate?: SortOrder
+    createdAt?: SortOrder
+    _count?: AIReportCountOrderByAggregateInput
+    _max?: AIReportMaxOrderByAggregateInput
+    _min?: AIReportMinOrderByAggregateInput
+  }
+
+  export type AIReportScalarWhereWithAggregatesInput = {
+    AND?: AIReportScalarWhereWithAggregatesInput | AIReportScalarWhereWithAggregatesInput[]
+    OR?: AIReportScalarWhereWithAggregatesInput[]
+    NOT?: AIReportScalarWhereWithAggregatesInput | AIReportScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"AIReport"> | string
+    assistantId?: StringNullableWithAggregatesFilter<"AIReport"> | string | null
+    title?: StringWithAggregatesFilter<"AIReport"> | string
+    content?: StringWithAggregatesFilter<"AIReport"> | string
+    reportDate?: DateTimeWithAggregatesFilter<"AIReport"> | Date | string
+    createdAt?: DateTimeWithAggregatesFilter<"AIReport"> | Date | string
   }
 
   export type OrderWhereInput = {
@@ -80295,6 +81612,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutAiAssistantInput
+    reports?: AIReportCreateNestedManyWithoutAssistantInput
   }
 
   export type AIAssistantUncheckedCreateInput = {
@@ -80307,6 +81625,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    reports?: AIReportUncheckedCreateNestedManyWithoutAssistantInput
   }
 
   export type AIAssistantUpdateInput = {
@@ -80319,6 +81638,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutAiAssistantNestedInput
+    reports?: AIReportUpdateManyWithoutAssistantNestedInput
   }
 
   export type AIAssistantUncheckedUpdateInput = {
@@ -80331,6 +81651,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reports?: AIReportUncheckedUpdateManyWithoutAssistantNestedInput
   }
 
   export type AIAssistantCreateManyInput = {
@@ -80608,6 +81929,68 @@ export namespace Prisma {
     durationMs?: IntFieldUpdateOperationsInput | number
     success?: BoolFieldUpdateOperationsInput | boolean
     error?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AIReportCreateInput = {
+    id?: string
+    title: string
+    content: string
+    reportDate: Date | string
+    createdAt?: Date | string
+    assistant?: AIAssistantCreateNestedOneWithoutReportsInput
+  }
+
+  export type AIReportUncheckedCreateInput = {
+    id?: string
+    assistantId?: string | null
+    title: string
+    content: string
+    reportDate: Date | string
+    createdAt?: Date | string
+  }
+
+  export type AIReportUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    reportDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    assistant?: AIAssistantUpdateOneWithoutReportsNestedInput
+  }
+
+  export type AIReportUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    assistantId?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    reportDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AIReportCreateManyInput = {
+    id?: string
+    assistantId?: string | null
+    title: string
+    content: string
+    reportDate: Date | string
+    createdAt?: Date | string
+  }
+
+  export type AIReportUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    reportDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AIReportUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    assistantId?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    reportDate?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -85168,6 +86551,16 @@ export namespace Prisma {
     createdAt?: SortOrder
   }
 
+  export type AIReportListRelationFilter = {
+    every?: AIReportWhereInput
+    some?: AIReportWhereInput
+    none?: AIReportWhereInput
+  }
+
+  export type AIReportOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type AIAssistantCountOrderByAggregateInput = {
     id?: SortOrder
     userId?: SortOrder
@@ -85329,6 +86722,33 @@ export namespace Prisma {
     outputTokens?: SortOrder
     costUSD?: SortOrder
     durationMs?: SortOrder
+  }
+
+  export type AIReportCountOrderByAggregateInput = {
+    id?: SortOrder
+    assistantId?: SortOrder
+    title?: SortOrder
+    content?: SortOrder
+    reportDate?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AIReportMaxOrderByAggregateInput = {
+    id?: SortOrder
+    assistantId?: SortOrder
+    title?: SortOrder
+    content?: SortOrder
+    reportDate?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AIReportMinOrderByAggregateInput = {
+    id?: SortOrder
+    assistantId?: SortOrder
+    title?: SortOrder
+    content?: SortOrder
+    reportDate?: SortOrder
+    createdAt?: SortOrder
   }
 
   export type CommissionListRelationFilter = {
@@ -90195,12 +91615,54 @@ export namespace Prisma {
     connect?: UserWhereUniqueInput
   }
 
+  export type AIReportCreateNestedManyWithoutAssistantInput = {
+    create?: XOR<AIReportCreateWithoutAssistantInput, AIReportUncheckedCreateWithoutAssistantInput> | AIReportCreateWithoutAssistantInput[] | AIReportUncheckedCreateWithoutAssistantInput[]
+    connectOrCreate?: AIReportCreateOrConnectWithoutAssistantInput | AIReportCreateOrConnectWithoutAssistantInput[]
+    createMany?: AIReportCreateManyAssistantInputEnvelope
+    connect?: AIReportWhereUniqueInput | AIReportWhereUniqueInput[]
+  }
+
+  export type AIReportUncheckedCreateNestedManyWithoutAssistantInput = {
+    create?: XOR<AIReportCreateWithoutAssistantInput, AIReportUncheckedCreateWithoutAssistantInput> | AIReportCreateWithoutAssistantInput[] | AIReportUncheckedCreateWithoutAssistantInput[]
+    connectOrCreate?: AIReportCreateOrConnectWithoutAssistantInput | AIReportCreateOrConnectWithoutAssistantInput[]
+    createMany?: AIReportCreateManyAssistantInputEnvelope
+    connect?: AIReportWhereUniqueInput | AIReportWhereUniqueInput[]
+  }
+
   export type UserUpdateOneRequiredWithoutAiAssistantNestedInput = {
     create?: XOR<UserCreateWithoutAiAssistantInput, UserUncheckedCreateWithoutAiAssistantInput>
     connectOrCreate?: UserCreateOrConnectWithoutAiAssistantInput
     upsert?: UserUpsertWithoutAiAssistantInput
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutAiAssistantInput, UserUpdateWithoutAiAssistantInput>, UserUncheckedUpdateWithoutAiAssistantInput>
+  }
+
+  export type AIReportUpdateManyWithoutAssistantNestedInput = {
+    create?: XOR<AIReportCreateWithoutAssistantInput, AIReportUncheckedCreateWithoutAssistantInput> | AIReportCreateWithoutAssistantInput[] | AIReportUncheckedCreateWithoutAssistantInput[]
+    connectOrCreate?: AIReportCreateOrConnectWithoutAssistantInput | AIReportCreateOrConnectWithoutAssistantInput[]
+    upsert?: AIReportUpsertWithWhereUniqueWithoutAssistantInput | AIReportUpsertWithWhereUniqueWithoutAssistantInput[]
+    createMany?: AIReportCreateManyAssistantInputEnvelope
+    set?: AIReportWhereUniqueInput | AIReportWhereUniqueInput[]
+    disconnect?: AIReportWhereUniqueInput | AIReportWhereUniqueInput[]
+    delete?: AIReportWhereUniqueInput | AIReportWhereUniqueInput[]
+    connect?: AIReportWhereUniqueInput | AIReportWhereUniqueInput[]
+    update?: AIReportUpdateWithWhereUniqueWithoutAssistantInput | AIReportUpdateWithWhereUniqueWithoutAssistantInput[]
+    updateMany?: AIReportUpdateManyWithWhereWithoutAssistantInput | AIReportUpdateManyWithWhereWithoutAssistantInput[]
+    deleteMany?: AIReportScalarWhereInput | AIReportScalarWhereInput[]
+  }
+
+  export type AIReportUncheckedUpdateManyWithoutAssistantNestedInput = {
+    create?: XOR<AIReportCreateWithoutAssistantInput, AIReportUncheckedCreateWithoutAssistantInput> | AIReportCreateWithoutAssistantInput[] | AIReportUncheckedCreateWithoutAssistantInput[]
+    connectOrCreate?: AIReportCreateOrConnectWithoutAssistantInput | AIReportCreateOrConnectWithoutAssistantInput[]
+    upsert?: AIReportUpsertWithWhereUniqueWithoutAssistantInput | AIReportUpsertWithWhereUniqueWithoutAssistantInput[]
+    createMany?: AIReportCreateManyAssistantInputEnvelope
+    set?: AIReportWhereUniqueInput | AIReportWhereUniqueInput[]
+    disconnect?: AIReportWhereUniqueInput | AIReportWhereUniqueInput[]
+    delete?: AIReportWhereUniqueInput | AIReportWhereUniqueInput[]
+    connect?: AIReportWhereUniqueInput | AIReportWhereUniqueInput[]
+    update?: AIReportUpdateWithWhereUniqueWithoutAssistantInput | AIReportUpdateWithWhereUniqueWithoutAssistantInput[]
+    updateMany?: AIReportUpdateManyWithWhereWithoutAssistantInput | AIReportUpdateManyWithWhereWithoutAssistantInput[]
+    deleteMany?: AIReportScalarWhereInput | AIReportScalarWhereInput[]
   }
 
   export type UserCreateNestedOneWithoutAiPendingInfoInput = {
@@ -90229,6 +91691,22 @@ export namespace Prisma {
     upsert?: UserUpsertWithoutAiEscalationsInput
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutAiEscalationsInput, UserUpdateWithoutAiEscalationsInput>, UserUncheckedUpdateWithoutAiEscalationsInput>
+  }
+
+  export type AIAssistantCreateNestedOneWithoutReportsInput = {
+    create?: XOR<AIAssistantCreateWithoutReportsInput, AIAssistantUncheckedCreateWithoutReportsInput>
+    connectOrCreate?: AIAssistantCreateOrConnectWithoutReportsInput
+    connect?: AIAssistantWhereUniqueInput
+  }
+
+  export type AIAssistantUpdateOneWithoutReportsNestedInput = {
+    create?: XOR<AIAssistantCreateWithoutReportsInput, AIAssistantUncheckedCreateWithoutReportsInput>
+    connectOrCreate?: AIAssistantCreateOrConnectWithoutReportsInput
+    upsert?: AIAssistantUpsertWithoutReportsInput
+    disconnect?: AIAssistantWhereInput | boolean
+    delete?: AIAssistantWhereInput | boolean
+    connect?: AIAssistantWhereUniqueInput
+    update?: XOR<XOR<AIAssistantUpdateToOneWithWhereWithoutReportsInput, AIAssistantUpdateWithoutReportsInput>, AIAssistantUncheckedUpdateWithoutReportsInput>
   }
 
   export type OrderCreatereceiverPhoneInput = {
@@ -92830,6 +94308,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    reports?: AIReportCreateNestedManyWithoutAssistantInput
   }
 
   export type AIAssistantUncheckedCreateWithoutUserInput = {
@@ -92841,6 +94320,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    reports?: AIReportUncheckedCreateNestedManyWithoutAssistantInput
   }
 
   export type AIAssistantCreateOrConnectWithoutUserInput = {
@@ -93932,6 +95412,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reports?: AIReportUpdateManyWithoutAssistantNestedInput
   }
 
   export type AIAssistantUncheckedUpdateWithoutUserInput = {
@@ -93943,6 +95424,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reports?: AIReportUncheckedUpdateManyWithoutAssistantNestedInput
   }
 
   export type AIPendingInfoUpsertWithWhereUniqueWithoutEmployeeInput = {
@@ -102807,6 +104289,32 @@ export namespace Prisma {
     create: XOR<UserCreateWithoutAiAssistantInput, UserUncheckedCreateWithoutAiAssistantInput>
   }
 
+  export type AIReportCreateWithoutAssistantInput = {
+    id?: string
+    title: string
+    content: string
+    reportDate: Date | string
+    createdAt?: Date | string
+  }
+
+  export type AIReportUncheckedCreateWithoutAssistantInput = {
+    id?: string
+    title: string
+    content: string
+    reportDate: Date | string
+    createdAt?: Date | string
+  }
+
+  export type AIReportCreateOrConnectWithoutAssistantInput = {
+    where: AIReportWhereUniqueInput
+    create: XOR<AIReportCreateWithoutAssistantInput, AIReportUncheckedCreateWithoutAssistantInput>
+  }
+
+  export type AIReportCreateManyAssistantInputEnvelope = {
+    data: AIReportCreateManyAssistantInput | AIReportCreateManyAssistantInput[]
+    skipDuplicates?: boolean
+  }
+
   export type UserUpsertWithoutAiAssistantInput = {
     update: XOR<UserUpdateWithoutAiAssistantInput, UserUncheckedUpdateWithoutAiAssistantInput>
     create: XOR<UserCreateWithoutAiAssistantInput, UserUncheckedCreateWithoutAiAssistantInput>
@@ -102910,6 +104418,34 @@ export namespace Prisma {
     pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
     aiPendingInfo?: AIPendingInfoUncheckedUpdateManyWithoutEmployeeNestedInput
     aiEscalations?: AIEscalationUncheckedUpdateManyWithoutEmployeeNestedInput
+  }
+
+  export type AIReportUpsertWithWhereUniqueWithoutAssistantInput = {
+    where: AIReportWhereUniqueInput
+    update: XOR<AIReportUpdateWithoutAssistantInput, AIReportUncheckedUpdateWithoutAssistantInput>
+    create: XOR<AIReportCreateWithoutAssistantInput, AIReportUncheckedCreateWithoutAssistantInput>
+  }
+
+  export type AIReportUpdateWithWhereUniqueWithoutAssistantInput = {
+    where: AIReportWhereUniqueInput
+    data: XOR<AIReportUpdateWithoutAssistantInput, AIReportUncheckedUpdateWithoutAssistantInput>
+  }
+
+  export type AIReportUpdateManyWithWhereWithoutAssistantInput = {
+    where: AIReportScalarWhereInput
+    data: XOR<AIReportUpdateManyMutationInput, AIReportUncheckedUpdateManyWithoutAssistantInput>
+  }
+
+  export type AIReportScalarWhereInput = {
+    AND?: AIReportScalarWhereInput | AIReportScalarWhereInput[]
+    OR?: AIReportScalarWhereInput[]
+    NOT?: AIReportScalarWhereInput | AIReportScalarWhereInput[]
+    id?: StringFilter<"AIReport"> | string
+    assistantId?: StringNullableFilter<"AIReport"> | string | null
+    title?: StringFilter<"AIReport"> | string
+    content?: StringFilter<"AIReport"> | string
+    reportDate?: DateTimeFilter<"AIReport"> | Date | string
+    createdAt?: DateTimeFilter<"AIReport"> | Date | string
   }
 
   export type UserCreateWithoutAiPendingInfoInput = {
@@ -103318,6 +104854,70 @@ export namespace Prisma {
     pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
     aiAssistant?: AIAssistantUncheckedUpdateOneWithoutUserNestedInput
     aiPendingInfo?: AIPendingInfoUncheckedUpdateManyWithoutEmployeeNestedInput
+  }
+
+  export type AIAssistantCreateWithoutReportsInput = {
+    id?: string
+    displayName: string
+    roleTitle: string
+    systemPrompt: string
+    model?: string
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutAiAssistantInput
+  }
+
+  export type AIAssistantUncheckedCreateWithoutReportsInput = {
+    id?: string
+    userId: string
+    displayName: string
+    roleTitle: string
+    systemPrompt: string
+    model?: string
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AIAssistantCreateOrConnectWithoutReportsInput = {
+    where: AIAssistantWhereUniqueInput
+    create: XOR<AIAssistantCreateWithoutReportsInput, AIAssistantUncheckedCreateWithoutReportsInput>
+  }
+
+  export type AIAssistantUpsertWithoutReportsInput = {
+    update: XOR<AIAssistantUpdateWithoutReportsInput, AIAssistantUncheckedUpdateWithoutReportsInput>
+    create: XOR<AIAssistantCreateWithoutReportsInput, AIAssistantUncheckedCreateWithoutReportsInput>
+    where?: AIAssistantWhereInput
+  }
+
+  export type AIAssistantUpdateToOneWithWhereWithoutReportsInput = {
+    where?: AIAssistantWhereInput
+    data: XOR<AIAssistantUpdateWithoutReportsInput, AIAssistantUncheckedUpdateWithoutReportsInput>
+  }
+
+  export type AIAssistantUpdateWithoutReportsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    roleTitle?: StringFieldUpdateOperationsInput | string
+    systemPrompt?: StringFieldUpdateOperationsInput | string
+    model?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutAiAssistantNestedInput
+  }
+
+  export type AIAssistantUncheckedUpdateWithoutReportsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    roleTitle?: StringFieldUpdateOperationsInput | string
+    systemPrompt?: StringFieldUpdateOperationsInput | string
+    model?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type CustomerCreateWithoutOrdersInput = {
@@ -111825,6 +113425,38 @@ export namespace Prisma {
     fileName?: NullableStringFieldUpdateOperationsInput | string | null
     fileSize?: NullableIntFieldUpdateOperationsInput | number | null
     mimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AIReportCreateManyAssistantInput = {
+    id?: string
+    title: string
+    content: string
+    reportDate: Date | string
+    createdAt?: Date | string
+  }
+
+  export type AIReportUpdateWithoutAssistantInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    reportDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AIReportUncheckedUpdateWithoutAssistantInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    reportDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AIReportUncheckedUpdateManyWithoutAssistantInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    reportDate?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 

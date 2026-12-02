@@ -6,6 +6,7 @@ import {
   sendDailyReportQuestions,
   sendOwnerDailySummary,
 } from "@/lib/ai-proactive";
+import { generateDailyAIReport } from "@/lib/ai-reports";
 
 declare global {
   // eslint-disable-next-line no-var
@@ -58,6 +59,16 @@ if (!global.__monthlyTargetCronStarted) {
       await sendOwnerDailySummary();
     } catch (error) {
       console.error("AI owner daily summary failed:", error);
+    }
+  });
+
+  // 19:00 يومياً: توليد التقرير اليومي وحفظه في مساحة التقارير (/dashboard/ai-reports)
+  // ملاحظة: على Vercel يُستدعى بدلاً من ذلك عبر Vercel Cron → /api/cron/ai-daily-report
+  cron.schedule("0 19 * * *", async () => {
+    try {
+      await generateDailyAIReport();
+    } catch (error) {
+      console.error("AI daily report generation failed:", error);
     }
   });
 }

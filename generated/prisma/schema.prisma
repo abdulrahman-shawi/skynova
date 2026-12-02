@@ -849,7 +849,8 @@ model AIAssistant {
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user    User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  reports AIReport[]
 }
 
 // معلومات يجمعها الموظف الرقمي من الموظفين — بانتظار موافقة الإدارة (لا تعدّل الطلبات)
@@ -900,6 +901,23 @@ model AILog {
 
   @@index([employeeId, createdAt])
   @@index([createdAt])
+}
+
+// ============================================
+// AI Reports (مساحة التقارير اليومية للوكيل)
+// ============================================
+
+model AIReport {
+  id          String   @id @default(uuid())
+  assistantId String?
+  title       String
+  content     String   @db.Text
+  reportDate  DateTime
+  createdAt   DateTime @default(now())
+
+  assistant AIAssistant? @relation(fields: [assistantId], references: [id], onDelete: SetNull)
+
+  @@index([reportDate])
 }
 
 // ============================================

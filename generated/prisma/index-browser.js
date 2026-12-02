@@ -600,6 +600,15 @@ exports.Prisma.AILogScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.AIReportScalarFieldEnum = {
+  id: 'id',
+  assistantId: 'assistantId',
+  title: 'title',
+  content: 'content',
+  reportDate: 'reportDate',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.OrderScalarFieldEnum = {
   id: 'id',
   orderNumber: 'orderNumber',
@@ -1047,6 +1056,7 @@ exports.Prisma.ModelName = {
   AIPendingInfo: 'AIPendingInfo',
   AIEscalation: 'AIEscalation',
   AILog: 'AILog',
+  AIReport: 'AIReport',
   Order: 'Order',
   Expense: 'Expense',
   shipping: 'shipping',

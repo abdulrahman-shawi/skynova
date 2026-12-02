@@ -18,7 +18,8 @@ import {
   Ticket,
   ChevronDown,
   MessagesSquare,
-  Bot
+  Bot,
+  FileBarChart
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -222,6 +223,8 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }: { isCollapsed: boolean;
         { icon: RollerCoasterIcon, label: "الأدوار", href: "/dashboard/permissions" },
         (user && isAdmin(user)) &&
         { icon: Bot, label: "الوكلاء الافتراضيون", href: "/dashboard/ai-agents" },
+        (user && isAdmin(user)) &&
+        { icon: FileBarChart, label: "تقارير الوكيل", href: "/dashboard/ai-reports" },
       ].filter(Boolean) as MenuItem[],
     },
     {
