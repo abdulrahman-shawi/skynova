@@ -21,6 +21,7 @@ const customerOrderSelect = {
   shippingPrice: true,
   moneyTransferCommission: true,
   otherCommissions: true,
+  usdToSypRateAtOrder: true,
   warehouse: {
     select: {
       id: true,

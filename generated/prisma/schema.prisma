@@ -609,6 +609,7 @@ model WholesaleOrder {
   id                              Int       @id @default(autoincrement())
   orderNumber                     String    @unique
   usdToTryRateAtOrder             Float?
+  usdToSypRateAtOrder             Float?
   shippingPrice                   Float?
   moneyTransferCommission         Float?    @default(0)
   otherCommissions                Float?    @default(0)
@@ -928,6 +929,7 @@ model Order {
   id                              Int       @id @default(autoincrement())
   orderNumber                     String    @unique
   usdToTryRateAtOrder             Float?
+  usdToSypRateAtOrder             Float?
   shippingPrice                   Float?
   moneyTransferCommission         Float?    @default(0)
   otherCommissions                Float?    @default(0)

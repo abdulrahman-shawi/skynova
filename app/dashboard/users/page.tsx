@@ -171,7 +171,7 @@ const UserManagement: React.FunctionComponent = () => {
     totalDefaultSalary: number;
     editedSalary: number | null;
     payableSalary: number;
-    exchangeRateBreakdown: Array<{ label: string; exchangeRate: number | null; sourceType: "TRY_CONVERTED" | "USD_DIRECT"; revenue: number; shipping: number; netRevenue: number; ordersCount: number }>;
+    exchangeRateBreakdown: Array<{ label: string; exchangeRate: number | null; sourceType: "TRY_CONVERTED" | "SYP_CONVERTED" | "USD_DIRECT"; revenue: number; shipping: number; netRevenue: number; ordersCount: number }>;
     productBreakdown: Array<{ productId: number; productName: string; quantity: number; revenue: number; ordersCount: number }>;
     dailySalesBreakdown: Array<{ date: string; quantity: number; revenue: number; ordersCount: number }>;
     statusBreakdown: Array<{ status: string; count: number; amount: number }>;
@@ -821,7 +821,7 @@ const UserManagement: React.FunctionComponent = () => {
             .map(
               (row) => `
                 <div style="display:grid;grid-template-columns:1.1fr .85fr .55fr .8fr;gap:6px;padding:6px 8px;border-bottom:1px solid #e2e8f0;align-items:center;">
-                  <div style="font-weight:700;color:#0f172a;">${row.sourceType === "TRY_CONVERTED" ? "طلبات تركيا" : "طلبات USD مباشرة"}</div>
+                  <div style="font-weight:700;color:#0f172a;">${row.sourceType === "TRY_CONVERTED" ? "طلبات تركيا" : row.sourceType === "SYP_CONVERTED" ? "طلبات سوريا" : "طلبات USD مباشرة"}</div>
                   <div style="color:#475569;">${row.exchangeRate === null ? "-" : row.label}</div>
                   <div style="color:#475569;">${Number(row.ordersCount || 0).toLocaleString()}</div>
                   <div style="font-weight:800;color:#2563eb;">${formatMoney(row.netRevenue)} $</div>
@@ -1341,7 +1341,7 @@ const UserManagement: React.FunctionComponent = () => {
                       <tbody>
                         {financialReportData.exchangeRateBreakdown.map((row) => (
                           <tr key={`${row.label}-${row.ordersCount}`} className="border-b border-slate-100 dark:border-slate-800/70">
-                            <td className="px-3 py-2 font-bold text-slate-800 dark:text-slate-100">{row.sourceType === "TRY_CONVERTED" ? "طلبات تركيا" : "طلبات USD مباشرة"}</td>
+                            <td className="px-3 py-2 font-bold text-slate-800 dark:text-slate-100">{row.sourceType === "TRY_CONVERTED" ? "طلبات تركيا" : row.sourceType === "SYP_CONVERTED" ? "طلبات سوريا" : "طلبات USD مباشرة"}</td>
                             <td className="px-3 py-2 text-slate-700 dark:text-slate-200">{row.exchangeRate === null ? "-" : row.label}</td>
                             <td className="px-3 py-2 text-slate-700 dark:text-slate-200">{Number(row.ordersCount || 0).toLocaleString()}</td>
                             <td className="px-3 py-2 font-bold text-emerald-600">{formatMoney(row.revenue)}</td>

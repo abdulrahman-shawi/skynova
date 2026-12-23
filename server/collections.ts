@@ -36,10 +36,17 @@ const resolveOrderExchangeRate = (orderLike: any) => {
 
 const convertToUSD = (value: unknown, orderLike: any) => {
   const amount = normalizeNumber(value);
-  const isTurkey = String(orderLike?.warehouse?.location || "").trim() === "تركيا";
-  if (!isTurkey) return amount;
-  const rate = resolveOrderExchangeRate(orderLike);
-  return rate > 0 ? amount / rate : amount;
+  const location = String(orderLike?.warehouse?.location || "").trim();
+  if (location === "تركيا") {
+    const rate = resolveOrderExchangeRate(orderLike);
+    return rate > 0 ? amount / rate : amount;
+  }
+  // الطلبات السورية الجديدة مسعرة بالليرة السورية وتُقسم على لقطة سعر الصرف؛ القديمة بدون لقطة تُعتبر بالدولار
+  if (location === "سوريا") {
+    const sypRate = Number(orderLike?.usdToSypRateAtOrder || 0);
+    return sypRate > 0 ? amount / sypRate : amount;
+  }
+  return amount;
 };
 
 const getShippingCharge = (orderLike: any) => {

@@ -17,6 +17,20 @@ const STOCK_RETURN_STATUSES = new Set(["فشل التسليم مرتجع", "تم
 const REASON_STATUSES = new Set(["فشل التسليم مرتجع", "تم الغاء الطلب", "تم إلغاء الطلب", "معلق / نقص معلومات"]);
 const DEFAULT_TURKEY_EXCHANGE_RATE = 44;
 
+// جلب سعر صرف الدولار مقابل الليرة السورية من الإعدادات العامة (0 إذا لم يُضبط)
+async function getSyriaExchangeRateFromSettings() {
+    try {
+        const settings = await prisma.generalSetting.findFirst({
+            orderBy: { id: "asc" },
+            select: { usdToSypRate: true },
+        });
+        const rate = Number(settings?.usdToSypRate || 0);
+        return rate > 0 ? rate : 0;
+    } catch (error) {
+        return 0;
+    }
+}
+
 const isSoldOrderStatus = (status: string) => SOLD_ORDER_STATUSES.has(status);
 const shouldMarkAffiliateCommissionPaid = (status: string) => PAID_COMMISSION_ORDER_STATUSES.has(String(status || "").trim());
 const isStockReturnStatus = (status: string) => STOCK_RETURN_STATUSES.has(status);
@@ -358,6 +372,7 @@ const orderBaseSelect = {
     id: true,
     orderNumber: true,
     usdToTryRateAtOrder: true,
+    usdToSypRateAtOrder: true,
     totalAmount: true,
     discount: true,
     finalAmount: true,
@@ -669,6 +684,10 @@ export async function createOrder(data: any, items: any[], user: any) {
             const usdToTryRateAtOrder = fallbackWarehouse.location === "تركيا"
                 ? (inputExchangeRate > 0 ? inputExchangeRate : DEFAULT_TURKEY_EXCHANGE_RATE)
                 : null;
+            const inputSypRate = Number(data.usdToSypRateAtOrder || 0);
+            const usdToSypRateAtOrder = fallbackWarehouse.location === "سوريا"
+                ? (inputSypRate > 0 ? inputSypRate : await getSyriaExchangeRateFromSettings())
+                : null;
             const shippingId = Number(data.shippingId || 0);
             const selectedShipping = shippingId > 0
                 ? await tx.shipping.findUnique({ where: { id: shippingId }, select: { price: true } })
@@ -679,6 +698,7 @@ export async function createOrder(data: any, items: any[], user: any) {
                 data: {
                     orderNumber,
                     usdToTryRateAtOrder,
+                    usdToSypRateAtOrder,
                     totalAmount: data.grandTotal + data.overallDiscount,
                     discount: data.overallDiscount,
                     finalAmount: data.grandTotal,
@@ -813,6 +833,15 @@ export async function updateOrder(data: any, id: any, items: any) {
                         ? oldOrderSavedRate
                         : DEFAULT_TURKEY_EXCHANGE_RATE))
                 : null;
+            const oldOrderSavedSypRate = Number((oldOrder as any)?.usdToSypRateAtOrder || 0);
+            const inputSypRate = Number(data.usdToSypRateAtOrder || 0);
+            const usdToSypRateAtOrder = orderWarehouse?.location === "سوريا" || (!orderWarehouse && stockCountry === "سوريا")
+                ? (inputSypRate > 0
+                    ? inputSypRate
+                    : (oldOrderSavedSypRate > 0
+                        ? oldOrderSavedSypRate
+                        : await getSyriaExchangeRateFromSettings()))
+                : null;
             const shippingId = Number(data.shippingId || 0);
             const selectedShipping = shippingId > 0
                 ? await tx.shipping.findUnique({ where: { id: shippingId }, select: { price: true } })
@@ -867,6 +896,7 @@ export async function updateOrder(data: any, id: any, items: any) {
                 where: { id },
                 data: {
                     usdToTryRateAtOrder,
+                    usdToSypRateAtOrder,
                     totalAmount: data.grandTotal + data.overallDiscount,
                     discount: data.overallDiscount,
                     finalAmount: data.grandTotal,

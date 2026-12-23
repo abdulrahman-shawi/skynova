@@ -1,7 +1,6 @@
 'use client';
 
 import { DataTable } from '@/components/shared/DataTable';
-import SypEquivalent from '@/components/shared/SypEquivalent';
 import { DynamicForm } from '@/components/shared/dynamic-form';
 import { AppModal } from '@/components/ui/app-modal';
 import { Button } from '@/components/ui/button';
@@ -12,6 +11,7 @@ import { MultiFileUpload, FileItem } from '@/components/ui/ImageUpload';
 import { useAuth } from '@/context/AuthContext';
 import { buildAdFullUrl } from '@/lib/affiliate';
 import { getallcategory } from '@/server/category';
+import { getGeneralSettings } from '@/server/general-settings';
 import { deleteProductFromWarehouse, saveProductWithFiles, updateProductWithFiles } from '@/server/image';
 import { getProduct, toggleProductActive, toggleProductArchive, toggleProductShowInAds, upsertProductLandingPage, LandingPageInput } from '@/server/product';
 import { getAllowedWarehouses } from '@/server/warehouse';
@@ -358,8 +358,29 @@ const ProductLayout = () => {
     const [nameFilter, setNameFilter] = React.useState('');
     const [categoryFilter, setCategoryFilter] = React.useState<string>('all');
     const [showArchived, setShowArchived] = React.useState(false);
+    // أسعار الصرف لعرض سعر المنتج حسب عملة بلد المستودع
+    const [usdToTryRate, setUsdToTryRate] = React.useState(0);
+    const [usdToSypRate, setUsdToSypRate] = React.useState(0);
     const { user } = useAuth()
     const PAGE_SIZE = 10;
+
+    React.useEffect(() => {
+        let isMounted = true;
+        const loadRates = async () => {
+            try {
+                const res = await getGeneralSettings();
+                const tryRate = Number(res?.data?.usdToTryRate || 0);
+                const sypRate = Number(res?.data?.usdToSypRate || 0);
+                if (isMounted && tryRate > 0) setUsdToTryRate(tryRate);
+                if (isMounted && sypRate > 0) setUsdToSypRate(sypRate);
+            } catch (error) {
+            }
+        };
+        loadRates();
+        return () => {
+            isMounted = false;
+        };
+    }, []);
 
     const isAdminUser = user?.accountType === "ADMIN";
     const canAccessSyria = user?.permission?.accessSyria === true;
@@ -1143,22 +1164,31 @@ const ProductLayout = () => {
                         {
                             header: "السعر",
                             accessor: (row: any) => {
-                                const finalPrice = Number(row?.__stock?.price || 0) - Number(row?.__stock?.discount || 0);
-                                return Number(row?.__stock?.discount || 0) > 0 ? (
+                                const stockPrice = Number(row?.__stock?.price || 0);
+                                const stockDiscount = Number(row?.__stock?.discount || 0);
+                                const finalPrice = stockPrice - stockDiscount;
+                                const location = String(row?.__stock?.warehouse?.location || "").trim();
+                                // سعر المنتج يُعرض بعملة بلد المستودع: سوريا بالليرة السورية، تركيا بالليرة التركية، وغير ذلك بالدولار
+                                const formatLocalPrice = (value: number) => {
+                                    if (location === "سوريا" && usdToSypRate > 0) {
+                                        return `${(value * usdToSypRate).toLocaleString("en-US", { maximumFractionDigits: 0 })} ل.س`;
+                                    }
+                                    if (location === "تركيا" && usdToTryRate > 0) {
+                                        return `${(value * usdToTryRate).toLocaleString("en-US", { maximumFractionDigits: 2 })} ₺`;
+                                    }
+                                    return `${value} $`;
+                                };
+                                return stockDiscount > 0 ? (
                                     <div className="flex flex-col">
                                         <span className="font-bold text-slate-800 dark:text-slate-100">
-                                            {Number(row?.__stock?.price || 0) - Number(row?.__stock?.discount || 0)} $
+                                            {formatLocalPrice(finalPrice)}
                                         </span>
                                         <span className="text-xs text-slate-400 line-through">
-                                            {Number(row?.__stock?.price || 0)} $
+                                            {formatLocalPrice(stockPrice)}
                                         </span>
-                                        <SypEquivalent usd={finalPrice} />
                                     </div>
                                 ) : (
-                                    <div>
-                                        <span>{Number(row?.__stock?.price || 0)} $</span>
-                                        <SypEquivalent usd={Number(row?.__stock?.price || 0)} />
-                                    </div>
+                                    <span>{formatLocalPrice(stockPrice)}</span>
                                 );
                             }
                         },

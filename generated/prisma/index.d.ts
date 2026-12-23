@@ -29214,6 +29214,7 @@ export namespace Prisma {
   export type WholesaleOrderAvgAggregateOutputType = {
     id: number | null
     usdToTryRateAtOrder: number | null
+    usdToSypRateAtOrder: number | null
     shippingPrice: number | null
     moneyTransferCommission: number | null
     otherCommissions: number | null
@@ -29228,6 +29229,7 @@ export namespace Prisma {
   export type WholesaleOrderSumAggregateOutputType = {
     id: number | null
     usdToTryRateAtOrder: number | null
+    usdToSypRateAtOrder: number | null
     shippingPrice: number | null
     moneyTransferCommission: number | null
     otherCommissions: number | null
@@ -29243,6 +29245,7 @@ export namespace Prisma {
     id: number | null
     orderNumber: string | null
     usdToTryRateAtOrder: number | null
+    usdToSypRateAtOrder: number | null
     shippingPrice: number | null
     moneyTransferCommission: number | null
     otherCommissions: number | null
@@ -29280,6 +29283,7 @@ export namespace Prisma {
     id: number | null
     orderNumber: string | null
     usdToTryRateAtOrder: number | null
+    usdToSypRateAtOrder: number | null
     shippingPrice: number | null
     moneyTransferCommission: number | null
     otherCommissions: number | null
@@ -29317,6 +29321,7 @@ export namespace Prisma {
     id: number
     orderNumber: number
     usdToTryRateAtOrder: number
+    usdToSypRateAtOrder: number
     shippingPrice: number
     moneyTransferCommission: number
     otherCommissions: number
@@ -29356,6 +29361,7 @@ export namespace Prisma {
   export type WholesaleOrderAvgAggregateInputType = {
     id?: true
     usdToTryRateAtOrder?: true
+    usdToSypRateAtOrder?: true
     shippingPrice?: true
     moneyTransferCommission?: true
     otherCommissions?: true
@@ -29370,6 +29376,7 @@ export namespace Prisma {
   export type WholesaleOrderSumAggregateInputType = {
     id?: true
     usdToTryRateAtOrder?: true
+    usdToSypRateAtOrder?: true
     shippingPrice?: true
     moneyTransferCommission?: true
     otherCommissions?: true
@@ -29385,6 +29392,7 @@ export namespace Prisma {
     id?: true
     orderNumber?: true
     usdToTryRateAtOrder?: true
+    usdToSypRateAtOrder?: true
     shippingPrice?: true
     moneyTransferCommission?: true
     otherCommissions?: true
@@ -29422,6 +29430,7 @@ export namespace Prisma {
     id?: true
     orderNumber?: true
     usdToTryRateAtOrder?: true
+    usdToSypRateAtOrder?: true
     shippingPrice?: true
     moneyTransferCommission?: true
     otherCommissions?: true
@@ -29459,6 +29468,7 @@ export namespace Prisma {
     id?: true
     orderNumber?: true
     usdToTryRateAtOrder?: true
+    usdToSypRateAtOrder?: true
     shippingPrice?: true
     moneyTransferCommission?: true
     otherCommissions?: true
@@ -29584,6 +29594,7 @@ export namespace Prisma {
     id: number
     orderNumber: string
     usdToTryRateAtOrder: number | null
+    usdToSypRateAtOrder: number | null
     shippingPrice: number | null
     moneyTransferCommission: number | null
     otherCommissions: number | null
@@ -29641,6 +29652,7 @@ export namespace Prisma {
     id?: boolean
     orderNumber?: boolean
     usdToTryRateAtOrder?: boolean
+    usdToSypRateAtOrder?: boolean
     shippingPrice?: boolean
     moneyTransferCommission?: boolean
     otherCommissions?: boolean
@@ -29687,6 +29699,7 @@ export namespace Prisma {
     id?: boolean
     orderNumber?: boolean
     usdToTryRateAtOrder?: boolean
+    usdToSypRateAtOrder?: boolean
     shippingPrice?: boolean
     moneyTransferCommission?: boolean
     otherCommissions?: boolean
@@ -29729,6 +29742,7 @@ export namespace Prisma {
     id?: boolean
     orderNumber?: boolean
     usdToTryRateAtOrder?: boolean
+    usdToSypRateAtOrder?: boolean
     shippingPrice?: boolean
     moneyTransferCommission?: boolean
     otherCommissions?: boolean
@@ -29771,6 +29785,7 @@ export namespace Prisma {
     id?: boolean
     orderNumber?: boolean
     usdToTryRateAtOrder?: boolean
+    usdToSypRateAtOrder?: boolean
     shippingPrice?: boolean
     moneyTransferCommission?: boolean
     otherCommissions?: boolean
@@ -29805,7 +29820,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type WholesaleOrderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "orderNumber" | "usdToTryRateAtOrder" | "shippingPrice" | "moneyTransferCommission" | "otherCommissions" | "carrierCollectionReceivedAt" | "carrierCollectionReceivedAmount" | "carrierCollectionNotes" | "totalAmount" | "discount" | "finalAmount" | "paymentMethod" | "pay" | "receiverName" | "receiverPhone" | "country" | "city" | "invoiceImage" | "municipality" | "fullAddress" | "deliveryNotes" | "googleMapsLink" | "amount" | "amountBank" | "deliveryMethod" | "additionalNotes" | "status" | "wholesaleCustomerId" | "userId" | "warehouseId" | "shippingId" | "manualCreatedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["wholesaleOrder"]>
+  export type WholesaleOrderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "orderNumber" | "usdToTryRateAtOrder" | "usdToSypRateAtOrder" | "shippingPrice" | "moneyTransferCommission" | "otherCommissions" | "carrierCollectionReceivedAt" | "carrierCollectionReceivedAmount" | "carrierCollectionNotes" | "totalAmount" | "discount" | "finalAmount" | "paymentMethod" | "pay" | "receiverName" | "receiverPhone" | "country" | "city" | "invoiceImage" | "municipality" | "fullAddress" | "deliveryNotes" | "googleMapsLink" | "amount" | "amountBank" | "deliveryMethod" | "additionalNotes" | "status" | "wholesaleCustomerId" | "userId" | "warehouseId" | "shippingId" | "manualCreatedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["wholesaleOrder"]>
   export type WholesaleOrderInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     wholesaleCustomer?: boolean | WholesaleCustomerDefaultArgs<ExtArgs>
     user?: boolean | WholesaleOrder$userArgs<ExtArgs>
@@ -29844,6 +29859,7 @@ export namespace Prisma {
       id: number
       orderNumber: string
       usdToTryRateAtOrder: number | null
+      usdToSypRateAtOrder: number | null
       shippingPrice: number | null
       moneyTransferCommission: number | null
       otherCommissions: number | null
@@ -30309,6 +30325,7 @@ export namespace Prisma {
     readonly id: FieldRef<"WholesaleOrder", 'Int'>
     readonly orderNumber: FieldRef<"WholesaleOrder", 'String'>
     readonly usdToTryRateAtOrder: FieldRef<"WholesaleOrder", 'Float'>
+    readonly usdToSypRateAtOrder: FieldRef<"WholesaleOrder", 'Float'>
     readonly shippingPrice: FieldRef<"WholesaleOrder", 'Float'>
     readonly moneyTransferCommission: FieldRef<"WholesaleOrder", 'Float'>
     readonly otherCommissions: FieldRef<"WholesaleOrder", 'Float'>
@@ -47096,6 +47113,7 @@ export namespace Prisma {
   export type OrderAvgAggregateOutputType = {
     id: number | null
     usdToTryRateAtOrder: number | null
+    usdToSypRateAtOrder: number | null
     shippingPrice: number | null
     moneyTransferCommission: number | null
     otherCommissions: number | null
@@ -47116,6 +47134,7 @@ export namespace Prisma {
   export type OrderSumAggregateOutputType = {
     id: number | null
     usdToTryRateAtOrder: number | null
+    usdToSypRateAtOrder: number | null
     shippingPrice: number | null
     moneyTransferCommission: number | null
     otherCommissions: number | null
@@ -47137,6 +47156,7 @@ export namespace Prisma {
     id: number | null
     orderNumber: string | null
     usdToTryRateAtOrder: number | null
+    usdToSypRateAtOrder: number | null
     shippingPrice: number | null
     moneyTransferCommission: number | null
     otherCommissions: number | null
@@ -47184,6 +47204,7 @@ export namespace Prisma {
     id: number | null
     orderNumber: string | null
     usdToTryRateAtOrder: number | null
+    usdToSypRateAtOrder: number | null
     shippingPrice: number | null
     moneyTransferCommission: number | null
     otherCommissions: number | null
@@ -47231,6 +47252,7 @@ export namespace Prisma {
     id: number
     orderNumber: number
     usdToTryRateAtOrder: number
+    usdToSypRateAtOrder: number
     shippingPrice: number
     moneyTransferCommission: number
     otherCommissions: number
@@ -47280,6 +47302,7 @@ export namespace Prisma {
   export type OrderAvgAggregateInputType = {
     id?: true
     usdToTryRateAtOrder?: true
+    usdToSypRateAtOrder?: true
     shippingPrice?: true
     moneyTransferCommission?: true
     otherCommissions?: true
@@ -47300,6 +47323,7 @@ export namespace Prisma {
   export type OrderSumAggregateInputType = {
     id?: true
     usdToTryRateAtOrder?: true
+    usdToSypRateAtOrder?: true
     shippingPrice?: true
     moneyTransferCommission?: true
     otherCommissions?: true
@@ -47321,6 +47345,7 @@ export namespace Prisma {
     id?: true
     orderNumber?: true
     usdToTryRateAtOrder?: true
+    usdToSypRateAtOrder?: true
     shippingPrice?: true
     moneyTransferCommission?: true
     otherCommissions?: true
@@ -47368,6 +47393,7 @@ export namespace Prisma {
     id?: true
     orderNumber?: true
     usdToTryRateAtOrder?: true
+    usdToSypRateAtOrder?: true
     shippingPrice?: true
     moneyTransferCommission?: true
     otherCommissions?: true
@@ -47415,6 +47441,7 @@ export namespace Prisma {
     id?: true
     orderNumber?: true
     usdToTryRateAtOrder?: true
+    usdToSypRateAtOrder?: true
     shippingPrice?: true
     moneyTransferCommission?: true
     otherCommissions?: true
@@ -47550,6 +47577,7 @@ export namespace Prisma {
     id: number
     orderNumber: string
     usdToTryRateAtOrder: number | null
+    usdToSypRateAtOrder: number | null
     shippingPrice: number | null
     moneyTransferCommission: number | null
     otherCommissions: number | null
@@ -47617,6 +47645,7 @@ export namespace Prisma {
     id?: boolean
     orderNumber?: boolean
     usdToTryRateAtOrder?: boolean
+    usdToSypRateAtOrder?: boolean
     shippingPrice?: boolean
     moneyTransferCommission?: boolean
     otherCommissions?: boolean
@@ -47674,6 +47703,7 @@ export namespace Prisma {
     id?: boolean
     orderNumber?: boolean
     usdToTryRateAtOrder?: boolean
+    usdToSypRateAtOrder?: boolean
     shippingPrice?: boolean
     moneyTransferCommission?: boolean
     otherCommissions?: boolean
@@ -47726,6 +47756,7 @@ export namespace Prisma {
     id?: boolean
     orderNumber?: boolean
     usdToTryRateAtOrder?: boolean
+    usdToSypRateAtOrder?: boolean
     shippingPrice?: boolean
     moneyTransferCommission?: boolean
     otherCommissions?: boolean
@@ -47778,6 +47809,7 @@ export namespace Prisma {
     id?: boolean
     orderNumber?: boolean
     usdToTryRateAtOrder?: boolean
+    usdToSypRateAtOrder?: boolean
     shippingPrice?: boolean
     moneyTransferCommission?: boolean
     otherCommissions?: boolean
@@ -47822,7 +47854,7 @@ export namespace Prisma {
     babelAwb?: boolean
   }
 
-  export type OrderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "orderNumber" | "usdToTryRateAtOrder" | "shippingPrice" | "moneyTransferCommission" | "otherCommissions" | "carrierCollectionReceivedAt" | "carrierCollectionReceivedAmount" | "carrierCollectionNotes" | "totalAmount" | "discount" | "finalAmount" | "paymentMethod" | "pay" | "receiverName" | "receiverPhone" | "country" | "city" | "invoiceImage" | "municipality" | "fullAddress" | "deliveryNotes" | "googleMapsLink" | "amount" | "amountBank" | "deliveryMethod" | "additionalNotes" | "cancelReason" | "status" | "customerId" | "userId" | "warehouseId" | "shippingId" | "manualCreatedAt" | "createdAt" | "updatedAt" | "fatihOrderId" | "fatihQrCode" | "fatihCode" | "fatihCitySourceId" | "fatihCityTargetId" | "fatihUnitId" | "fatihWeightId" | "fatihSizeId" | "babelAwb", ExtArgs["result"]["order"]>
+  export type OrderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "orderNumber" | "usdToTryRateAtOrder" | "usdToSypRateAtOrder" | "shippingPrice" | "moneyTransferCommission" | "otherCommissions" | "carrierCollectionReceivedAt" | "carrierCollectionReceivedAmount" | "carrierCollectionNotes" | "totalAmount" | "discount" | "finalAmount" | "paymentMethod" | "pay" | "receiverName" | "receiverPhone" | "country" | "city" | "invoiceImage" | "municipality" | "fullAddress" | "deliveryNotes" | "googleMapsLink" | "amount" | "amountBank" | "deliveryMethod" | "additionalNotes" | "cancelReason" | "status" | "customerId" | "userId" | "warehouseId" | "shippingId" | "manualCreatedAt" | "createdAt" | "updatedAt" | "fatihOrderId" | "fatihQrCode" | "fatihCode" | "fatihCitySourceId" | "fatihCityTargetId" | "fatihUnitId" | "fatihWeightId" | "fatihSizeId" | "babelAwb", ExtArgs["result"]["order"]>
   export type OrderInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     customer?: boolean | CustomerDefaultArgs<ExtArgs>
     user?: boolean | Order$userArgs<ExtArgs>
@@ -47863,6 +47895,7 @@ export namespace Prisma {
       id: number
       orderNumber: string
       usdToTryRateAtOrder: number | null
+      usdToSypRateAtOrder: number | null
       shippingPrice: number | null
       moneyTransferCommission: number | null
       otherCommissions: number | null
@@ -48339,6 +48372,7 @@ export namespace Prisma {
     readonly id: FieldRef<"Order", 'Int'>
     readonly orderNumber: FieldRef<"Order", 'String'>
     readonly usdToTryRateAtOrder: FieldRef<"Order", 'Float'>
+    readonly usdToSypRateAtOrder: FieldRef<"Order", 'Float'>
     readonly shippingPrice: FieldRef<"Order", 'Float'>
     readonly moneyTransferCommission: FieldRef<"Order", 'Float'>
     readonly otherCommissions: FieldRef<"Order", 'Float'>
@@ -72343,6 +72377,7 @@ export namespace Prisma {
     id: 'id',
     orderNumber: 'orderNumber',
     usdToTryRateAtOrder: 'usdToTryRateAtOrder',
+    usdToSypRateAtOrder: 'usdToSypRateAtOrder',
     shippingPrice: 'shippingPrice',
     moneyTransferCommission: 'moneyTransferCommission',
     otherCommissions: 'otherCommissions',
@@ -72595,6 +72630,7 @@ export namespace Prisma {
     id: 'id',
     orderNumber: 'orderNumber',
     usdToTryRateAtOrder: 'usdToTryRateAtOrder',
+    usdToSypRateAtOrder: 'usdToSypRateAtOrder',
     shippingPrice: 'shippingPrice',
     moneyTransferCommission: 'moneyTransferCommission',
     otherCommissions: 'otherCommissions',
@@ -75179,6 +75215,7 @@ export namespace Prisma {
     id?: IntFilter<"WholesaleOrder"> | number
     orderNumber?: StringFilter<"WholesaleOrder"> | string
     usdToTryRateAtOrder?: FloatNullableFilter<"WholesaleOrder"> | number | null
+    usdToSypRateAtOrder?: FloatNullableFilter<"WholesaleOrder"> | number | null
     shippingPrice?: FloatNullableFilter<"WholesaleOrder"> | number | null
     moneyTransferCommission?: FloatNullableFilter<"WholesaleOrder"> | number | null
     otherCommissions?: FloatNullableFilter<"WholesaleOrder"> | number | null
@@ -75224,6 +75261,7 @@ export namespace Prisma {
     id?: SortOrder
     orderNumber?: SortOrder
     usdToTryRateAtOrder?: SortOrderInput | SortOrder
+    usdToSypRateAtOrder?: SortOrderInput | SortOrder
     shippingPrice?: SortOrderInput | SortOrder
     moneyTransferCommission?: SortOrderInput | SortOrder
     otherCommissions?: SortOrderInput | SortOrder
@@ -75272,6 +75310,7 @@ export namespace Prisma {
     OR?: WholesaleOrderWhereInput[]
     NOT?: WholesaleOrderWhereInput | WholesaleOrderWhereInput[]
     usdToTryRateAtOrder?: FloatNullableFilter<"WholesaleOrder"> | number | null
+    usdToSypRateAtOrder?: FloatNullableFilter<"WholesaleOrder"> | number | null
     shippingPrice?: FloatNullableFilter<"WholesaleOrder"> | number | null
     moneyTransferCommission?: FloatNullableFilter<"WholesaleOrder"> | number | null
     otherCommissions?: FloatNullableFilter<"WholesaleOrder"> | number | null
@@ -75317,6 +75356,7 @@ export namespace Prisma {
     id?: SortOrder
     orderNumber?: SortOrder
     usdToTryRateAtOrder?: SortOrderInput | SortOrder
+    usdToSypRateAtOrder?: SortOrderInput | SortOrder
     shippingPrice?: SortOrderInput | SortOrder
     moneyTransferCommission?: SortOrderInput | SortOrder
     otherCommissions?: SortOrderInput | SortOrder
@@ -75363,6 +75403,7 @@ export namespace Prisma {
     id?: IntWithAggregatesFilter<"WholesaleOrder"> | number
     orderNumber?: StringWithAggregatesFilter<"WholesaleOrder"> | string
     usdToTryRateAtOrder?: FloatNullableWithAggregatesFilter<"WholesaleOrder"> | number | null
+    usdToSypRateAtOrder?: FloatNullableWithAggregatesFilter<"WholesaleOrder"> | number | null
     shippingPrice?: FloatNullableWithAggregatesFilter<"WholesaleOrder"> | number | null
     moneyTransferCommission?: FloatNullableWithAggregatesFilter<"WholesaleOrder"> | number | null
     otherCommissions?: FloatNullableWithAggregatesFilter<"WholesaleOrder"> | number | null
@@ -76516,6 +76557,7 @@ export namespace Prisma {
     id?: IntFilter<"Order"> | number
     orderNumber?: StringFilter<"Order"> | string
     usdToTryRateAtOrder?: FloatNullableFilter<"Order"> | number | null
+    usdToSypRateAtOrder?: FloatNullableFilter<"Order"> | number | null
     shippingPrice?: FloatNullableFilter<"Order"> | number | null
     moneyTransferCommission?: FloatNullableFilter<"Order"> | number | null
     otherCommissions?: FloatNullableFilter<"Order"> | number | null
@@ -76572,6 +76614,7 @@ export namespace Prisma {
     id?: SortOrder
     orderNumber?: SortOrder
     usdToTryRateAtOrder?: SortOrderInput | SortOrder
+    usdToSypRateAtOrder?: SortOrderInput | SortOrder
     shippingPrice?: SortOrderInput | SortOrder
     moneyTransferCommission?: SortOrderInput | SortOrder
     otherCommissions?: SortOrderInput | SortOrder
@@ -76631,6 +76674,7 @@ export namespace Prisma {
     OR?: OrderWhereInput[]
     NOT?: OrderWhereInput | OrderWhereInput[]
     usdToTryRateAtOrder?: FloatNullableFilter<"Order"> | number | null
+    usdToSypRateAtOrder?: FloatNullableFilter<"Order"> | number | null
     shippingPrice?: FloatNullableFilter<"Order"> | number | null
     moneyTransferCommission?: FloatNullableFilter<"Order"> | number | null
     otherCommissions?: FloatNullableFilter<"Order"> | number | null
@@ -76687,6 +76731,7 @@ export namespace Prisma {
     id?: SortOrder
     orderNumber?: SortOrder
     usdToTryRateAtOrder?: SortOrderInput | SortOrder
+    usdToSypRateAtOrder?: SortOrderInput | SortOrder
     shippingPrice?: SortOrderInput | SortOrder
     moneyTransferCommission?: SortOrderInput | SortOrder
     otherCommissions?: SortOrderInput | SortOrder
@@ -76743,6 +76788,7 @@ export namespace Prisma {
     id?: IntWithAggregatesFilter<"Order"> | number
     orderNumber?: StringWithAggregatesFilter<"Order"> | string
     usdToTryRateAtOrder?: FloatNullableWithAggregatesFilter<"Order"> | number | null
+    usdToSypRateAtOrder?: FloatNullableWithAggregatesFilter<"Order"> | number | null
     shippingPrice?: FloatNullableWithAggregatesFilter<"Order"> | number | null
     moneyTransferCommission?: FloatNullableWithAggregatesFilter<"Order"> | number | null
     otherCommissions?: FloatNullableWithAggregatesFilter<"Order"> | number | null
@@ -80559,6 +80605,7 @@ export namespace Prisma {
   export type WholesaleOrderCreateInput = {
     orderNumber: string
     usdToTryRateAtOrder?: number | null
+    usdToSypRateAtOrder?: number | null
     shippingPrice?: number | null
     moneyTransferCommission?: number | null
     otherCommissions?: number | null
@@ -80600,6 +80647,7 @@ export namespace Prisma {
     id?: number
     orderNumber: string
     usdToTryRateAtOrder?: number | null
+    usdToSypRateAtOrder?: number | null
     shippingPrice?: number | null
     moneyTransferCommission?: number | null
     otherCommissions?: number | null
@@ -80640,6 +80688,7 @@ export namespace Prisma {
   export type WholesaleOrderUpdateInput = {
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -80681,6 +80730,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -80722,6 +80772,7 @@ export namespace Prisma {
     id?: number
     orderNumber: string
     usdToTryRateAtOrder?: number | null
+    usdToSypRateAtOrder?: number | null
     shippingPrice?: number | null
     moneyTransferCommission?: number | null
     otherCommissions?: number | null
@@ -80759,6 +80810,7 @@ export namespace Prisma {
   export type WholesaleOrderUpdateManyMutationInput = {
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -80793,6 +80845,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -81997,6 +82050,7 @@ export namespace Prisma {
   export type OrderCreateInput = {
     orderNumber: string
     usdToTryRateAtOrder?: number | null
+    usdToSypRateAtOrder?: number | null
     shippingPrice?: number | null
     moneyTransferCommission?: number | null
     otherCommissions?: number | null
@@ -82049,6 +82103,7 @@ export namespace Prisma {
     id?: number
     orderNumber: string
     usdToTryRateAtOrder?: number | null
+    usdToSypRateAtOrder?: number | null
     shippingPrice?: number | null
     moneyTransferCommission?: number | null
     otherCommissions?: number | null
@@ -82100,6 +82155,7 @@ export namespace Prisma {
   export type OrderUpdateInput = {
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -82152,6 +82208,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -82204,6 +82261,7 @@ export namespace Prisma {
     id?: number
     orderNumber: string
     usdToTryRateAtOrder?: number | null
+    usdToSypRateAtOrder?: number | null
     shippingPrice?: number | null
     moneyTransferCommission?: number | null
     otherCommissions?: number | null
@@ -82251,6 +82309,7 @@ export namespace Prisma {
   export type OrderUpdateManyMutationInput = {
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -82295,6 +82354,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -85925,6 +85985,7 @@ export namespace Prisma {
     id?: SortOrder
     orderNumber?: SortOrder
     usdToTryRateAtOrder?: SortOrder
+    usdToSypRateAtOrder?: SortOrder
     shippingPrice?: SortOrder
     moneyTransferCommission?: SortOrder
     otherCommissions?: SortOrder
@@ -85962,6 +86023,7 @@ export namespace Prisma {
   export type WholesaleOrderAvgOrderByAggregateInput = {
     id?: SortOrder
     usdToTryRateAtOrder?: SortOrder
+    usdToSypRateAtOrder?: SortOrder
     shippingPrice?: SortOrder
     moneyTransferCommission?: SortOrder
     otherCommissions?: SortOrder
@@ -85977,6 +86039,7 @@ export namespace Prisma {
     id?: SortOrder
     orderNumber?: SortOrder
     usdToTryRateAtOrder?: SortOrder
+    usdToSypRateAtOrder?: SortOrder
     shippingPrice?: SortOrder
     moneyTransferCommission?: SortOrder
     otherCommissions?: SortOrder
@@ -86014,6 +86077,7 @@ export namespace Prisma {
     id?: SortOrder
     orderNumber?: SortOrder
     usdToTryRateAtOrder?: SortOrder
+    usdToSypRateAtOrder?: SortOrder
     shippingPrice?: SortOrder
     moneyTransferCommission?: SortOrder
     otherCommissions?: SortOrder
@@ -86050,6 +86114,7 @@ export namespace Prisma {
   export type WholesaleOrderSumOrderByAggregateInput = {
     id?: SortOrder
     usdToTryRateAtOrder?: SortOrder
+    usdToSypRateAtOrder?: SortOrder
     shippingPrice?: SortOrder
     moneyTransferCommission?: SortOrder
     otherCommissions?: SortOrder
@@ -86765,6 +86830,7 @@ export namespace Prisma {
     id?: SortOrder
     orderNumber?: SortOrder
     usdToTryRateAtOrder?: SortOrder
+    usdToSypRateAtOrder?: SortOrder
     shippingPrice?: SortOrder
     moneyTransferCommission?: SortOrder
     otherCommissions?: SortOrder
@@ -86812,6 +86878,7 @@ export namespace Prisma {
   export type OrderAvgOrderByAggregateInput = {
     id?: SortOrder
     usdToTryRateAtOrder?: SortOrder
+    usdToSypRateAtOrder?: SortOrder
     shippingPrice?: SortOrder
     moneyTransferCommission?: SortOrder
     otherCommissions?: SortOrder
@@ -86833,6 +86900,7 @@ export namespace Prisma {
     id?: SortOrder
     orderNumber?: SortOrder
     usdToTryRateAtOrder?: SortOrder
+    usdToSypRateAtOrder?: SortOrder
     shippingPrice?: SortOrder
     moneyTransferCommission?: SortOrder
     otherCommissions?: SortOrder
@@ -86880,6 +86948,7 @@ export namespace Prisma {
     id?: SortOrder
     orderNumber?: SortOrder
     usdToTryRateAtOrder?: SortOrder
+    usdToSypRateAtOrder?: SortOrder
     shippingPrice?: SortOrder
     moneyTransferCommission?: SortOrder
     otherCommissions?: SortOrder
@@ -86926,6 +86995,7 @@ export namespace Prisma {
   export type OrderSumOrderByAggregateInput = {
     id?: SortOrder
     usdToTryRateAtOrder?: SortOrder
+    usdToSypRateAtOrder?: SortOrder
     shippingPrice?: SortOrder
     moneyTransferCommission?: SortOrder
     otherCommissions?: SortOrder
@@ -93311,6 +93381,7 @@ export namespace Prisma {
   export type OrderCreateWithoutUserInput = {
     orderNumber: string
     usdToTryRateAtOrder?: number | null
+    usdToSypRateAtOrder?: number | null
     shippingPrice?: number | null
     moneyTransferCommission?: number | null
     otherCommissions?: number | null
@@ -93362,6 +93433,7 @@ export namespace Prisma {
     id?: number
     orderNumber: string
     usdToTryRateAtOrder?: number | null
+    usdToSypRateAtOrder?: number | null
     shippingPrice?: number | null
     moneyTransferCommission?: number | null
     otherCommissions?: number | null
@@ -94091,6 +94163,7 @@ export namespace Prisma {
   export type WholesaleOrderCreateWithoutUserInput = {
     orderNumber: string
     usdToTryRateAtOrder?: number | null
+    usdToSypRateAtOrder?: number | null
     shippingPrice?: number | null
     moneyTransferCommission?: number | null
     otherCommissions?: number | null
@@ -94131,6 +94204,7 @@ export namespace Prisma {
     id?: number
     orderNumber: string
     usdToTryRateAtOrder?: number | null
+    usdToSypRateAtOrder?: number | null
     shippingPrice?: number | null
     moneyTransferCommission?: number | null
     otherCommissions?: number | null
@@ -94552,6 +94626,7 @@ export namespace Prisma {
     id?: IntFilter<"Order"> | number
     orderNumber?: StringFilter<"Order"> | string
     usdToTryRateAtOrder?: FloatNullableFilter<"Order"> | number | null
+    usdToSypRateAtOrder?: FloatNullableFilter<"Order"> | number | null
     shippingPrice?: FloatNullableFilter<"Order"> | number | null
     moneyTransferCommission?: FloatNullableFilter<"Order"> | number | null
     otherCommissions?: FloatNullableFilter<"Order"> | number | null
@@ -95239,6 +95314,7 @@ export namespace Prisma {
     id?: IntFilter<"WholesaleOrder"> | number
     orderNumber?: StringFilter<"WholesaleOrder"> | string
     usdToTryRateAtOrder?: FloatNullableFilter<"WholesaleOrder"> | number | null
+    usdToSypRateAtOrder?: FloatNullableFilter<"WholesaleOrder"> | number | null
     shippingPrice?: FloatNullableFilter<"WholesaleOrder"> | number | null
     moneyTransferCommission?: FloatNullableFilter<"WholesaleOrder"> | number | null
     otherCommissions?: FloatNullableFilter<"WholesaleOrder"> | number | null
@@ -97452,6 +97528,7 @@ export namespace Prisma {
   export type OrderCreateWithoutWarehouseInput = {
     orderNumber: string
     usdToTryRateAtOrder?: number | null
+    usdToSypRateAtOrder?: number | null
     shippingPrice?: number | null
     moneyTransferCommission?: number | null
     otherCommissions?: number | null
@@ -97503,6 +97580,7 @@ export namespace Prisma {
     id?: number
     orderNumber: string
     usdToTryRateAtOrder?: number | null
+    usdToSypRateAtOrder?: number | null
     shippingPrice?: number | null
     moneyTransferCommission?: number | null
     otherCommissions?: number | null
@@ -97563,6 +97641,7 @@ export namespace Prisma {
   export type WholesaleOrderCreateWithoutWarehouseInput = {
     orderNumber: string
     usdToTryRateAtOrder?: number | null
+    usdToSypRateAtOrder?: number | null
     shippingPrice?: number | null
     moneyTransferCommission?: number | null
     otherCommissions?: number | null
@@ -97603,6 +97682,7 @@ export namespace Prisma {
     id?: number
     orderNumber: string
     usdToTryRateAtOrder?: number | null
+    usdToSypRateAtOrder?: number | null
     shippingPrice?: number | null
     moneyTransferCommission?: number | null
     otherCommissions?: number | null
@@ -99531,6 +99611,7 @@ export namespace Prisma {
   export type OrderCreateWithoutCustomerInput = {
     orderNumber: string
     usdToTryRateAtOrder?: number | null
+    usdToSypRateAtOrder?: number | null
     shippingPrice?: number | null
     moneyTransferCommission?: number | null
     otherCommissions?: number | null
@@ -99582,6 +99663,7 @@ export namespace Prisma {
     id?: number
     orderNumber: string
     usdToTryRateAtOrder?: number | null
+    usdToSypRateAtOrder?: number | null
     shippingPrice?: number | null
     moneyTransferCommission?: number | null
     otherCommissions?: number | null
@@ -100018,6 +100100,7 @@ export namespace Prisma {
   export type WholesaleOrderCreateWithoutWholesaleCustomerInput = {
     orderNumber: string
     usdToTryRateAtOrder?: number | null
+    usdToSypRateAtOrder?: number | null
     shippingPrice?: number | null
     moneyTransferCommission?: number | null
     otherCommissions?: number | null
@@ -100058,6 +100141,7 @@ export namespace Prisma {
     id?: number
     orderNumber: string
     usdToTryRateAtOrder?: number | null
+    usdToSypRateAtOrder?: number | null
     shippingPrice?: number | null
     moneyTransferCommission?: number | null
     otherCommissions?: number | null
@@ -101091,6 +101175,7 @@ export namespace Prisma {
   export type WholesaleOrderCreateWithoutItemsInput = {
     orderNumber: string
     usdToTryRateAtOrder?: number | null
+    usdToSypRateAtOrder?: number | null
     shippingPrice?: number | null
     moneyTransferCommission?: number | null
     otherCommissions?: number | null
@@ -101131,6 +101216,7 @@ export namespace Prisma {
     id?: number
     orderNumber: string
     usdToTryRateAtOrder?: number | null
+    usdToSypRateAtOrder?: number | null
     shippingPrice?: number | null
     moneyTransferCommission?: number | null
     otherCommissions?: number | null
@@ -101278,6 +101364,7 @@ export namespace Prisma {
   export type WholesaleOrderUpdateWithoutItemsInput = {
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -101318,6 +101405,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -101948,6 +102036,7 @@ export namespace Prisma {
   export type OrderCreateWithoutWarrantiesInput = {
     orderNumber: string
     usdToTryRateAtOrder?: number | null
+    usdToSypRateAtOrder?: number | null
     shippingPrice?: number | null
     moneyTransferCommission?: number | null
     otherCommissions?: number | null
@@ -101999,6 +102088,7 @@ export namespace Prisma {
     id?: number
     orderNumber: string
     usdToTryRateAtOrder?: number | null
+    usdToSypRateAtOrder?: number | null
     shippingPrice?: number | null
     moneyTransferCommission?: number | null
     otherCommissions?: number | null
@@ -102230,6 +102320,7 @@ export namespace Prisma {
   export type OrderUpdateWithoutWarrantiesInput = {
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -102281,6 +102372,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -102498,6 +102590,7 @@ export namespace Prisma {
   export type WholesaleOrderCreateWithoutWarrantiesInput = {
     orderNumber: string
     usdToTryRateAtOrder?: number | null
+    usdToSypRateAtOrder?: number | null
     shippingPrice?: number | null
     moneyTransferCommission?: number | null
     otherCommissions?: number | null
@@ -102538,6 +102631,7 @@ export namespace Prisma {
     id?: number
     orderNumber: string
     usdToTryRateAtOrder?: number | null
+    usdToSypRateAtOrder?: number | null
     shippingPrice?: number | null
     moneyTransferCommission?: number | null
     otherCommissions?: number | null
@@ -102778,6 +102872,7 @@ export namespace Prisma {
   export type WholesaleOrderUpdateWithoutWarrantiesInput = {
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -102818,6 +102913,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -105752,6 +105848,7 @@ export namespace Prisma {
   export type OrderCreateWithoutShippingInput = {
     orderNumber: string
     usdToTryRateAtOrder?: number | null
+    usdToSypRateAtOrder?: number | null
     shippingPrice?: number | null
     moneyTransferCommission?: number | null
     otherCommissions?: number | null
@@ -105803,6 +105900,7 @@ export namespace Prisma {
     id?: number
     orderNumber: string
     usdToTryRateAtOrder?: number | null
+    usdToSypRateAtOrder?: number | null
     shippingPrice?: number | null
     moneyTransferCommission?: number | null
     otherCommissions?: number | null
@@ -105863,6 +105961,7 @@ export namespace Prisma {
   export type WholesaleOrderCreateWithoutShippingInput = {
     orderNumber: string
     usdToTryRateAtOrder?: number | null
+    usdToSypRateAtOrder?: number | null
     shippingPrice?: number | null
     moneyTransferCommission?: number | null
     otherCommissions?: number | null
@@ -105903,6 +106002,7 @@ export namespace Prisma {
     id?: number
     orderNumber: string
     usdToTryRateAtOrder?: number | null
+    usdToSypRateAtOrder?: number | null
     shippingPrice?: number | null
     moneyTransferCommission?: number | null
     otherCommissions?: number | null
@@ -105984,6 +106084,7 @@ export namespace Prisma {
   export type OrderCreateWithoutItemsInput = {
     orderNumber: string
     usdToTryRateAtOrder?: number | null
+    usdToSypRateAtOrder?: number | null
     shippingPrice?: number | null
     moneyTransferCommission?: number | null
     otherCommissions?: number | null
@@ -106035,6 +106136,7 @@ export namespace Prisma {
     id?: number
     orderNumber: string
     usdToTryRateAtOrder?: number | null
+    usdToSypRateAtOrder?: number | null
     shippingPrice?: number | null
     moneyTransferCommission?: number | null
     otherCommissions?: number | null
@@ -106198,6 +106300,7 @@ export namespace Prisma {
   export type OrderUpdateWithoutItemsInput = {
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -106249,6 +106352,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -107622,6 +107726,7 @@ export namespace Prisma {
   export type OrderCreateWithoutCommissionsInput = {
     orderNumber: string
     usdToTryRateAtOrder?: number | null
+    usdToSypRateAtOrder?: number | null
     shippingPrice?: number | null
     moneyTransferCommission?: number | null
     otherCommissions?: number | null
@@ -107673,6 +107778,7 @@ export namespace Prisma {
     id?: number
     orderNumber: string
     usdToTryRateAtOrder?: number | null
+    usdToSypRateAtOrder?: number | null
     shippingPrice?: number | null
     moneyTransferCommission?: number | null
     otherCommissions?: number | null
@@ -107774,6 +107880,7 @@ export namespace Prisma {
   export type OrderUpdateWithoutCommissionsInput = {
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -107825,6 +107932,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -108206,6 +108314,7 @@ export namespace Prisma {
   export type OrderCreateWithoutStatusLogsInput = {
     orderNumber: string
     usdToTryRateAtOrder?: number | null
+    usdToSypRateAtOrder?: number | null
     shippingPrice?: number | null
     moneyTransferCommission?: number | null
     otherCommissions?: number | null
@@ -108257,6 +108366,7 @@ export namespace Prisma {
     id?: number
     orderNumber: string
     usdToTryRateAtOrder?: number | null
+    usdToSypRateAtOrder?: number | null
     shippingPrice?: number | null
     moneyTransferCommission?: number | null
     otherCommissions?: number | null
@@ -108312,6 +108422,7 @@ export namespace Prisma {
   export type WholesaleOrderCreateWithoutStatusLogsInput = {
     orderNumber: string
     usdToTryRateAtOrder?: number | null
+    usdToSypRateAtOrder?: number | null
     shippingPrice?: number | null
     moneyTransferCommission?: number | null
     otherCommissions?: number | null
@@ -108352,6 +108463,7 @@ export namespace Prisma {
     id?: number
     orderNumber: string
     usdToTryRateAtOrder?: number | null
+    usdToSypRateAtOrder?: number | null
     shippingPrice?: number | null
     moneyTransferCommission?: number | null
     otherCommissions?: number | null
@@ -108506,6 +108618,7 @@ export namespace Prisma {
   export type OrderUpdateWithoutStatusLogsInput = {
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -108557,6 +108670,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -108618,6 +108732,7 @@ export namespace Prisma {
   export type WholesaleOrderUpdateWithoutStatusLogsInput = {
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -108658,6 +108773,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -109346,6 +109462,7 @@ export namespace Prisma {
     id?: number
     orderNumber: string
     usdToTryRateAtOrder?: number | null
+    usdToSypRateAtOrder?: number | null
     shippingPrice?: number | null
     moneyTransferCommission?: number | null
     otherCommissions?: number | null
@@ -109568,6 +109685,7 @@ export namespace Prisma {
     id?: number
     orderNumber: string
     usdToTryRateAtOrder?: number | null
+    usdToSypRateAtOrder?: number | null
     shippingPrice?: number | null
     moneyTransferCommission?: number | null
     otherCommissions?: number | null
@@ -109776,6 +109894,7 @@ export namespace Prisma {
   export type OrderUpdateWithoutUserInput = {
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -109827,6 +109946,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -109878,6 +109998,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -110517,6 +110638,7 @@ export namespace Prisma {
   export type WholesaleOrderUpdateWithoutUserInput = {
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -110557,6 +110679,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -110597,6 +110720,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -111730,6 +111854,7 @@ export namespace Prisma {
     id?: number
     orderNumber: string
     usdToTryRateAtOrder?: number | null
+    usdToSypRateAtOrder?: number | null
     shippingPrice?: number | null
     moneyTransferCommission?: number | null
     otherCommissions?: number | null
@@ -111777,6 +111902,7 @@ export namespace Prisma {
     id?: number
     orderNumber: string
     usdToTryRateAtOrder?: number | null
+    usdToSypRateAtOrder?: number | null
     shippingPrice?: number | null
     moneyTransferCommission?: number | null
     otherCommissions?: number | null
@@ -111885,6 +112011,7 @@ export namespace Prisma {
   export type OrderUpdateWithoutWarehouseInput = {
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -111936,6 +112063,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -111987,6 +112115,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -112033,6 +112162,7 @@ export namespace Prisma {
   export type WholesaleOrderUpdateWithoutWarehouseInput = {
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -112073,6 +112203,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -112113,6 +112244,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -112502,6 +112634,7 @@ export namespace Prisma {
     id?: number
     orderNumber: string
     usdToTryRateAtOrder?: number | null
+    usdToSypRateAtOrder?: number | null
     shippingPrice?: number | null
     moneyTransferCommission?: number | null
     otherCommissions?: number | null
@@ -112570,6 +112703,7 @@ export namespace Prisma {
   export type OrderUpdateWithoutCustomerInput = {
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -112621,6 +112755,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -112672,6 +112807,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -112922,6 +113058,7 @@ export namespace Prisma {
     id?: number
     orderNumber: string
     usdToTryRateAtOrder?: number | null
+    usdToSypRateAtOrder?: number | null
     shippingPrice?: number | null
     moneyTransferCommission?: number | null
     otherCommissions?: number | null
@@ -113032,6 +113169,7 @@ export namespace Prisma {
   export type WholesaleOrderUpdateWithoutWholesaleCustomerInput = {
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -113072,6 +113210,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -113112,6 +113251,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -113626,6 +113766,7 @@ export namespace Prisma {
     id?: number
     orderNumber: string
     usdToTryRateAtOrder?: number | null
+    usdToSypRateAtOrder?: number | null
     shippingPrice?: number | null
     moneyTransferCommission?: number | null
     otherCommissions?: number | null
@@ -113673,6 +113814,7 @@ export namespace Prisma {
     id?: number
     orderNumber: string
     usdToTryRateAtOrder?: number | null
+    usdToSypRateAtOrder?: number | null
     shippingPrice?: number | null
     moneyTransferCommission?: number | null
     otherCommissions?: number | null
@@ -113709,6 +113851,7 @@ export namespace Prisma {
   export type OrderUpdateWithoutShippingInput = {
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -113760,6 +113903,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -113811,6 +113955,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -113857,6 +114002,7 @@ export namespace Prisma {
   export type WholesaleOrderUpdateWithoutShippingInput = {
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -113897,6 +114043,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -113937,6 +114084,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     orderNumber?: StringFieldUpdateOperationsInput | string
     usdToTryRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    usdToSypRateAtOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     shippingPrice?: NullableFloatFieldUpdateOperationsInput | number | null
     moneyTransferCommission?: NullableFloatFieldUpdateOperationsInput | number | null
     otherCommissions?: NullableFloatFieldUpdateOperationsInput | number | null

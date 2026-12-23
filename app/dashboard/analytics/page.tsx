@@ -85,10 +85,19 @@ const formatUSD = (value: number | undefined | null) =>
 
 const formatPercent = (value: number | undefined | null) => `${Number(value || 0).toFixed(2)}%`;
 
-const normalizeToUSD = (amount: number, warehouseLocation?: string | null, exchangeRate: number = DEFAULT_TURKEY_EXCHANGE_RATE) => {
+const normalizeToUSD = (amount: number, warehouseLocation?: string | null, exchangeRate: number = DEFAULT_TURKEY_EXCHANGE_RATE, sypExchangeRate: number = 0) => {
   const numericAmount = Number(amount || 0);
-  const safeRate = Number(exchangeRate) > 0 ? Number(exchangeRate) : DEFAULT_TURKEY_EXCHANGE_RATE;
-  return String(warehouseLocation || "").trim() === "تركيا" ? numericAmount / safeRate : numericAmount;
+  const location = String(warehouseLocation || "").trim();
+  if (location === "تركيا") {
+    const safeRate = Number(exchangeRate) > 0 ? Number(exchangeRate) : DEFAULT_TURKEY_EXCHANGE_RATE;
+    return numericAmount / safeRate;
+  }
+  // الطلبات السورية الجديدة مسعرة بالليرة السورية وتُقسم على لقطة سعر الصرف؛ القديمة بدون لقطة تُعتبر بالدولار
+  if (location === "سوريا") {
+    const safeSypRate = Number(sypExchangeRate) > 0 ? Number(sypExchangeRate) : 0;
+    return safeSypRate > 0 ? numericAmount / safeSypRate : numericAmount;
+  }
+  return numericAmount;
 };
 
 const COLORS = ["#8b5cf6", "#06b6d4", "#10b981", "#f59e0b", "#ef4444", "#ec4899"];
@@ -625,7 +634,7 @@ const AnalyticPage: React.FC = () => {
                             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                               {(order.items || []).map((item: any) => {
                                 const netUnitPrice = Math.max(0, Number(item.price || 0) - Number(item.discount || 0));
-                                const unitPriceUSD = normalizeToUSD(netUnitPrice, order.warehouse?.location, turkeyExchangeRate);
+                                const unitPriceUSD = normalizeToUSD(netUnitPrice, order.warehouse?.location, turkeyExchangeRate, Number(order?.usdToSypRateAtOrder || 0));
 
                                 return (
                                   <tr key={item.id}>

@@ -6,10 +6,19 @@ import { cookies } from "next/headers";
 import { decrypt } from "@/lib/auth";
 
 const DEFAULT_TURKEY_EXCHANGE_RATE = 44;
-const normalizeOrderAmountToUSD = (amount: number, warehouseLocation?: string | null, exchangeRate: number = DEFAULT_TURKEY_EXCHANGE_RATE) => {
+const normalizeOrderAmountToUSD = (amount: number, warehouseLocation?: string | null, exchangeRate: number = DEFAULT_TURKEY_EXCHANGE_RATE, sypExchangeRate: number = 0) => {
   const value = Number(amount || 0);
-  const safeRate = Number(exchangeRate) > 0 ? Number(exchangeRate) : DEFAULT_TURKEY_EXCHANGE_RATE;
-  return String(warehouseLocation || "").trim() === "تركيا" ? value / safeRate : value;
+  const location = String(warehouseLocation || "").trim();
+  if (location === "تركيا") {
+    const safeRate = Number(exchangeRate) > 0 ? Number(exchangeRate) : DEFAULT_TURKEY_EXCHANGE_RATE;
+    return value / safeRate;
+  }
+  // الطلبات السورية الجديدة مسعرة بالليرة السورية وتُقسم على لقطة سعر الصرف؛ القديمة بدون لقطة تُعتبر بالدولار
+  if (location === "سوريا") {
+    const safeSypRate = Number(sypExchangeRate) > 0 ? Number(sypExchangeRate) : 0;
+    return safeSypRate > 0 ? value / safeSypRate : value;
+  }
+  return value;
 };
 const NON_REVENUE_STATUSES = ["تم الغاء الطلب", "فشل التسليم مرتجع"];
 const DELIVERED_ORDER_STATUSES = ["تم تسليم الطلب", "تم التسليم", "تم استلام الطلب"];
@@ -50,15 +59,17 @@ const getOrderAmountFromItemsInUSD = (order: {
   finalAmount?: number | null;
   discount?: number | null;
   usdToTryRateAtOrder?: number | null;
+  usdToSypRateAtOrder?: number | null;
   manualCreatedAt?: Date | null;
   warehouse?: { location?: string | null } | null;
   items?: Array<{ quantity?: number | null; price?: number | null; discount?: number | null }>;
 }, exchangeRate: number = DEFAULT_TURKEY_EXCHANGE_RATE) => {
   const effectiveRate = resolveOrderExchangeRate(order, exchangeRate);
+  const sypSnapshotRate = Number((order as any)?.usdToSypRateAtOrder || 0);
   const items = Array.isArray(order.items) ? order.items : [];
 
   if (items.length === 0) {
-    return normalizeOrderAmountToUSD(Number(order.finalAmount || 0), order.warehouse?.location, effectiveRate);
+    return normalizeOrderAmountToUSD(Number(order.finalAmount || 0), order.warehouse?.location, effectiveRate, sypSnapshotRate);
   }
 
   const itemsTotal = items.reduce((sum, item) => {
@@ -72,7 +83,7 @@ const getOrderAmountFromItemsInUSD = (order: {
 
   const globalDiscount = Math.max(0, Number(order.discount || 0));
   const finalOrderAmount = Math.max(0, itemsTotal - globalDiscount);
-  return normalizeOrderAmountToUSD(finalOrderAmount, order.warehouse?.location, effectiveRate);
+  return normalizeOrderAmountToUSD(finalOrderAmount, order.warehouse?.location, effectiveRate, sypSnapshotRate);
 };
 
 const getOrderEffectiveDate = (orderLike: { manualCreatedAt?: Date | null; createdAt?: Date | null }) => {
@@ -331,6 +342,7 @@ export async function GetSalesTimelineAction(userId: string, dateFilter?: OrderD
         finalAmount: true,
         discount: true,
         usdToTryRateAtOrder: true,
+        usdToSypRateAtOrder: true,
         warehouse: {
           select: {
             location: true,
@@ -558,6 +570,7 @@ export async function GetTopCustomers(userId: string, dateFilter?: OrderDateFilt
 //       select: {
 //         finalAmount: true,
 //         usdToTryRateAtOrder: true,
+//         usdToSypRateAtOrder: true,
 //         warehouse: {
 //           select: {
 //             location: true,
@@ -630,6 +643,7 @@ export async function GetSalesByCity(userId: string, dateFilter?: OrderDateFilte
       select: {
         finalAmount: true,
         usdToTryRateAtOrder: true,
+        usdToSypRateAtOrder: true,
         manualCreatedAt: true, // جلب التاريخ اليدوي
         createdAt: true,       // جلب التاريخ الأصلي
         warehouse: {
@@ -657,7 +671,8 @@ export async function GetSalesByCity(userId: string, dateFilter?: OrderDateFilte
       acc[warehouseCountry]._sum.finalAmount += normalizeOrderAmountToUSD(
         Number(order.finalAmount || 0),
         order.warehouse?.location,
-        effectiveRate
+        effectiveRate,
+        Number(order?.usdToSypRateAtOrder || 0)
       );
       return acc;
     }, {} as Record<string, { location: string; _count: { id: number }; _sum: { finalAmount: number } }>);
@@ -709,6 +724,7 @@ export async function GetOrdersByCity(userId: string, dateFilter?: OrderDateFilt
         city: true,
         finalAmount: true,
         usdToTryRateAtOrder: true,
+        usdToSypRateAtOrder: true,
         warehouse: {
           select: {
             location: true,
@@ -733,7 +749,8 @@ export async function GetOrdersByCity(userId: string, dateFilter?: OrderDateFilt
       acc[cityName]._sum.finalAmount += normalizeOrderAmountToUSD(
         Number(order.finalAmount || 0),
         order.warehouse?.location,
-        effectiveRate
+        effectiveRate,
+        Number(order?.usdToSypRateAtOrder || 0)
       );
 
       return acc;
@@ -857,6 +874,7 @@ export async function GetShippingTotalsByCompany(userId: string, dateFilter?: Or
       select: {
         shippingPrice: true,
         usdToTryRateAtOrder: true,
+        usdToSypRateAtOrder: true,
         shipping: {
           select: {
             name: true,
@@ -876,7 +894,8 @@ export async function GetShippingTotalsByCompany(userId: string, dateFilter?: Or
       const shippingValue = normalizeOrderAmountToUSD(
         Number(order.shippingPrice || 0),
         order.warehouse?.location,
-        effectiveRate
+        effectiveRate,
+        Number(order?.usdToSypRateAtOrder || 0)
       );
 
       if (!acc[companyName]) {
@@ -1190,6 +1209,7 @@ export async function GetProductInsightsAction(userId: string, dateFilter?: Orde
           moneyTransferCommission: true,
           otherCommissions: true,
           usdToTryRateAtOrder: true,
+        usdToSypRateAtOrder: true,
           warehouse: {
             select: {
               location: true,
@@ -1375,9 +1395,9 @@ export async function GetProductInsightsAction(userId: string, dateFilter?: Orde
         const rawRevenueAfterDiscount = Math.max(0, row.lineSubtotal - allocatedDiscount);
         const affiliateCommission = affiliateCommissionByProduct.get(row.productId) || 0;
 
-        const revenueUSD = normalizeOrderAmountToUSD(rawRevenueAfterDiscount, warehouseLocation, effectiveRate);
-        const discountUSD = normalizeOrderAmountToUSD(allocatedDiscount, warehouseLocation, effectiveRate);
-        const extraCostsUSD = normalizeOrderAmountToUSD(allocatedExtraCosts + affiliateCommission, warehouseLocation, effectiveRate);
+        const revenueUSD = normalizeOrderAmountToUSD(rawRevenueAfterDiscount, warehouseLocation, effectiveRate, Number(order?.usdToSypRateAtOrder || 0));
+        const discountUSD = normalizeOrderAmountToUSD(allocatedDiscount, warehouseLocation, effectiveRate, Number(order?.usdToSypRateAtOrder || 0));
+        const extraCostsUSD = normalizeOrderAmountToUSD(allocatedExtraCosts + affiliateCommission, warehouseLocation, effectiveRate, Number(order?.usdToSypRateAtOrder || 0));
         const contributionUSD = Math.max(0, revenueUSD - extraCostsUSD);
 
         entry.totalUnits += row.quantity;
@@ -1957,6 +1977,7 @@ export async function GetUserTargetProgress(userId: string, monthKey?: string, c
         finalAmount: true,
         discount: true,
         usdToTryRateAtOrder: true,
+        usdToSypRateAtOrder: true,
         shippingPrice: true,
         items: {
           select: {
@@ -1986,6 +2007,7 @@ export async function GetUserTargetProgress(userId: string, monthKey?: string, c
         finalAmount: true,
         discount: true,
         usdToTryRateAtOrder: true,
+        usdToSypRateAtOrder: true,
         items: {
           select: {
             quantity: true,
@@ -2026,6 +2048,7 @@ export async function GetUserTargetProgress(userId: string, monthKey?: string, c
             orderNumber: true,
             discount: true,
             usdToTryRateAtOrder: true,
+        usdToSypRateAtOrder: true,
             createdAt: true,
             manualCreatedAt: true,
             warehouse: {
@@ -2079,7 +2102,7 @@ export async function GetUserTargetProgress(userId: string, monthKey?: string, c
     const exchangeRateMap = new Map<string, {
       label: string;
       exchangeRate: number | null;
-      sourceType: "TRY_CONVERTED" | "USD_DIRECT";
+      sourceType: "TRY_CONVERTED" | "SYP_CONVERTED" | "USD_DIRECT";
       revenue: number;
       shipping: number;
       orderIds: Set<number>;
@@ -2104,7 +2127,7 @@ export async function GetUserTargetProgress(userId: string, monthKey?: string, c
       const discountShare = orderRawTotal > 0 ? (rawLineAmount / orderRawTotal) * orderGlobalDiscount : 0;
       const adjustedLineAmount = Math.max(0, rawLineAmount - discountShare);
       const effectiveRate = resolveOrderExchangeRate(item.order, turkeyExchangeRate);
-      const lineAmount = normalizeOrderAmountToUSD(adjustedLineAmount, item.order?.warehouse?.location, effectiveRate);
+      const lineAmount = normalizeOrderAmountToUSD(adjustedLineAmount, item.order?.warehouse?.location, effectiveRate, Number(item.order?.usdToSypRateAtOrder || 0));
       const quantity = Math.max(0, Number(item.quantity || 0));
       const list = soldMap.get(key) || [];
       list.push({ createdAt: getOrderEffectiveDate(item.order) || item.order.createdAt, quantity: item.quantity, amount: lineAmount });
@@ -2218,7 +2241,7 @@ export async function GetUserTargetProgress(userId: string, monthKey?: string, c
     }, 0);
     const totalShippingAmount = revenueOrders.reduce((sum, order) => {
       const effectiveRate = resolveOrderExchangeRate(order, turkeyExchangeRate);
-      const shipping = normalizeOrderAmountToUSD(Number(order.shippingPrice || 0), order.warehouse?.location, effectiveRate);
+      const shipping = normalizeOrderAmountToUSD(Number(order.shippingPrice || 0), order.warehouse?.location, effectiveRate, Number(order?.usdToSypRateAtOrder || 0));
       return sum + shipping;
     }, 0);
     const netSalesForCommission = Math.max(0, totalSalesAmount - totalShippingAmount);
@@ -2227,14 +2250,20 @@ export async function GetUserTargetProgress(userId: string, monthKey?: string, c
       const warehouseLocation = String(order.warehouse?.location || "").trim();
       const revenue = getOrderAmountFromItemsInUSD(order, turkeyExchangeRate);
       const effectiveRate = resolveOrderExchangeRate(order, turkeyExchangeRate);
-      const shipping = normalizeOrderAmountToUSD(Number(order.shippingPrice || 0), order.warehouse?.location, effectiveRate);
+      const shipping = normalizeOrderAmountToUSD(Number(order.shippingPrice || 0), order.warehouse?.location, effectiveRate, Number(order?.usdToSypRateAtOrder || 0));
+      const sypSnapshotRate = Number((order as any)?.usdToSypRateAtOrder || 0);
       const isTurkeyOrder = warehouseLocation === "تركيا";
-      const key = isTurkeyOrder ? `TRY:${effectiveRate.toFixed(4)}` : "USD_DIRECT";
+      const isSyriaOrder = warehouseLocation === "سوريا" && sypSnapshotRate > 0;
+      const key = isTurkeyOrder ? `TRY:${effectiveRate.toFixed(4)}` : isSyriaOrder ? `SYP:${sypSnapshotRate.toFixed(4)}` : "USD_DIRECT";
 
       const currentRate = exchangeRateMap.get(key) || {
-        label: isTurkeyOrder ? `${Number(effectiveRate).toLocaleString("en-US", { maximumFractionDigits: 4 })} TRY` : "USD مباشر",
-        exchangeRate: isTurkeyOrder ? Number(effectiveRate) : null,
-        sourceType: isTurkeyOrder ? "TRY_CONVERTED" : "USD_DIRECT",
+        label: isTurkeyOrder
+          ? `${Number(effectiveRate).toLocaleString("en-US", { maximumFractionDigits: 4 })} TRY`
+          : isSyriaOrder
+            ? `${Number(sypSnapshotRate).toLocaleString("en-US", { maximumFractionDigits: 2 })} SYP`
+            : "USD مباشر",
+        exchangeRate: isTurkeyOrder ? Number(effectiveRate) : isSyriaOrder ? sypSnapshotRate : null,
+        sourceType: isTurkeyOrder ? "TRY_CONVERTED" : isSyriaOrder ? "SYP_CONVERTED" : "USD_DIRECT",
         revenue: 0,
         shipping: 0,
         orderIds: new Set<number>(),
