@@ -2,8 +2,13 @@ import toast from 'react-hot-toast';
 import * as XLSX from 'xlsx';
 
 // دوال الحصول على معلومات الطلب
-export const getOrderCurrencySymbol = (orderLike: any) => 
-  String(orderLike?.warehouse?.location || "").trim() === "تركيا" ? "₺" : "$";
+export const getOrderCurrencySymbol = (orderLike: any) => {
+  const location = String(orderLike?.warehouse?.location || "").trim();
+  if (location === "تركيا") return "₺";
+  // الطلبات السورية الجديدة تُحفظ بالليرة السورية مع لقطة سعر الصرف؛ القديمة تبقى بالدولار
+  if (location === "سوريا") return Number(orderLike?.usdToSypRateAtOrder || 0) > 0 ? "ل.س" : "$";
+  return "$";
+};
 
 export const getOrderShippingName = (orderLike: any) => 
   String(orderLike?.shipping?.name || "").trim() || "غير محدد";

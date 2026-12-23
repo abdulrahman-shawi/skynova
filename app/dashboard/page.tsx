@@ -4,6 +4,7 @@ import * as React from 'react';
 import { useAuth } from '@/context/AuthContext';
 import { GetEmployeeActivitySummary, GetUserTargetProgress } from '@/server/analytics';
 import { getAffiliateUserDashboard } from '@/server/affiliate';
+import SypEquivalent from '@/components/shared/SypEquivalent';
 import { createUserTarget, deleteProductTargetRow, deleteSalesTargetRow, getUserActivityTargetProgress, updateUserTarget } from '@/server/user';
 import { getProduct } from '@/server/product';
 import toast from 'react-hot-toast';
@@ -762,10 +763,12 @@ const DashboardPage: React.FunctionComponent = () => {
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950">
               <div className="text-xs font-semibold text-slate-500">العمولات المعلقة</div>
               <div className="mt-1 text-2xl font-black text-orange-600">{Number(affiliateDashboard?.pendingCommissions || 0).toFixed(2)}</div>
+              <SypEquivalent usd={Number(affiliateDashboard?.pendingCommissions || 0)} />
             </div>
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950">
               <div className="text-xs font-semibold text-slate-500">إجمالي العمولات</div>
               <div className="mt-1 text-2xl font-black text-emerald-600">{Number(affiliateDashboard?.totalCommissions || 0).toFixed(2)}</div>
+              <SypEquivalent usd={Number(affiliateDashboard?.totalCommissions || 0)} />
             </div>
           </div>
 

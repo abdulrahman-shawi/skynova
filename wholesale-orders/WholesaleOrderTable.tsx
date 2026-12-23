@@ -1,5 +1,6 @@
 import React from 'react';
 import { DataTable, TableAction } from '@/components/shared/DataTable';
+import SypEquivalent from '@/components/shared/SypEquivalent';
 import {
   statusColors,
   getWholesaleAmountToCollect,
@@ -76,25 +77,40 @@ export const WholesaleOrderTable: React.FC<WholesaleOrderTableProps> = ({
         {
           header: "المبلغ اللازم استلامه",
           accessor: (e: any) => (
-            <span className="font-black text-blue-600">
-              {getWholesaleAmountToCollect(e).toLocaleString()} {getWholesaleOrderCurrencySymbol(e)}
-            </span>
+            <div>
+              <span className="font-black text-blue-600">
+                {getWholesaleAmountToCollect(e).toLocaleString()} {getWholesaleOrderCurrencySymbol(e)}
+              </span>
+              {getWholesaleOrderCurrencySymbol(e) === "$" && (
+                <SypEquivalent usd={getWholesaleAmountToCollect(e)} />
+              )}
+            </div>
           ),
         },
         {
           header: "الصافي بعد طرح الشحن",
           accessor: (e: any) => (
-            <span className="font-black text-emerald-600">
-              {getWholesaleNetAmountAfterShipping(e).toLocaleString()} {getWholesaleOrderCurrencySymbol(e)}
-            </span>
+            <div>
+              <span className="font-black text-emerald-600">
+                {getWholesaleNetAmountAfterShipping(e).toLocaleString()} {getWholesaleOrderCurrencySymbol(e)}
+              </span>
+              {getWholesaleOrderCurrencySymbol(e) === "$" && (
+                <SypEquivalent usd={getWholesaleNetAmountAfterShipping(e)} />
+              )}
+            </div>
           ),
         },
         {
           header: "مصاريف الشحن",
           accessor: (e: any) => (
-            <span className="font-black text-amber-600">
-              {getWholesaleOrderTotalShippingExpenses(e).toLocaleString()} {getWholesaleOrderCurrencySymbol(e)}
-            </span>
+            <div>
+              <span className="font-black text-amber-600">
+                {getWholesaleOrderTotalShippingExpenses(e).toLocaleString()} {getWholesaleOrderCurrencySymbol(e)}
+              </span>
+              {getWholesaleOrderCurrencySymbol(e) === "$" && (
+                <SypEquivalent usd={getWholesaleOrderTotalShippingExpenses(e)} />
+              )}
+            </div>
           ),
         },
         {

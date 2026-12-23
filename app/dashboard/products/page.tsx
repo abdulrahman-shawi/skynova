@@ -1,6 +1,7 @@
 'use client';
 
 import { DataTable } from '@/components/shared/DataTable';
+import SypEquivalent from '@/components/shared/SypEquivalent';
 import { DynamicForm } from '@/components/shared/dynamic-form';
 import { AppModal } from '@/components/ui/app-modal';
 import { Button } from '@/components/ui/button';
@@ -1141,8 +1142,9 @@ const ProductLayout = () => {
                         },
                         {
                             header: "السعر",
-                            accessor: (row: any) => (
-                                Number(row?.__stock?.discount || 0) > 0 ? (
+                            accessor: (row: any) => {
+                                const finalPrice = Number(row?.__stock?.price || 0) - Number(row?.__stock?.discount || 0);
+                                return Number(row?.__stock?.discount || 0) > 0 ? (
                                     <div className="flex flex-col">
                                         <span className="font-bold text-slate-800 dark:text-slate-100">
                                             {Number(row?.__stock?.price || 0) - Number(row?.__stock?.discount || 0)} $
@@ -1150,11 +1152,15 @@ const ProductLayout = () => {
                                         <span className="text-xs text-slate-400 line-through">
                                             {Number(row?.__stock?.price || 0)} $
                                         </span>
+                                        <SypEquivalent usd={finalPrice} />
                                     </div>
                                 ) : (
-                                    `${Number(row?.__stock?.price || 0)} $`
-                                )
-                            )
+                                    <div>
+                                        <span>{Number(row?.__stock?.price || 0)} $</span>
+                                        <SypEquivalent usd={Number(row?.__stock?.price || 0)} />
+                                    </div>
+                                );
+                            }
                         },
                         {
                             header: "الخصم",

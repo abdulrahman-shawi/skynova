@@ -28,6 +28,8 @@ export default function OrderCustomerEdit({ initialData, customers, customerId, 
   const [paymentMethod, setPaymentMethod] = React.useState("عند الاستلام");
   // حقل سعر الصرف عند اختيار تركيا
   const [turkeyExchangeRate, setTurkeyExchangeRate] = React.useState(DEFAULT_TURKEY_EXCHANGE_RATE);
+  // سعر صرف الدولار مقابل الليرة السورية عند اختيار مستودع سوري
+  const [syriaExchangeRate, setSyriaExchangeRate] = React.useState(0);
 
   React.useEffect(() => {
     let isMounted = true;
@@ -35,9 +37,13 @@ export default function OrderCustomerEdit({ initialData, customers, customerId, 
     const loadExchangeRate = async () => {
       try {
         const res = await getGeneralSettings();
-        const rate = Number(res?.data?.usdToTryRate || 0);
-        if (isMounted && rate > 0) {
-          setTurkeyExchangeRate(rate);
+        const tryRate = Number(res?.data?.usdToTryRate || 0);
+        const sypRate = Number(res?.data?.usdToSypRate || 0);
+        if (isMounted && tryRate > 0) {
+          setTurkeyExchangeRate(tryRate);
+        }
+        if (isMounted && sypRate > 0) {
+          setSyriaExchangeRate(sypRate);
         }
       } catch (error) {
       }
@@ -187,11 +193,14 @@ export default function OrderCustomerEdit({ initialData, customers, customerId, 
 
   const selectedWarehouse = warehouses.find((w: any) => String(w.id) === warehouseId);
   const isTurkeyStock = selectedWarehouse?.location === "تركيا";
-  const currencySymbol = isTurkeyStock ? "₺" : "$";
+  const isSyriaStock = selectedWarehouse?.location === "سوريا";
+  const currencySymbol = isTurkeyStock ? "₺" : isSyriaStock ? "ل.س" : "$";
   // استخدم سعر الصرف المدخل بدل الثابت
   const convertUsdToOrderCurrency = (value: number) => {
     const normalized = Number(value || 0);
-    return isTurkeyStock ? normalized * turkeyExchangeRate : normalized;
+    if (isTurkeyStock) return normalized * turkeyExchangeRate;
+    if (isSyriaStock) return normalized * syriaExchangeRate;
+    return normalized;
   };
 
   const getProductAvailableStockByWarehouse = (product: any, selectedWarehouseId: string) => {
@@ -257,6 +266,10 @@ export default function OrderCustomerEdit({ initialData, customers, customerId, 
     const savedRate = Number(initialData?.usdToTryRateAtOrder || 0);
     if (savedRate > 0) {
       setTurkeyExchangeRate(savedRate);
+    }
+    const savedSypRate = Number(initialData?.usdToSypRateAtOrder || 0);
+    if (savedSypRate > 0) {
+      setSyriaExchangeRate(savedSypRate);
     }
     setMunicipality(initialData.municipality || "");
     setFullAddress(initialData.fullAddress || "");
@@ -371,6 +384,11 @@ export default function OrderCustomerEdit({ initialData, customers, customerId, 
       return;
     }
 
+    if (selectedWarehouse?.location === "سوريا" && Number(syriaExchangeRate) <= 0) {
+      toast.error("يرجى إدخال سعر صرف الدولار مقابل الليرة السورية");
+      return;
+    }
+
     if (!country || !String(country).trim() || !city || !String(city).trim()) {
       toast.error("يرجى اختيار الدولة والمدينة");
       return;
@@ -417,6 +435,7 @@ export default function OrderCustomerEdit({ initialData, customers, customerId, 
       stockCountry: selectedWarehouse?.location || "",
       warehouseId: selectedWarehouse?.id,
       usdToTryRateAtOrder: selectedWarehouse?.location === "تركيا" ? Number(turkeyExchangeRate) : null,
+      usdToSypRateAtOrder: selectedWarehouse?.location === "سوريا" ? Number(syriaExchangeRate) : null,
       country,
       city,
       municipality,
@@ -551,6 +570,21 @@ export default function OrderCustomerEdit({ initialData, customers, customerId, 
                     step={0.01}
                     value={turkeyExchangeRate}
                     readOnly
+                    className="w-full bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-50 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 outline-none focus:ring-2 focus:ring-blue-500 font-bold"
+                    placeholder="من الإعدادات العامة"
+                  />
+                </div>
+              )}
+              {/* حقل سعر الصرف يظهر فقط إذا المستودع في سوريا */}
+              {selectedWarehouse?.location === "سوريا" && (
+                <div className="flex flex-col gap-2">
+                  <label className="text-xs font-bold text-slate-500 mr-2">سعر صرف الدولار مقابل الليرة السورية</label>
+                  <input
+                    type="number"
+                    min={1}
+                    step={0.01}
+                    value={syriaExchangeRate}
+                    onChange={(e) => setSyriaExchangeRate(Number(e.target.value) || 0)}
                     className="w-full bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-50 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 outline-none focus:ring-2 focus:ring-blue-500 font-bold"
                     placeholder="من الإعدادات العامة"
                   />

@@ -4,6 +4,7 @@ import * as React from 'react';
 import { Printer } from 'lucide-react';
 import { useReactToPrint } from 'react-to-print';
 import { formatPhoneForDisplay } from '@/lib/utils';
+import SypEquivalent from '@/components/shared/SypEquivalent';
 import {
   getWholesaleOrderCurrencySymbol,
   getWholesaleOrderShippingPrice,
@@ -209,6 +210,12 @@ export default function ViewWholesaleOrder({
                 <div className="text-right">
                   <span className="text-2xl md:text-3xl font-black italic tracking-tighter">{invoiceGrandTotal.toLocaleString()}</span>
                   <span className="text-sm font-bold mr-1"> {currencySymbol}</span>
+                  {currencySymbol === "$" && (
+                    <SypEquivalent
+                      usd={invoiceGrandTotal}
+                      className="block text-xs font-bold text-blue-100 mt-1"
+                    />
+                  )}
                 </div>
               </div>
               <div className="flex justify-between px-4 md:px-6 text-slate-700 dark:text-slate-200 font-bold text-sm">

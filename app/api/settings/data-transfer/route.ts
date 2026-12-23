@@ -27,7 +27,9 @@ type ExportPayload = {
     shippings: any[];
     expenses: any[];
     employeeSalaryAdjustments: any[];
+    employeeMonthlyNotes: any[];
     warranties: any[];
+    wholesaleWarranties: any[];
     wholesaleCustomers: any[];
     wholesaleVisits: any[];
     productWholesalePriceTiers: any[];
@@ -43,6 +45,21 @@ type ExportPayload = {
     offerDiscounts: any[];
     commissions: any[];
     affiliateWalletTransfers: any[];
+    chatConversations: any[];
+    chatParticipants: any[];
+    chatMessages: any[];
+    pushSubscriptions: any[];
+    aiAssistants: any[];
+    aiPendingInfos: any[];
+    aiEscalations: any[];
+    aiLogs: any[];
+    aiReports: any[];
+    coupons: any[];
+    whatsAppConversations: any[];
+    whatsAppMessages: any[];
+    orderStatusLogs: any[];
+    purchaseInvoices: any[];
+    purchaseInvoiceItems: any[];
   };
 };
 
@@ -77,7 +94,9 @@ export async function GET() {
       shippings,
       expenses,
       employeeSalaryAdjustments,
+      employeeMonthlyNotes,
       warranties,
+      wholesaleWarranties,
       wholesaleCustomers,
       wholesaleVisits,
       productWholesalePriceTiers,
@@ -93,6 +112,21 @@ export async function GET() {
       offerDiscounts,
       commissions,
       affiliateWalletTransfers,
+      chatConversations,
+      chatParticipants,
+      chatMessages,
+      pushSubscriptions,
+      aiAssistants,
+      aiPendingInfos,
+      aiEscalations,
+      aiLogs,
+      aiReports,
+      coupons,
+      whatsAppConversations,
+      whatsAppMessages,
+      orderStatusLogs,
+      purchaseInvoices,
+      purchaseInvoiceItems,
       customerLinkRows,
       permissionLinkRows,
     ] = await Promise.all([
@@ -116,7 +150,9 @@ export async function GET() {
       prisma.shipping.findMany(),
       prisma.expense.findMany(),
       prisma.employeeSalaryAdjustment.findMany(),
+      prisma.employeeMonthlyNote.findMany(),
       prisma.warranty.findMany(),
+      prisma.wholesaleWarranty.findMany(),
       prisma.wholesaleCustomer.findMany(),
       prisma.wholesaleVisit.findMany(),
       prisma.productWholesalePriceTier.findMany(),
@@ -132,6 +168,21 @@ export async function GET() {
       prisma.offerDiscount.findMany(),
       prisma.commission.findMany(),
       prisma.affiliateWalletTransfer.findMany(),
+      prisma.chatConversation.findMany(),
+      prisma.chatParticipant.findMany(),
+      prisma.chatMessage.findMany(),
+      prisma.pushSubscription.findMany(),
+      prisma.aIAssistant.findMany(),
+      prisma.aIPendingInfo.findMany(),
+      prisma.aIEscalation.findMany(),
+      prisma.aILog.findMany(),
+      prisma.aIReport.findMany(),
+      prisma.coupon.findMany(),
+      prisma.whatsAppConversation.findMany(),
+      prisma.whatsAppMessage.findMany(),
+      prisma.orderStatusLog.findMany(),
+      prisma.purchaseInvoice.findMany(),
+      prisma.purchaseInvoiceItem.findMany(),
       prisma.customer.findMany({
         select: {
           id: true,
@@ -155,7 +206,7 @@ export async function GET() {
     );
 
     const payload: ExportPayload = {
-      version: "1.1.0",
+      version: "1.2.0",
       exportedAt: new Date().toISOString(),
       data: {
         permissions,
@@ -180,7 +231,9 @@ export async function GET() {
         shippings,
         expenses,
         employeeSalaryAdjustments,
+        employeeMonthlyNotes,
         warranties,
+        wholesaleWarranties,
         wholesaleCustomers,
         wholesaleVisits,
         productWholesalePriceTiers,
@@ -196,6 +249,21 @@ export async function GET() {
         offerDiscounts,
         commissions,
         affiliateWalletTransfers,
+        chatConversations,
+        chatParticipants,
+        chatMessages,
+        pushSubscriptions,
+        aiAssistants,
+        aiPendingInfos,
+        aiEscalations,
+        aiLogs,
+        aiReports,
+        coupons,
+        whatsAppConversations,
+        whatsAppMessages,
+        orderStatusLogs,
+        purchaseInvoices,
+        purchaseInvoiceItems,
       },
     };
 
@@ -224,9 +292,11 @@ export async function POST(req: NextRequest) {
       if (replaceExisting) {
         // حذف الجداول التابعة أولاً ثم الجداول الأساسية (ترتيب يحترم العلاقات)
         await tx.commission.deleteMany();
+        await tx.orderStatusLog.deleteMany();
         await tx.orderItem.deleteMany();
         await tx.order.deleteMany();
 
+        await tx.wholesaleWarranty.deleteMany();
         await tx.wholesaleOrderItem.deleteMany();
         await tx.wholesaleOrder.deleteMany();
         await tx.wholesaleVisit.deleteMany();
@@ -238,6 +308,20 @@ export async function POST(req: NextRequest) {
         await tx.adPageVisit.deleteMany();
         await tx.review.deleteMany();
         await tx.productLandingPage.deleteMany();
+
+        await tx.chatMessage.deleteMany();
+        await tx.chatParticipant.deleteMany();
+        await tx.chatConversation.deleteMany();
+        await tx.pushSubscription.deleteMany();
+        await tx.aIReport.deleteMany();
+        await tx.aILog.deleteMany();
+        await tx.aIEscalation.deleteMany();
+        await tx.aIPendingInfo.deleteMany();
+        await tx.aIAssistant.deleteMany();
+        await tx.employeeMonthlyNote.deleteMany();
+        await tx.coupon.deleteMany();
+        await tx.whatsAppMessage.deleteMany();
+        await tx.whatsAppConversation.deleteMany();
 
         await tx.targetProduct.deleteMany();
         await tx.userTarget.deleteMany();
@@ -253,6 +337,9 @@ export async function POST(req: NextRequest) {
         await tx.expense.deleteMany();
         await tx.employeeSalaryAdjustment.deleteMany();
         await tx.affiliateWalletTransfer.deleteMany();
+
+        await tx.purchaseInvoiceItem.deleteMany();
+        await tx.purchaseInvoice.deleteMany();
 
         await tx.product.deleteMany();
         await tx.category.deleteMany();
@@ -293,7 +380,9 @@ export async function POST(req: NextRequest) {
       const shippings = toArray(data?.shippings);
       const expenses = toArray(data?.expenses);
       const employeeSalaryAdjustments = toArray(data?.employeeSalaryAdjustments);
+      const employeeMonthlyNotes = toArray(data?.employeeMonthlyNotes);
       const warranties = toArray(data?.warranties);
+      const wholesaleWarranties = toArray(data?.wholesaleWarranties);
       const wholesaleCustomers = toArray(data?.wholesaleCustomers);
       const wholesaleVisits = toArray(data?.wholesaleVisits);
       const productWholesalePriceTiers = toArray(data?.productWholesalePriceTiers);
@@ -309,6 +398,21 @@ export async function POST(req: NextRequest) {
       const offerDiscounts = toArray(data?.offerDiscounts);
       const commissions = toArray(data?.commissions);
       const affiliateWalletTransfers = toArray(data?.affiliateWalletTransfers);
+      const chatConversations = toArray(data?.chatConversations);
+      const chatParticipants = toArray(data?.chatParticipants);
+      const chatMessages = toArray(data?.chatMessages);
+      const pushSubscriptions = toArray(data?.pushSubscriptions);
+      const aiAssistants = toArray(data?.aiAssistants);
+      const aiPendingInfos = toArray(data?.aiPendingInfos);
+      const aiEscalations = toArray(data?.aiEscalations);
+      const aiLogs = toArray(data?.aiLogs);
+      const aiReports = toArray(data?.aiReports);
+      const coupons = toArray(data?.coupons);
+      const whatsAppConversations = toArray(data?.whatsAppConversations);
+      const whatsAppMessages = toArray(data?.whatsAppMessages);
+      const orderStatusLogs = toArray(data?.orderStatusLogs);
+      const purchaseInvoices = toArray(data?.purchaseInvoices);
+      const purchaseInvoiceItems = toArray(data?.purchaseInvoiceItems);
 
       // إدخال الجداول الأساسية أولاً ثم التابعة (ترتيب يحترم العلاقات)
       if (permissions.length) await tx.permission.createMany({ data: permissions, skipDuplicates: true });
@@ -342,6 +446,23 @@ export async function POST(req: NextRequest) {
       if (generalSettings.length) await tx.generalSetting.createMany({ data: generalSettings, skipDuplicates: true });
       if (shippings.length) await tx.shipping.createMany({ data: shippings, skipDuplicates: true });
 
+      if (employeeMonthlyNotes.length) await tx.employeeMonthlyNote.createMany({ data: employeeMonthlyNotes, skipDuplicates: true });
+      if (chatConversations.length) await tx.chatConversation.createMany({ data: chatConversations, skipDuplicates: true });
+      if (pushSubscriptions.length) await tx.pushSubscription.createMany({ data: pushSubscriptions, skipDuplicates: true });
+      if (aiAssistants.length) await tx.aIAssistant.createMany({ data: aiAssistants, skipDuplicates: true });
+      if (aiPendingInfos.length) await tx.aIPendingInfo.createMany({ data: aiPendingInfos, skipDuplicates: true });
+      if (aiEscalations.length) await tx.aIEscalation.createMany({ data: aiEscalations, skipDuplicates: true });
+      if (aiLogs.length) await tx.aILog.createMany({ data: aiLogs, skipDuplicates: true });
+      if (coupons.length) await tx.coupon.createMany({ data: coupons, skipDuplicates: true });
+      if (whatsAppConversations.length) await tx.whatsAppConversation.createMany({ data: whatsAppConversations, skipDuplicates: true });
+
+      if (chatParticipants.length) await tx.chatParticipant.createMany({ data: chatParticipants, skipDuplicates: true });
+      if (chatMessages.length) await tx.chatMessage.createMany({ data: chatMessages, skipDuplicates: true });
+      if (aiReports.length) await tx.aIReport.createMany({ data: aiReports, skipDuplicates: true });
+      if (whatsAppMessages.length) await tx.whatsAppMessage.createMany({ data: whatsAppMessages, skipDuplicates: true });
+
+      if (purchaseInvoices.length) await tx.purchaseInvoice.createMany({ data: purchaseInvoices, skipDuplicates: true });
+
       if (customers.length) await tx.customer.createMany({ data: customers, skipDuplicates: true });
 
       for (const link of customerUserLinks) {
@@ -374,6 +495,10 @@ export async function POST(req: NextRequest) {
       if (wholesaleOrders.length) await tx.wholesaleOrder.createMany({ data: wholesaleOrders, skipDuplicates: true });
       if (wholesaleOrderItems.length) await tx.wholesaleOrderItem.createMany({ data: wholesaleOrderItems, skipDuplicates: true });
 
+      if (purchaseInvoiceItems.length) await tx.purchaseInvoiceItem.createMany({ data: purchaseInvoiceItems, skipDuplicates: true });
+      if (wholesaleWarranties.length) await tx.wholesaleWarranty.createMany({ data: wholesaleWarranties, skipDuplicates: true });
+      if (orderStatusLogs.length) await tx.orderStatusLog.createMany({ data: orderStatusLogs, skipDuplicates: true });
+
       if (adPageVisits.length) await tx.adPageVisit.createMany({ data: adPageVisits, skipDuplicates: true });
       if (productLandingPages.length) await tx.productLandingPage.createMany({ data: productLandingPages, skipDuplicates: true });
       if (reviews.length) await tx.review.createMany({ data: reviews, skipDuplicates: true });
@@ -396,6 +521,9 @@ export async function POST(req: NextRequest) {
       await resetSerialSequence(tx, "ProductWholesalePriceTier");
       await resetSerialSequence(tx, "WholesaleOrder");
       await resetSerialSequence(tx, "WholesaleOrderItem");
+      await resetSerialSequence(tx, "OrderStatusLog");
+      await resetSerialSequence(tx, "PurchaseInvoice");
+      await resetSerialSequence(tx, "PurchaseInvoiceItem");
     });
 
     return NextResponse.json({ success: true, message: "تم استيراد البيانات بنجاح" });

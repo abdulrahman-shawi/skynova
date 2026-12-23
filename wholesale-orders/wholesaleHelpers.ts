@@ -4,8 +4,13 @@ export const getWholesaleEffectivePrice = (price: number, discount: number) => {
   return Math.max(0, Number(price || 0) - Number(discount || 0));
 };
 
-export const getWholesaleOrderCurrencySymbol = (orderLike: any) =>
-  String(orderLike?.warehouse?.location || "").trim() === "تركيا" ? "₺" : "$";
+export const getWholesaleOrderCurrencySymbol = (orderLike: any) => {
+  const location = String(orderLike?.warehouse?.location || "").trim();
+  if (location === "تركيا") return "₺";
+  // الطلبات السورية الجديدة تُحفظ بالليرة السورية مع لقطة سعر الصرف؛ القديمة تبقى بالدولار
+  if (location === "سوريا") return Number(orderLike?.usdToSypRateAtOrder || 0) > 0 ? "ل.س" : "$";
+  return "$";
+};
 
 export const getWholesaleOrderShippingName = (orderLike: any) =>
   String(orderLike?.shipping?.name || "").trim() || "غير محدد";

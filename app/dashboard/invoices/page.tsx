@@ -1,6 +1,7 @@
 "use client";
 
 import { DataTable } from "@/components/shared/DataTable";
+import SypEquivalent from "@/components/shared/SypEquivalent";
 import { AppModal } from "@/components/ui/app-modal";
 import { Button } from "@/components/ui/button";
 import { FormInput } from "@/components/ui/form-input";
@@ -178,7 +179,12 @@ export default function PurchaseInvoicesPage() {
           { header: "عدد الأصناف", accessor: (row: any) => row.items?.length || 0 },
           {
             header: "الإجمالي",
-            accessor: (row: any) => <span className="font-black text-blue-600">{Number(row.totalAmount || 0).toLocaleString()}$</span>,
+            accessor: (row: any) => (
+              <div>
+                <span className="font-black text-blue-600">{Number(row.totalAmount || 0).toLocaleString()}$</span>
+                <SypEquivalent usd={Number(row.totalAmount || 0)} />
+              </div>
+            ),
           },
           { header: "الموظف", accessor: (row: any) => row.user?.username || "-" },
           {
@@ -285,6 +291,7 @@ export default function PurchaseInvoicesPage() {
             <div className="bg-blue-50 dark:bg-blue-900/20 px-8 py-4 rounded-3xl">
               <p className="text-[10px] font-bold text-blue-600 uppercase mb-1">إجمالي الفاتورة</p>
               <h3 className="text-3xl font-black text-blue-600 italic">{totalAmount.toLocaleString()}$</h3>
+              <SypEquivalent usd={totalAmount} className="block text-xs font-bold text-blue-500 dark:text-blue-300 mt-1" />
             </div>
             <div className="flex gap-3">
               <Button
@@ -325,6 +332,7 @@ export default function PurchaseInvoicesPage() {
               </p>
               <p className="font-bold text-slate-600 dark:text-slate-300">
                 الإجمالي: <span className="text-blue-600 font-black">{Number(viewingInvoice.totalAmount || 0).toLocaleString()}$</span>
+                <SypEquivalent usd={Number(viewingInvoice.totalAmount || 0)} className="inline-block mr-2 text-xs font-bold text-slate-400 dark:text-slate-500" />
               </p>
             </div>
 

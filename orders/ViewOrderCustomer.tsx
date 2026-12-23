@@ -3,6 +3,7 @@
 import * as React from 'react';
 import { ChevronDown, ChevronUp, Package } from 'lucide-react';
 import { getOrderCurrencySymbol, getOrderDisplayDate } from '@/orders/orderHelpers';
+import SypEquivalent from '@/components/shared/SypEquivalent';
 
 export default function ViewOrderCustomer({ orders }: { orders: any[] }) {
   const [expandedOrderId, setExpandedOrderId] = React.useState<number | null>(null);
@@ -50,6 +51,9 @@ export default function ViewOrderCustomer({ orders }: { orders: any[] }) {
                 <p className="font-black text-lg text-slate-900 dark:text-white italic">
                   {Number(order.finalAmount).toLocaleString()} <span className="text-xs">{getOrderCurrencySymbol(order)}</span>
                 </p>
+                {getOrderCurrencySymbol(order) === "$" && (
+                  <SypEquivalent usd={Number(order.finalAmount)} />
+                )}
                 <div
                   className={`text-[10px] px-2 py-0.5 rounded-full inline-block font-bold ${
                     order.status === 'مدفوعة' || order.status === 'تم التسليم'

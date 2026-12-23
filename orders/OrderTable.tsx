@@ -1,6 +1,7 @@
 import React from 'react';
 import { AlertCircle } from 'lucide-react';
 import { DataTable, TableAction } from '@/components/shared/DataTable';
+import SypEquivalent from '@/components/shared/SypEquivalent';
 import {
   statusColors,
   getOrderAmountToCollect,
@@ -97,17 +98,27 @@ export const OrderTable: React.FC<OrderTableProps> = ({
         {
           header: "المبلغ اللازم استلامه",
           accessor: (e: any) => (
-            <span className="font-black text-blue-600">
-              {getOrderAmountToCollect(e).toLocaleString()} {getOrderCurrencySymbol(e)}
-            </span>
+            <div>
+              <span className="font-black text-blue-600">
+                {getOrderAmountToCollect(e).toLocaleString()} {getOrderCurrencySymbol(e)}
+              </span>
+              {getOrderCurrencySymbol(e) === "$" && (
+                <SypEquivalent usd={getOrderAmountToCollect(e)} />
+              )}
+            </div>
           ),
         },
         {
           header: "الصافي بعد طرح الشحن",
           accessor: (e: any) => (
-            <span className="font-black text-emerald-600">
-              {getOrderNetAmountAfterShipping(e).toLocaleString()} {getOrderCurrencySymbol(e)}
-            </span>
+            <div>
+              <span className="font-black text-emerald-600">
+                {getOrderNetAmountAfterShipping(e).toLocaleString()} {getOrderCurrencySymbol(e)}
+              </span>
+              {getOrderCurrencySymbol(e) === "$" && (
+                <SypEquivalent usd={getOrderNetAmountAfterShipping(e)} />
+              )}
+            </div>
           ),
         },
         {
@@ -121,9 +132,14 @@ export const OrderTable: React.FC<OrderTableProps> = ({
         {
           header: "مصاريف الشحن",
           accessor: (e: any) => (
-            <span className="font-black text-amber-600">
-              {getOrderTotalShippingExpenses(e).toLocaleString()} {getOrderCurrencySymbol(e)}
-            </span>
+            <div>
+              <span className="font-black text-amber-600">
+                {getOrderTotalShippingExpenses(e).toLocaleString()} {getOrderCurrencySymbol(e)}
+              </span>
+              {getOrderCurrencySymbol(e) === "$" && (
+                <SypEquivalent usd={getOrderTotalShippingExpenses(e)} />
+              )}
+            </div>
           ),
         },
         {

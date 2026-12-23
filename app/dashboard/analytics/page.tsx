@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import AdPagesAnalyticsSection from '@/components/pages/analytics/AdPagesAnalyticsSection';
+import SypEquivalent from "@/components/shared/SypEquivalent";
 import DynamicCard from "@/components/ui/dynamicCard";
 import { useAuth } from "@/context/AuthContext";
 import { getGeneralSettings } from "@/server/general-settings";
@@ -513,6 +514,7 @@ const AnalyticPage: React.FC = () => {
                 <h3 className="font-bold text-lg text-slate-800 dark:text-white">طلبات حالة: {selectedStatus.status}</h3>
                 <p className="text-sm text-slate-500">
                   الإجمالي: {formatUSD(selectedStatus.amount)}$ ({selectedStatus.count} طلب)
+                  <SypEquivalent usd={selectedStatus.amount} className="inline-block mr-2 text-xs font-bold text-slate-400 dark:text-slate-500" />
                   {selectedStatus.ordersDetails?.some((o: any) => o.isWarrantyReplacement) && (
                     <span className="text-violet-600 dark:text-violet-400 font-semibold">
                       {" "}— منها {selectedStatus.ordersDetails.filter((o: any) => o.isWarrantyReplacement).length} كفالة تبديل
@@ -574,7 +576,7 @@ const AnalyticPage: React.FC = () => {
             <div className="p-4 border-b flex justify-between items-center bg-slate-50 dark:bg-slate-800/50 rounded-t-xl">
               <div>
                 <h3 className="font-bold text-lg text-slate-800 dark:text-white">طلبات الموظف: {selectedTopUser.name}</h3>
-                <p className="text-sm text-slate-500">إجمالي المبيعات: {formatUSD(selectedTopUser.totalSalesAmount)}$</p>
+                <p className="text-sm text-slate-500">إجمالي المبيعات: {formatUSD(selectedTopUser.totalSalesAmount)}$ <SypEquivalent usd={selectedTopUser.totalSalesAmount} className="inline-block mr-2 text-xs font-bold text-slate-400 dark:text-slate-500" /></p>
               </div>
               <button
                 onClick={() => {
@@ -739,15 +741,24 @@ const AnalyticPage: React.FC = () => {
           <div className="flex flex-col w-full gap-2">
             <div className="flex justify-between items-center">
               <span className="text-sm text-slate-500">إجمالي المبيعات (الصافي):</span>
-              <span className="text-lg font-bold text-green-600">{formatUSD(result.summary?.totalRevenue)} $</span>
+              <span className="text-lg font-bold text-green-600">
+                {formatUSD(result.summary?.totalRevenue)} $
+                <SypEquivalent usd={Number(result.summary?.totalRevenue || 0)} className="block text-xs font-bold text-slate-400 dark:text-slate-500 mt-0.5" />
+              </span>
             </div>
             <div className="flex justify-between border-b border-slate-100 dark:border-slate-800 pb-2 items-center">
               <span className="text-sm text-red-500">مبالغ ملغاة/فاشلة:</span>
-              <span className="text-sm font-semibold text-red-500">-{formatUSD(result.summary?.lostRevenue)} $</span>
+              <span className="text-sm font-semibold text-red-500">
+                -{formatUSD(result.summary?.lostRevenue)} $
+                <SypEquivalent usd={Number(result.summary?.lostRevenue || 0)} className="block text-xs font-bold text-red-300 dark:text-red-400/70 mt-0.5" />
+              </span>
             </div>
             <div className="flex justify-between pt-1 items-center">
               <span className="text-xs text-slate-400 uppercase tracking-wider">الإجمالي الكلي المخطط:</span>
-              <span className="text-xs text-slate-400 font-medium">{formatUSD(result.summary?.grossTotal)} $</span>
+              <span className="text-xs text-slate-400 font-medium">
+                {formatUSD(result.summary?.grossTotal)} $
+                <SypEquivalent usd={Number(result.summary?.grossTotal || 0)} className="block text-[11px] font-bold text-slate-400 dark:text-slate-500 mt-0.5" />
+              </span>
             </div>
           </div>
         </DynamicCard.Footer>
@@ -792,7 +803,10 @@ const AnalyticPage: React.FC = () => {
                             ))}
                           </div>
                         </td>
-                        <td className="p-4 text-left font-black text-green-600 dark:text-green-400 text-lg">{formatUSD(monthTotal)}$</td>
+                        <td className="p-4 text-left font-black text-green-600 dark:text-green-400 text-lg">
+                          {formatUSD(monthTotal)}$
+                          <SypEquivalent usd={monthTotal} className="block text-xs font-bold text-slate-400 dark:text-slate-500 mt-0.5" />
+                        </td>
                       </tr>
                     );
                   })}

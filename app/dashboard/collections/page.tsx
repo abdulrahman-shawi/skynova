@@ -6,6 +6,7 @@ import { Landmark, HandCoins, Wallet, RefreshCw, Download } from "lucide-react";
 import toast from "react-hot-toast";
 import { useAuth } from "@/context/AuthContext";
 import { hasAnyPermission } from "@/lib/utils";
+import SypEquivalent, { formatSyp, useUsdToSypRate } from "@/components/shared/SypEquivalent";
 import {
   clearCarrierCollectionReceived,
   getCollectionsDashboardByPeriod,
@@ -99,12 +100,14 @@ function SummaryCard({
   subtitle,
   icon: Icon,
   tone,
+  sypUsd,
 }: {
   title: string;
   value: string;
   subtitle: string;
   icon: React.ElementType;
   tone: "blue" | "amber" | "emerald";
+  sypUsd?: number;
 }) {
   const tones = {
     blue: "from-blue-600 to-cyan-500 text-blue-600",
@@ -118,6 +121,12 @@ function SummaryCard({
         <div>
           <div className="text-sm font-bold text-slate-500 dark:text-slate-400">{title}</div>
           <div className={`mt-3 text-3xl font-black ${tones[tone].split(" ")[2]}`}>{value}</div>
+          {typeof sypUsd === "number" && (
+            <SypEquivalent
+              usd={sypUsd}
+              className="mt-1 block text-sm font-bold text-slate-400 dark:text-slate-500"
+            />
+          )}
           <div className="mt-2 text-xs text-slate-500 dark:text-slate-400">{subtitle}</div>
         </div>
         <div className={`flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${tones[tone].split(" ").slice(0, 2).join(" ")} text-white shadow-lg`}>
@@ -136,6 +145,7 @@ function SectionTable({
   amountLabel,
   getAmount,
   getTryAmount,
+  getSypAmount,
   actionLabel,
   onAction,
   actionVariant = "primary",
@@ -147,6 +157,7 @@ function SectionTable({
   amountLabel: string;
   getAmount: (row: any) => string;
   getTryAmount?: (row: any) => string;
+  getSypAmount?: (row: any) => number;
   actionLabel?: string;
   onAction?: (row: any) => void;
   actionVariant?: "primary" | "danger";
@@ -179,6 +190,7 @@ function SectionTable({
                 <th className="px-3 py-3 font-bold">شركة الشحن</th>
                 <th className="px-3 py-3 font-bold">{amountLabel}</th>
                 {getTryAmount && <th className="px-3 py-3 font-bold">بالتركي تقريبًا</th>}
+                {getSypAmount && <th className="px-3 py-3 font-bold">بالسوري تقريبًا</th>}
                 <th className="px-3 py-3 font-bold">التاريخ</th>
                 {actionLabel && <th className="px-3 py-3 font-bold">الإجراء</th>}
               </tr>
@@ -193,6 +205,11 @@ function SectionTable({
                   <td className="px-3 py-3 text-slate-600 dark:text-slate-300">{row.shipping?.name || "-"}</td>
                   <td className="px-3 py-3 font-black text-emerald-600">{getAmount(row)}</td>
                   {getTryAmount && <td className="px-3 py-3 font-bold text-amber-600 dark:text-amber-300">{getTryAmount(row)}</td>}
+                  {getSypAmount && (
+                    <td className="px-3 py-3 font-bold text-blue-600 dark:text-blue-300">
+                      <SypEquivalent usd={getSypAmount(row)} className="block text-sm font-bold" />
+                    </td>
+                  )}
                   <td className="px-3 py-3 text-slate-500 dark:text-slate-400">{getDisplayDate(row)}</td>
                   {actionLabel && onAction && (
                     <td className="px-3 py-3">
@@ -244,6 +261,7 @@ function UnifiedCollectionsTable({
   onExport: () => void;
   onMarkReceived: (row: any) => void;
 }) {
+  const usdToSypRate = useUsdToSypRate();
   const startRow = totalRows === 0 ? 0 : (currentPage - 1) * pageSize + 1;
   const endRow = totalRows === 0 ? 0 : Math.min(currentPage * pageSize, totalRows);
 
@@ -253,7 +271,7 @@ function UnifiedCollectionsTable({
         <div>
           <h2 className="text-lg font-black text-slate-900 dark:text-white">الحوالات البنكية والتحصيلات لدى الناقل</h2>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-            جدول موحّد يضم الحوالات البنكية المستلمة والتحصيلات التي ما زالت لدى شركة الشحن، مع عرض القيمة بالدولار والليرة التركية التقريبية.
+            جدول موحّد يضم الحوالات البنكية المستلمة والتحصيلات التي ما زالت لدى شركة الشحن، مع عرض القيمة بالدولار والليرة التركية والليرة السورية التقريبية.
           </p>
         </div>
 
@@ -302,6 +320,7 @@ function UnifiedCollectionsTable({
                   <th className="px-3 py-3 font-bold">شركة الشحن</th>
                   <th className="px-3 py-3 font-bold">المبلغ بالدولار</th>
                   <th className="px-3 py-3 font-bold">المبلغ بالتركي تقريبًا</th>
+                  <th className="px-3 py-3 font-bold">المبلغ بالسوري تقريبًا</th>
                   <th className="px-3 py-3 font-bold">أجرة الشحن</th>
                   <th className="px-3 py-3 font-bold">المتبقي بعد الشحن</th>
                   <th className="px-3 py-3 font-bold">التاريخ</th>
@@ -328,6 +347,9 @@ function UnifiedCollectionsTable({
                       <td className="px-3 py-3 text-slate-600 dark:text-slate-300">{row.shipping?.name || "-"}</td>
                       <td className="px-3 py-3 font-black text-emerald-600">{formatMoney(entry.amountUsd)}</td>
                       <td className="px-3 py-3 font-bold text-amber-600 dark:text-amber-300">{formatMoney(entry.amountTry, "₺")}</td>
+                      <td className="px-3 py-3 font-bold text-blue-600 dark:text-blue-300">
+                        {usdToSypRate > 0 ? `${formatSyp(entry.amountUsd * usdToSypRate)} ل.س` : "-"}
+                      </td>
                       <td className="px-3 py-3 font-bold text-slate-700 dark:text-slate-200">{shippingCharge > 0 ? formatMoney(shippingCharge) : "-"}</td>
                       <td className="px-3 py-3 font-black text-emerald-600">{formatMoney(Number(row.collectionNetReceived ?? Math.max(0, entry.amountUsd - shippingCharge)))}</td>
                       <td className="px-3 py-3 text-slate-500 dark:text-slate-400">{getDisplayDate(row)}</td>
@@ -912,6 +934,7 @@ export default function CollectionsPage() {
           >
             <div className="text-sm font-bold text-slate-500 dark:text-slate-400">إجمالي المبيعات</div>
             <div className="mt-3 text-3xl font-black text-emerald-600">{formatMoney(summaryData.totalSales)}</div>
+            <SypEquivalent usd={summaryData.totalSales} className="mt-1 block text-sm font-bold text-slate-400 dark:text-slate-500" />
             <div className="mt-2 text-xs text-slate-500 dark:text-slate-400">مجموع فواتير الفترة</div>
           </button>
           <button
@@ -921,6 +944,7 @@ export default function CollectionsPage() {
           >
             <div className="text-sm font-bold text-slate-500 dark:text-slate-400">المحصل</div>
             <div className="mt-3 text-3xl font-black text-blue-600">{formatMoney(summaryData.collected)}</div>
+            <SypEquivalent usd={summaryData.collected} className="mt-1 block text-sm font-bold text-slate-400 dark:text-slate-500" />
             <div className="mt-2 text-xs text-slate-500 dark:text-slate-400">المبالغ المستلمة</div>
           </button>
           <button
@@ -930,6 +954,7 @@ export default function CollectionsPage() {
           >
             <div className="text-sm font-bold text-slate-500 dark:text-slate-400">الذمم</div>
             <div className="mt-3 text-3xl font-black text-amber-600">{formatMoney(summaryData.debts)}</div>
+            <SypEquivalent usd={summaryData.debts} className="mt-1 block text-sm font-bold text-slate-400 dark:text-slate-500" />
             <div className="mt-2 text-xs text-slate-500 dark:text-slate-400">المتبقي غير المحصل</div>
           </button>
         </div>
@@ -1080,6 +1105,7 @@ export default function CollectionsPage() {
           subtitle="طلبات الدفع البنكي أو الجزء البنكي من الدفع المختلط"
           icon={Landmark}
           tone="blue"
+          sypUsd={filteredPayload?.summaries.bankTransfersTotal || 0}
         />
         <SummaryCard
           title="التحصيلات لدى الناقل"
@@ -1087,6 +1113,7 @@ export default function CollectionsPage() {
           subtitle="مبالغ لم تُسلَّم لك بعد وما زالت لدى شركة الشحن"
           icon={HandCoins}
           tone="amber"
+          sypUsd={filteredPayload?.summaries.carrierPendingTotal || 0}
         />
         <SummaryCard
           title="تحصيلاتي المستلمة"
@@ -1094,6 +1121,7 @@ export default function CollectionsPage() {
           subtitle="التحصيلات التي تم استلامها بعد خصم الشحن"
           icon={Wallet}
           tone="emerald"
+          sypUsd={filteredPayload?.summaries.carrierReceivedTotal || 0}
         />
       </div>
 
@@ -1104,6 +1132,7 @@ export default function CollectionsPage() {
           subtitle="إجمالي أجور الشحن التقديرية ضمن التحصيلات الموجودة حاليًا لدى الناقل"
           icon={HandCoins}
           tone="amber"
+          sypUsd={shippingApproxTotalUsd}
         />
       </div>
 
@@ -1212,6 +1241,7 @@ export default function CollectionsPage() {
             amountLabel="الصافي المستلم"
             getAmount={(row) => formatMoney(Number(row.carrierCollectionReceivedAmount ?? row.collectionNetReceived ?? 0))}
             getTryAmount={(row) => formatMoney(toTryAmount(Number(row.carrierCollectionReceivedAmount ?? row.collectionNetReceived ?? 0), row), "₺")}
+            getSypAmount={(row) => Number(row.carrierCollectionReceivedAmount ?? row.collectionNetReceived ?? 0)}
             actionLabel={canManage && filteredPayload?.supportsCarrierCollectionTracking ? "إلغاء الاستلام" : undefined}
             onAction={canManage && filteredPayload?.supportsCarrierCollectionTracking ? handleClearReceived : undefined}
             actionVariant="danger"
