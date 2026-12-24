@@ -5,10 +5,8 @@ export const getWholesaleEffectivePrice = (price: number, discount: number) => {
 };
 
 export const getWholesaleOrderCurrencySymbol = (orderLike: any) => {
-  const location = String(orderLike?.warehouse?.location || "").trim();
-  if (location === "تركيا") return "₺";
-  // الطلبات السورية الجديدة تُحفظ بالليرة السورية مع لقطة سعر الصرف؛ القديمة تبقى بالدولار
-  if (location === "سوريا") return Number(orderLike?.usdToSypRateAtOrder || 0) > 0 ? "ل.س" : "$";
+  if (Number(orderLike?.usdToTryRateAtOrder || 0) > 0) return "₺";
+  if (Number(orderLike?.usdToSypRateAtOrder || 0) > 0) return "ل.س";
   return "$";
 };
 

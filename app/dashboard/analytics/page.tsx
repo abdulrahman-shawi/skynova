@@ -5,7 +5,6 @@ import AdPagesAnalyticsSection from '@/components/pages/analytics/AdPagesAnalyti
 import SypEquivalent from "@/components/shared/SypEquivalent";
 import DynamicCard from "@/components/ui/dynamicCard";
 import { useAuth } from "@/context/AuthContext";
-import { getGeneralSettings } from "@/server/general-settings";
 import {
   GetBestSellingProducts,
   GetCustomerAcquisitionMonth,
@@ -54,8 +53,6 @@ type StatusSummary = {
 
 type WarrantyCardKey = "replacement" | "damaged" | "maintenance";
 
-const DEFAULT_TURKEY_EXCHANGE_RATE = 44;
-
 const toInputDate = (date: Date) => {
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, "0");
@@ -85,18 +82,12 @@ const formatUSD = (value: number | undefined | null) =>
 
 const formatPercent = (value: number | undefined | null) => `${Number(value || 0).toFixed(2)}%`;
 
-const normalizeToUSD = (amount: number, warehouseLocation?: string | null, exchangeRate: number = DEFAULT_TURKEY_EXCHANGE_RATE, sypExchangeRate: number = 0) => {
+const normalizeToUSD = (amount: number, trySnapshotRate: number = 0, sypSnapshotRate: number = 0) => {
   const numericAmount = Number(amount || 0);
-  const location = String(warehouseLocation || "").trim();
-  if (location === "تركيا") {
-    const safeRate = Number(exchangeRate) > 0 ? Number(exchangeRate) : DEFAULT_TURKEY_EXCHANGE_RATE;
-    return numericAmount / safeRate;
-  }
-  // الطلبات السورية الجديدة مسعرة بالليرة السورية وتُقسم على لقطة سعر الصرف؛ القديمة بدون لقطة تُعتبر بالدولار
-  if (location === "سوريا") {
-    const safeSypRate = Number(sypExchangeRate) > 0 ? Number(sypExchangeRate) : 0;
-    return safeSypRate > 0 ? numericAmount / safeSypRate : numericAmount;
-  }
+  const safeSypRate = Number(sypSnapshotRate) > 0 ? Number(sypSnapshotRate) : 0;
+  if (safeSypRate > 0) return numericAmount / safeSypRate;
+  const safeTryRate = Number(trySnapshotRate) > 0 ? Number(trySnapshotRate) : 0;
+  if (safeTryRate > 0) return numericAmount / safeTryRate;
   return numericAmount;
 };
 
@@ -157,7 +148,6 @@ const AnalyticPage: React.FC = () => {
   const [employeeCustomEndDate, setEmployeeCustomEndDate] = React.useState("");
   const [isEmployeeReportPdfExporting, setIsEmployeeReportPdfExporting] = React.useState(false);
   const [warehouseLocationFilter, setWarehouseLocationFilter] = React.useState<"all" | "سوريا" | "تركيا">("all");
-  const [turkeyExchangeRate, setTurkeyExchangeRate] = React.useState<number>(DEFAULT_TURKEY_EXCHANGE_RATE);
 
   const isInvalidCustomRange =
     orderFilterPreset === "custom" &&
@@ -321,21 +311,6 @@ const AnalyticPage: React.FC = () => {
     employeeCustomStartDate,
     employeeCustomEndDate,
   ]);
-
-  React.useEffect(() => {
-    const loadExchangeRate = async () => {
-      try {
-        const res = await getGeneralSettings();
-        const rate = Number(res?.data?.usdToTryRate || 0);
-        if (rate > 0) {
-          setTurkeyExchangeRate(rate);
-        }
-      } catch (error) {
-      }
-    };
-
-    loadExchangeRate();
-  }, []);
 
   React.useEffect(() => {
     const fetchAllData = async () => {
@@ -634,7 +609,7 @@ const AnalyticPage: React.FC = () => {
                             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                               {(order.items || []).map((item: any) => {
                                 const netUnitPrice = Math.max(0, Number(item.price || 0) - Number(item.discount || 0));
-                                const unitPriceUSD = normalizeToUSD(netUnitPrice, order.warehouse?.location, turkeyExchangeRate, Number(order?.usdToSypRateAtOrder || 0));
+                                const unitPriceUSD = normalizeToUSD(netUnitPrice, Number(order?.usdToTryRateAtOrder || 0), Number(order?.usdToSypRateAtOrder || 0));
 
                                 return (
                                   <tr key={item.id}>

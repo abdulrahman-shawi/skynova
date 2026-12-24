@@ -5,55 +5,18 @@ import { hasPermission, isAdmin } from "@/lib/utils";
 import { cookies } from "next/headers";
 import { decrypt } from "@/lib/auth";
 
-const DEFAULT_TURKEY_EXCHANGE_RATE = 44;
-const normalizeOrderAmountToUSD = (amount: number, warehouseLocation?: string | null, exchangeRate: number = DEFAULT_TURKEY_EXCHANGE_RATE, sypExchangeRate: number = 0) => {
+// عملة الطلب تُحدد باللقطات المحفوظة على الطلب: لقطة سورية → قسمة على سعرها، لقطة تركية → قسمة على سعرها، وبدون لقطة → الدولار كما هو
+const normalizeOrderAmountToUSD = (amount: number, trySnapshotRate: number = 0, sypSnapshotRate: number = 0) => {
   const value = Number(amount || 0);
-  const location = String(warehouseLocation || "").trim();
-  if (location === "تركيا") {
-    const safeRate = Number(exchangeRate) > 0 ? Number(exchangeRate) : DEFAULT_TURKEY_EXCHANGE_RATE;
-    return value / safeRate;
-  }
-  // الطلبات السورية الجديدة مسعرة بالليرة السورية وتُقسم على لقطة سعر الصرف؛ القديمة بدون لقطة تُعتبر بالدولار
-  if (location === "سوريا") {
-    const safeSypRate = Number(sypExchangeRate) > 0 ? Number(sypExchangeRate) : 0;
-    return safeSypRate > 0 ? value / safeSypRate : value;
-  }
+  const safeSypRate = Number(sypSnapshotRate) > 0 ? Number(sypSnapshotRate) : 0;
+  if (safeSypRate > 0) return value / safeSypRate;
+  const safeTryRate = Number(trySnapshotRate) > 0 ? Number(trySnapshotRate) : 0;
+  if (safeTryRate > 0) return value / safeTryRate;
   return value;
 };
 const NON_REVENUE_STATUSES = ["تم الغاء الطلب", "فشل التسليم مرتجع"];
 const DELIVERED_ORDER_STATUSES = ["تم تسليم الطلب", "تم التسليم", "تم استلام الطلب"];
 const PENDING_ORDER_STATUSES = ["معلق / نقص معلومات"];
-
-const resolveOrderExchangeRate = (
-  orderLike: { usdToTryRateAtOrder?: number | null },
-  fallbackExchangeRate: number = DEFAULT_TURKEY_EXCHANGE_RATE
-) => {
-  const snapshotRate = Number(orderLike?.usdToTryRateAtOrder || 0);
-  if (snapshotRate > 0) return snapshotRate;
-  return DEFAULT_TURKEY_EXCHANGE_RATE;
-};
-
-const getTurkeyExchangeRateFromSettings = async () => {
-//  اشرح الكود بالتفصيل الممل وان احتوت الشرح على كلمة أجنبية أنزل سطر:
-// 1. هذا الكود هو دالة غير متزامنة (async function) تُستخدم لجلب سعر صرف الدولار الأمريكي مقابل الليرة التركية من قاعدة البيانات باستخدام Prisma.
-// 2. في البداية، يتم تعريف ثابت DEFAULT_TURKEY_EXCHANGE_RATE بقيمة 44، والذي يُستخدم كقيمة افتراضية في حال عدم وجود سعر صرف صالح في قاعدة البيانات.
-// 3. داخل الدالة، يتم استخدام Prisma للوصول إلى جدول generalSetting وجلب أول سجل (findFirst) مع ترتيب تصاعدي حسب id.
-// 4. يتم اختيار الحقل usdToTryRate فقط من السجل الذي تم جلبه.
-// 5. بعد جلب البيانات، يتم تحويل قيمة usdToTryRate إلى رقم باستخدام Number()، وإذا كانت القيمة غير موجودة أو غير صالحة، يتم تعيينها إلى 0.
-// 6. يتم التحقق مما إذا كانت القيمة المحولة أكبر من 0، فإذا كانت كذلك، يتم إرجاعها كسعر الصرف الحالي، وإلا يتم إرجاع القيمة الافتراضية DEFAULT_TURKEY_EXCHANGE_RATE.
-//
-  try {
-    const settings = await prisma.generalSetting.findFirst({
-      orderBy: { id: "asc" },
-      select: { usdToTryRate: true },
-    });
-
-    const rate = Number(settings?.usdToTryRate || 0);
-    return rate > 0 ? rate : DEFAULT_TURKEY_EXCHANGE_RATE;
-  } catch (error) {
-    return DEFAULT_TURKEY_EXCHANGE_RATE;
-  }
-};
 
 const getOrderAmountFromItemsInUSD = (order: {
   finalAmount?: number | null;
@@ -63,13 +26,13 @@ const getOrderAmountFromItemsInUSD = (order: {
   manualCreatedAt?: Date | null;
   warehouse?: { location?: string | null } | null;
   items?: Array<{ quantity?: number | null; price?: number | null; discount?: number | null }>;
-}, exchangeRate: number = DEFAULT_TURKEY_EXCHANGE_RATE) => {
-  const effectiveRate = resolveOrderExchangeRate(order, exchangeRate);
+}) => {
+  const trySnapshotRate = Number((order as any)?.usdToTryRateAtOrder || 0);
   const sypSnapshotRate = Number((order as any)?.usdToSypRateAtOrder || 0);
   const items = Array.isArray(order.items) ? order.items : [];
 
   if (items.length === 0) {
-    return normalizeOrderAmountToUSD(Number(order.finalAmount || 0), order.warehouse?.location, effectiveRate, sypSnapshotRate);
+    return normalizeOrderAmountToUSD(Number(order.finalAmount || 0), trySnapshotRate, sypSnapshotRate);
   }
 
   const itemsTotal = items.reduce((sum, item) => {
@@ -83,7 +46,7 @@ const getOrderAmountFromItemsInUSD = (order: {
 
   const globalDiscount = Math.max(0, Number(order.discount || 0));
   const finalOrderAmount = Math.max(0, itemsTotal - globalDiscount);
-  return normalizeOrderAmountToUSD(finalOrderAmount, order.warehouse?.location, effectiveRate, sypSnapshotRate);
+  return normalizeOrderAmountToUSD(finalOrderAmount, trySnapshotRate, sypSnapshotRate);
 };
 
 const getOrderEffectiveDate = (orderLike: { manualCreatedAt?: Date | null; createdAt?: Date | null }) => {
@@ -187,7 +150,6 @@ const buildEmployeeRange = (filter?: EmployeeReportFilter) => {
 // src/actions/analytics.ts
 export async function GetSalesByStatusAction(userId: string, dateFilter?: OrderDateFilter) {
   try {
-    const turkeyExchangeRate = await getTurkeyExchangeRateFromSettings();
     const user = await prisma.user.findUnique({
       where: { id: userId },
       include: { permission: true }
@@ -242,7 +204,7 @@ export async function GetSalesByStatusAction(userId: string, dateFilter?: OrderD
     let failedReturnCount = 0;
 
     orders.forEach(order => {
-      const orderAmountUSD = getOrderAmountFromItemsInUSD(order, turkeyExchangeRate);
+      const orderAmountUSD = getOrderAmountFromItemsInUSD(order);
 
       if (!statusGroups[order.status]) {
         statusGroups[order.status] = {
@@ -317,7 +279,6 @@ export async function GetSalesByStatusAction(userId: string, dateFilter?: OrderD
 
 export async function GetSalesTimelineAction(userId: string, dateFilter?: OrderDateFilter) {
   try {
-    const turkeyExchangeRate = await getTurkeyExchangeRateFromSettings();
     const user = await prisma.user.findUnique({
       where: { id: userId },
       include: { permission: true }
@@ -367,7 +328,7 @@ export async function GetSalesTimelineAction(userId: string, dateFilter?: OrderD
     const timeline: Record<string, any> = {};
 
     orders.forEach(order => {
-      const orderAmountUSD = getOrderAmountFromItemsInUSD(order, turkeyExchangeRate);
+      const orderAmountUSD = getOrderAmountFromItemsInUSD(order);
       const date = new Date(order.createdAt);
       const monthYear = `${date.getMonth() + 1}-${date.getFullYear()}`;
 
@@ -612,7 +573,6 @@ export async function GetTopCustomers(userId: string, dateFilter?: OrderDateFilt
 
 export async function GetSalesByCity(userId: string, dateFilter?: OrderDateFilter) {
   try {
-    const turkeyExchangeRate = await getTurkeyExchangeRateFromSettings();
     const user = await prisma.user.findUnique({
       where: { id: userId },
       include: { permission: true }
@@ -666,12 +626,10 @@ export async function GetSalesByCity(userId: string, dateFilter?: OrderDateFilte
       }
 
       acc[warehouseCountry]._count.id += 1;
-      const effectiveRate = resolveOrderExchangeRate(order, turkeyExchangeRate);
 
       acc[warehouseCountry]._sum.finalAmount += normalizeOrderAmountToUSD(
         Number(order.finalAmount || 0),
-        order.warehouse?.location,
-        effectiveRate,
+        Number(order?.usdToTryRateAtOrder || 0),
         Number(order?.usdToSypRateAtOrder || 0)
       );
       return acc;
@@ -690,7 +648,6 @@ export async function GetSalesByCity(userId: string, dateFilter?: OrderDateFilte
 
 export async function GetOrdersByCity(userId: string, dateFilter?: OrderDateFilter) {
   try {
-    const turkeyExchangeRate = await getTurkeyExchangeRateFromSettings();
     const user = await prisma.user.findUnique({
       where: { id: userId },
       include: { permission: true }
@@ -745,11 +702,9 @@ export async function GetOrdersByCity(userId: string, dateFilter?: OrderDateFilt
       }
 
       acc[cityName]._count.id += 1;
-      const effectiveRate = resolveOrderExchangeRate(order, turkeyExchangeRate);
       acc[cityName]._sum.finalAmount += normalizeOrderAmountToUSD(
         Number(order.finalAmount || 0),
-        order.warehouse?.location,
-        effectiveRate,
+        Number(order?.usdToTryRateAtOrder || 0),
         Number(order?.usdToSypRateAtOrder || 0)
       );
 
@@ -841,7 +796,6 @@ export async function GetWholesaleActiveRegions(userId: string) {
 
 export async function GetShippingTotalsByCompany(userId: string, dateFilter?: OrderDateFilter) {
   try {
-    const turkeyExchangeRate = await getTurkeyExchangeRateFromSettings();
     const user = await prisma.user.findUnique({
       where: { id: userId },
       include: { permission: true }
@@ -890,11 +844,9 @@ export async function GetShippingTotalsByCompany(userId: string, dateFilter?: Or
 
     const groupedByCompany = orders.reduce((acc, order) => {
       const companyName = String(order.shipping?.name || "غير محدد").trim() || "غير محدد";
-      const effectiveRate = resolveOrderExchangeRate(order, turkeyExchangeRate);
       const shippingValue = normalizeOrderAmountToUSD(
         Number(order.shippingPrice || 0),
-        order.warehouse?.location,
-        effectiveRate,
+        Number(order?.usdToTryRateAtOrder || 0),
         Number(order?.usdToSypRateAtOrder || 0)
       );
 
@@ -1163,7 +1115,6 @@ export async function GetBestSellingProducts(userId: string, dateFilter?: OrderD
 
 export async function GetProductInsightsAction(userId: string, dateFilter?: OrderDateFilter) {
   try {
-    const turkeyExchangeRate = await getTurkeyExchangeRateFromSettings();
     const user = await prisma.user.findUnique({
       where: { id: userId },
       include: { permission: true }
@@ -1357,8 +1308,8 @@ export async function GetProductInsightsAction(userId: string, dateFilter?: Orde
     };
 
     for (const order of orders) {
-      const warehouseLocation = order.warehouse?.location || null;
-      const effectiveRate = resolveOrderExchangeRate(order, turkeyExchangeRate);
+      const trySnapshotRate = Number((order as any)?.usdToTryRateAtOrder || 0);
+      const sypSnapshotRate = Number((order as any)?.usdToSypRateAtOrder || 0);
       const rawLineTotals = (order.items || []).map((item) => {
         const quantity = Math.max(0, Number(item.quantity || 0));
         const unitPrice = Number(item.price || 0);
@@ -1395,9 +1346,9 @@ export async function GetProductInsightsAction(userId: string, dateFilter?: Orde
         const rawRevenueAfterDiscount = Math.max(0, row.lineSubtotal - allocatedDiscount);
         const affiliateCommission = affiliateCommissionByProduct.get(row.productId) || 0;
 
-        const revenueUSD = normalizeOrderAmountToUSD(rawRevenueAfterDiscount, warehouseLocation, effectiveRate, Number(order?.usdToSypRateAtOrder || 0));
-        const discountUSD = normalizeOrderAmountToUSD(allocatedDiscount, warehouseLocation, effectiveRate, Number(order?.usdToSypRateAtOrder || 0));
-        const extraCostsUSD = normalizeOrderAmountToUSD(allocatedExtraCosts + affiliateCommission, warehouseLocation, effectiveRate, Number(order?.usdToSypRateAtOrder || 0));
+        const revenueUSD = normalizeOrderAmountToUSD(rawRevenueAfterDiscount, trySnapshotRate, sypSnapshotRate);
+        const discountUSD = normalizeOrderAmountToUSD(allocatedDiscount, trySnapshotRate, sypSnapshotRate);
+        const extraCostsUSD = normalizeOrderAmountToUSD(allocatedExtraCosts + affiliateCommission, trySnapshotRate, sypSnapshotRate);
         const contributionUSD = Math.max(0, revenueUSD - extraCostsUSD);
 
         entry.totalUnits += row.quantity;
@@ -1853,7 +1804,6 @@ export async function GetTopSellingUsersByPermission(userId: string, dateFilter?
 
 export async function GetUserTargetProgress(userId: string, monthKey?: string, clientMonthRange?: { start?: string; end?: string } | null) {
   try {
-    const turkeyExchangeRate = await getTurkeyExchangeRateFromSettings();
     const session = cookies().get("skynova")?.value;
     const decoded = session ? await decrypt(session) : null;
     const sessionUserId = String(decoded?.userId || "").trim();
@@ -2126,8 +2076,7 @@ export async function GetUserTargetProgress(userId: string, monthKey?: string, c
       const orderGlobalDiscount = Math.max(0, Number(item.order?.discount || 0));
       const discountShare = orderRawTotal > 0 ? (rawLineAmount / orderRawTotal) * orderGlobalDiscount : 0;
       const adjustedLineAmount = Math.max(0, rawLineAmount - discountShare);
-      const effectiveRate = resolveOrderExchangeRate(item.order, turkeyExchangeRate);
-      const lineAmount = normalizeOrderAmountToUSD(adjustedLineAmount, item.order?.warehouse?.location, effectiveRate, Number(item.order?.usdToSypRateAtOrder || 0));
+      const lineAmount = normalizeOrderAmountToUSD(adjustedLineAmount, Number(item.order?.usdToTryRateAtOrder || 0), Number(item.order?.usdToSypRateAtOrder || 0));
       const quantity = Math.max(0, Number(item.quantity || 0));
       const list = soldMap.get(key) || [];
       list.push({ createdAt: getOrderEffectiveDate(item.order) || item.order.createdAt, quantity: item.quantity, amount: lineAmount });
@@ -2177,7 +2126,7 @@ export async function GetUserTargetProgress(userId: string, monthKey?: string, c
           if (!orderDate) return false;
           return orderDate >= targetStart && orderDate <= targetEndOfDay;
         })
-        .reduce((sum, order) => sum + getOrderAmountFromItemsInUSD(order, turkeyExchangeRate), 0);
+        .reduce((sum, order) => sum + getOrderAmountFromItemsInUSD(order), 0);
       const userName = target.user?.username || "";
 
       if (!target.products || target.products.length === 0) {
@@ -2236,33 +2185,31 @@ export async function GetUserTargetProgress(userId: string, monthKey?: string, c
     });
 
     const totalSalesAmount = revenueOrders.reduce((sum, order) => {
-      const converted = getOrderAmountFromItemsInUSD(order, turkeyExchangeRate);
+      const converted = getOrderAmountFromItemsInUSD(order);
       return sum + converted;
     }, 0);
     const totalShippingAmount = revenueOrders.reduce((sum, order) => {
-      const effectiveRate = resolveOrderExchangeRate(order, turkeyExchangeRate);
-      const shipping = normalizeOrderAmountToUSD(Number(order.shippingPrice || 0), order.warehouse?.location, effectiveRate, Number(order?.usdToSypRateAtOrder || 0));
+      const shipping = normalizeOrderAmountToUSD(Number(order.shippingPrice || 0), Number(order?.usdToTryRateAtOrder || 0), Number(order?.usdToSypRateAtOrder || 0));
       return sum + shipping;
     }, 0);
     const netSalesForCommission = Math.max(0, totalSalesAmount - totalShippingAmount);
 
     for (const order of revenueOrders) {
-      const warehouseLocation = String(order.warehouse?.location || "").trim();
-      const revenue = getOrderAmountFromItemsInUSD(order, turkeyExchangeRate);
-      const effectiveRate = resolveOrderExchangeRate(order, turkeyExchangeRate);
-      const shipping = normalizeOrderAmountToUSD(Number(order.shippingPrice || 0), order.warehouse?.location, effectiveRate, Number(order?.usdToSypRateAtOrder || 0));
+      const revenue = getOrderAmountFromItemsInUSD(order);
+      const trySnapshotRate = Number((order as any)?.usdToTryRateAtOrder || 0);
       const sypSnapshotRate = Number((order as any)?.usdToSypRateAtOrder || 0);
-      const isTurkeyOrder = warehouseLocation === "تركيا";
-      const isSyriaOrder = warehouseLocation === "سوريا" && sypSnapshotRate > 0;
-      const key = isTurkeyOrder ? `TRY:${effectiveRate.toFixed(4)}` : isSyriaOrder ? `SYP:${sypSnapshotRate.toFixed(4)}` : "USD_DIRECT";
+      const shipping = normalizeOrderAmountToUSD(Number(order.shippingPrice || 0), trySnapshotRate, sypSnapshotRate);
+      const isTurkeyOrder = trySnapshotRate > 0;
+      const isSyriaOrder = !isTurkeyOrder && sypSnapshotRate > 0;
+      const key = isTurkeyOrder ? `TRY:${trySnapshotRate.toFixed(4)}` : isSyriaOrder ? `SYP:${sypSnapshotRate.toFixed(4)}` : "USD_DIRECT";
 
       const currentRate = exchangeRateMap.get(key) || {
         label: isTurkeyOrder
-          ? `${Number(effectiveRate).toLocaleString("en-US", { maximumFractionDigits: 4 })} TRY`
+          ? `${Number(trySnapshotRate).toLocaleString("en-US", { maximumFractionDigits: 4 })} TRY`
           : isSyriaOrder
             ? `${Number(sypSnapshotRate).toLocaleString("en-US", { maximumFractionDigits: 2 })} SYP`
             : "USD مباشر",
-        exchangeRate: isTurkeyOrder ? Number(effectiveRate) : isSyriaOrder ? sypSnapshotRate : null,
+        exchangeRate: isTurkeyOrder ? trySnapshotRate : isSyriaOrder ? sypSnapshotRate : null,
         sourceType: isTurkeyOrder ? "TRY_CONVERTED" : isSyriaOrder ? "SYP_CONVERTED" : "USD_DIRECT",
         revenue: 0,
         shipping: 0,
@@ -2277,7 +2224,7 @@ export async function GetUserTargetProgress(userId: string, monthKey?: string, c
 
     const statusMap = new Map<string, { status: string; count: number; amount: number }>();
     for (const order of scopedOrders) {
-      const amount = getOrderAmountFromItemsInUSD(order, turkeyExchangeRate);
+      const amount = getOrderAmountFromItemsInUSD(order);
       const currentStatus = statusMap.get(order.status) || {
         status: order.status,
         count: 0,
@@ -2292,7 +2239,7 @@ export async function GetUserTargetProgress(userId: string, monthKey?: string, c
     const pendingOrders = scopedOrders.filter((order) => PENDING_ORDER_STATUSES.includes(order.status));
     const pendingOrdersCount = pendingOrders.length;
     const pendingOrdersAmount = Number(
-      pendingOrders.reduce((sum, order) => sum + getOrderAmountFromItemsInUSD(order, turkeyExchangeRate), 0).toFixed(2)
+      pendingOrders.reduce((sum, order) => sum + getOrderAmountFromItemsInUSD(order), 0).toFixed(2)
     );
 
     const exchangeRateBreakdown = Array.from(exchangeRateMap.values())

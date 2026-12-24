@@ -29,23 +29,12 @@ const getOrderEffectiveDate = (orderLike: any) => orderLike?.manualCreatedAt || 
 
 const DEFAULT_TURKEY_EXCHANGE_RATE = 44;
 
-const resolveOrderExchangeRate = (orderLike: any) => {
-  const snapshotRate = Number(orderLike?.usdToTryRateAtOrder || 0);
-  return snapshotRate > 0 ? snapshotRate : DEFAULT_TURKEY_EXCHANGE_RATE;
-};
-
 const convertToUSD = (value: unknown, orderLike: any) => {
   const amount = normalizeNumber(value);
-  const location = String(orderLike?.warehouse?.location || "").trim();
-  if (location === "تركيا") {
-    const rate = resolveOrderExchangeRate(orderLike);
-    return rate > 0 ? amount / rate : amount;
-  }
-  // الطلبات السورية الجديدة مسعرة بالليرة السورية وتُقسم على لقطة سعر الصرف؛ القديمة بدون لقطة تُعتبر بالدولار
-  if (location === "سوريا") {
-    const sypRate = Number(orderLike?.usdToSypRateAtOrder || 0);
-    return sypRate > 0 ? amount / sypRate : amount;
-  }
+  const sypRate = Number(orderLike?.usdToSypRateAtOrder || 0);
+  if (sypRate > 0) return amount / sypRate;
+  const tryRate = Number(orderLike?.usdToTryRateAtOrder || 0);
+  if (tryRate > 0) return amount / tryRate;
   return amount;
 };
 

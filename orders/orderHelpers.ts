@@ -2,11 +2,10 @@ import toast from 'react-hot-toast';
 import * as XLSX from 'xlsx';
 
 // دوال الحصول على معلومات الطلب
+// عملة الطلب تُحدد باللقطات المحفوظة: لقطة تركية → ₺، لقطة سورية → ل.س، وبدون لقطة → دولار
 export const getOrderCurrencySymbol = (orderLike: any) => {
-  const location = String(orderLike?.warehouse?.location || "").trim();
-  if (location === "تركيا") return "₺";
-  // الطلبات السورية الجديدة تُحفظ بالليرة السورية مع لقطة سعر الصرف؛ القديمة تبقى بالدولار
-  if (location === "سوريا") return Number(orderLike?.usdToSypRateAtOrder || 0) > 0 ? "ل.س" : "$";
+  if (Number(orderLike?.usdToTryRateAtOrder || 0) > 0) return "₺";
+  if (Number(orderLike?.usdToSypRateAtOrder || 0) > 0) return "ل.س";
   return "$";
 };
 

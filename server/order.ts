@@ -15,21 +15,6 @@ const SOLD_ORDER_STATUSES = new Set(["تم تسليم الطلب", "تم الت�
 const PAID_COMMISSION_ORDER_STATUSES = new Set(["تم استلام الطلب", "تم تسليم الطلب", "تم التسليم", "مدفوعة", "تم البيع"]);
 const STOCK_RETURN_STATUSES = new Set(["فشل التسليم مرتجع", "تم الغاء الطلب"]);
 const REASON_STATUSES = new Set(["فشل التسليم مرتجع", "تم الغاء الطلب", "تم إلغاء الطلب", "معلق / نقص معلومات"]);
-const DEFAULT_TURKEY_EXCHANGE_RATE = 44;
-
-// جلب سعر صرف الدولار مقابل الليرة السورية من الإعدادات العامة (0 إذا لم يُضبط)
-async function getSyriaExchangeRateFromSettings() {
-    try {
-        const settings = await prisma.generalSetting.findFirst({
-            orderBy: { id: "asc" },
-            select: { usdToSypRate: true },
-        });
-        const rate = Number(settings?.usdToSypRate || 0);
-        return rate > 0 ? rate : 0;
-    } catch (error) {
-        return 0;
-    }
-}
 
 const isSoldOrderStatus = (status: string) => SOLD_ORDER_STATUSES.has(status);
 const shouldMarkAffiliateCommissionPaid = (status: string) => PAID_COMMISSION_ORDER_STATUSES.has(String(status || "").trim());
@@ -680,14 +665,11 @@ export async function createOrder(data: any, items: any[], user: any) {
                 throw new Error("لم يتم العثور على مستودع مطابق");
             }
 
+            // نثق بالعملة المختارة في النموذج: لقطة سعر الصرف تُحفظ فقط عند اختبار تلك العملة فعلًا
             const inputExchangeRate = Number(data.usdToTryRateAtOrder || 0);
-            const usdToTryRateAtOrder = fallbackWarehouse.location === "تركيا"
-                ? (inputExchangeRate > 0 ? inputExchangeRate : DEFAULT_TURKEY_EXCHANGE_RATE)
-                : null;
+            const usdToTryRateAtOrder = inputExchangeRate > 0 ? inputExchangeRate : null;
             const inputSypRate = Number(data.usdToSypRateAtOrder || 0);
-            const usdToSypRateAtOrder = fallbackWarehouse.location === "سوريا"
-                ? (inputSypRate > 0 ? inputSypRate : await getSyriaExchangeRateFromSettings())
-                : null;
+            const usdToSypRateAtOrder = inputSypRate > 0 ? inputSypRate : null;
             const shippingId = Number(data.shippingId || 0);
             const selectedShipping = shippingId > 0
                 ? await tx.shipping.findUnique({ where: { id: shippingId }, select: { price: true } })
@@ -824,24 +806,11 @@ export async function updateOrder(data: any, id: any, items: any) {
                 : null;
 
             const stockCountry = String(data.stockCountry || orderWarehouse?.location || oldOrder.warehouse?.location || "").trim();
-            const oldOrderSavedRate = Number((oldOrder as any)?.usdToTryRateAtOrder || 0);
+            // نثق بالعملة المختارة في النموذج: لقطة سعر الصرف تُحفظ فقط عند اختبار تلك العملة فعلًا
             const inputExchangeRate = Number(data.usdToTryRateAtOrder || 0);
-            const usdToTryRateAtOrder = orderWarehouse?.location === "تركيا" || (!orderWarehouse && stockCountry === "تركيا")
-                ? (inputExchangeRate > 0
-                    ? inputExchangeRate
-                    : (oldOrderSavedRate > 0
-                        ? oldOrderSavedRate
-                        : DEFAULT_TURKEY_EXCHANGE_RATE))
-                : null;
-            const oldOrderSavedSypRate = Number((oldOrder as any)?.usdToSypRateAtOrder || 0);
+            const usdToTryRateAtOrder = inputExchangeRate > 0 ? inputExchangeRate : null;
             const inputSypRate = Number(data.usdToSypRateAtOrder || 0);
-            const usdToSypRateAtOrder = orderWarehouse?.location === "سوريا" || (!orderWarehouse && stockCountry === "سوريا")
-                ? (inputSypRate > 0
-                    ? inputSypRate
-                    : (oldOrderSavedSypRate > 0
-                        ? oldOrderSavedSypRate
-                        : await getSyriaExchangeRateFromSettings()))
-                : null;
+            const usdToSypRateAtOrder = inputSypRate > 0 ? inputSypRate : null;
             const shippingId = Number(data.shippingId || 0);
             const selectedShipping = shippingId > 0
                 ? await tx.shipping.findUnique({ where: { id: shippingId }, select: { price: true } })
