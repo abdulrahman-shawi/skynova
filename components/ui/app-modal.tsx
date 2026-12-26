@@ -34,7 +34,10 @@ export const AppModal = ({
   size = "md",
 }: AppModalProps) => {
   return (
-    <Dialog.Root open={isOpen} onOpenChange={onClose}>
+    // modal={false} لإزالة مصيدة التركيز وتعطيل الأحداث خارج النافذة —
+    // القوائم المنسدلة المعروضة عبر Portal (مثل SearchableSelect) تقع خارج Dialog.Content
+    // ومع modal لا يمكن الكتابة فيها لأن Radix يسحب التركيز إلى داخل النافذة
+    <Dialog.Root open={isOpen} onOpenChange={onClose} modal={false}>
       <AnimatePresence>
         {isOpen && (
           <Dialog.Portal forceMount>
