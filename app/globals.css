@@ -111,6 +111,27 @@
   --tw-ring-color: #3b82f6;
 }
 
+/* توحيد مظهر عناصر النموذج مع ثيم التطبيق
+   (بدونها تُرسم قائمة الخيارات بخلفية نظام التشغيل ولون خط من صفحة قد يطابقها فيختفي النص) */
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+/* إجبار ألوان مقروءة لخيارات القوائم المنسدلة الأصلية في المتصفح */
+select option {
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+.dark select option {
+  background-color: #0f172a;
+  color: #e2e8f0;
+}
+
 /* نصوص الحقول في الوضعين (بدون التأثير على PhoneInput) */
 input:not(.PhoneInputInput),
 textarea,
