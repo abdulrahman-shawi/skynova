@@ -161,6 +161,7 @@ export function SearchableSelect({
           "z-[100] flex flex-col overflow-hidden rounded-md border bg-white shadow-lg pointer-events-auto",
           "dark:border-slate-800 dark:bg-slate-950"
         )}
+        data-searchable-dropdown
       >
         <div className="flex items-center gap-2 border-b px-3 py-2 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50">
           <Search size={16} className="text-slate-400" />

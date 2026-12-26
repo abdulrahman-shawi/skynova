@@ -49,7 +49,19 @@ export const AppModal = ({
             </Dialog.Overlay>
 
             {/* محتوى النافذة مع أنميشن */}
-            <Dialog.Content asChild forceMount style={{ direction: 'rtl' }}>
+            <Dialog.Content
+              asChild
+              forceMount
+              style={{ direction: 'rtl' }}
+              onPointerDownOutside={(e) => {
+                // القوائم المنسدلة المعروضة عبر Portal (مثل SearchableSelect) تقع خارج
+                // Dialog.Content — لا نعتبر ضغطاً عليها ضغطاً خارج النافذة
+                const target = e.target as HTMLElement;
+                if (target.closest("[data-searchable-dropdown]")) {
+                  e.preventDefault();
+                }
+              }}
+            >
               <motion.div
                 initial={{ opacity: 0, scale: 0.95, x: "-50%", y: "-48%" }}
                 animate={{ opacity: 1, scale: 1, x: "-50%", y: "-50%" }}
