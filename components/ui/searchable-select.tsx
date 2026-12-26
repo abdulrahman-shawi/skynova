@@ -157,7 +157,8 @@ export function SearchableSelect({
           maxHeight: position.maxHeight,
         }}
         className={cn(
-          "z-[100] flex flex-col overflow-hidden rounded-md border bg-white shadow-lg",
+          // pointer-events-auto لأن نوافذ Radix تعطل الأحداث خارج Dialog.Content
+          "z-[100] flex flex-col overflow-hidden rounded-md border bg-white shadow-lg pointer-events-auto",
           "dark:border-slate-800 dark:bg-slate-950"
         )}
       >
