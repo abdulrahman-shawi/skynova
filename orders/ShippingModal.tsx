@@ -999,7 +999,7 @@ export const ShippingModal: React.FC<ShippingModalProps> = ({
         {/* سعر الشحنة */}
         <div>
           <label className="block text-sm font-bold mb-2 text-slate-700 dark:text-slate-200">
-            سعر الشحنة
+            سعر الشحنة بالدولار
           </label>
           <input
             type="number"

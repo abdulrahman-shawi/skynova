@@ -12,8 +12,18 @@ export const getOrderCurrencySymbol = (orderLike: any) => {
 export const getOrderShippingName = (orderLike: any) => 
   String(orderLike?.shipping?.name || "").trim() || "غير محدد";
 
-export const getOrderShippingPrice = (orderLike: any) => {
-  return Number((orderLike?.shippingPrice ?? orderLike?.shipping?.price) || 0);
+export const getOrderShippingPrice = (orderLike: {
+  shippingPrice?: number | null;
+  shipping?: { price?: number | null } | null;
+  usdToTryRateAtOrder?: number | null;
+  usdToSypRateAtOrder?: number | null;
+}): number => {
+  const price = Number((orderLike?.shippingPrice ?? orderLike?.shipping?.price) || 0);
+  const tryRate = Number(orderLike?.usdToTryRateAtOrder || 0);
+  const sypRate = Number(orderLike?.usdToSypRateAtOrder || 0);
+  // سعر الشحنة محفوظ بالدولار؛ يُحوّل مرة واحدة إلى عملة الطلب بسعر الصرف المحفوظ.
+  const rate = tryRate > 0 ? tryRate : sypRate > 0 ? sypRate : 1;
+  return Math.round(price * rate * 100) / 100;
 };
 
 export const getOrderShippingCommissions = (orderLike: any) => {

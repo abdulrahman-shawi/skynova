@@ -171,6 +171,7 @@ export function DataTable<T extends { id: string | number }>({
 
 // مكون قائمة الإجراءات
 function ActionMenu<T>({ actions, item  , actiondir}: { actions: TableAction<T>[], item: T , actiondir?:boolean }) {
+  const actionSelectedRef = React.useRef(false);
   return (
     <div className="">
       {actiondir === true ? (
@@ -180,18 +181,30 @@ function ActionMenu<T>({ actions, item  , actiondir}: { actions: TableAction<T>[
           ))}
         </div>
       ):(
-        <DropdownMenu.Root>
+        <DropdownMenu.Root onOpenChange={(open) => {
+          if (open) actionSelectedRef.current = false;
+        }}>
       <DropdownMenu.Trigger asChild>
         <button className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md transition-all">
           <MoreVertical className="w-4 h-4 text-slate-500" />
         </button>
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
-        <DropdownMenu.Content align="start" className="min-w-[140px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-1 shadow-lg z-50">
+        <DropdownMenu.Content
+          align="start"
+          onCloseAutoFocus={(event) => {
+            // لا نسحب التركيز من نافذة فتحها الإجراء عند إغلاق القائمة.
+            if (actionSelectedRef.current) event.preventDefault();
+          }}
+          className="min-w-[140px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-1 shadow-lg z-50"
+        >
           {actions.map((action, idx) => (
             <DropdownMenu.Item
               key={idx}
-              onClick={() => action.onClick(item)}
+              onSelect={() => {
+                actionSelectedRef.current = true;
+                action.onClick(item);
+              }}
               className={cn(
                 "flex items-center gap-2 px-3 py-2 text-sm cursor-pointer rounded-md outline-none",
                 action.variant === "danger" ? "text-red-500 focus:bg-red-50" : "text-slate-700 dark:text-slate-200 focus:bg-slate-100 dark:focus:bg-slate-800"

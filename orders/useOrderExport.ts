@@ -3,6 +3,7 @@ import * as XLSX from 'xlsx';
 import { jsPDF } from 'jspdf';
 import html2canvas from 'html2canvas';
 import toast from 'react-hot-toast';
+import { getOrderShippingPrice, getOrderTotalShippingExpenses } from '@/orders/orderHelpers';
 
 interface ExportOptions {
   filename?: string;
@@ -14,25 +15,6 @@ const getOrderDisplayDate = (orderLike: any) => orderLike?.manualCreatedAt || or
 const getOrderCurrencySymbol = (orderLike: any) => String(orderLike?.warehouse?.location || "").trim() === "تركيا" ? "₺" : "$";
 
 const getOrderShippingName = (orderLike: any) => String(orderLike?.shipping?.name || "").trim() || "غير محدد";
-
-const getOrderShippingPrice = (orderLike: any) => {
-  return Number((orderLike?.shippingPrice ?? orderLike?.shipping?.price) || 0);
-};
-
-const getOrderShippingCommissions = (orderLike: any) => {
-  const moneyTransferCommission = Number(orderLike?.moneyTransferCommission || 0);
-  const otherCommissions = Number(orderLike?.otherCommissions || 0);
-  return {
-    moneyTransferCommission,
-    otherCommissions,
-  };
-};
-
-const getOrderTotalShippingExpenses = (orderLike: any) => {
-  const shippingPrice = getOrderShippingPrice(orderLike);
-  const { moneyTransferCommission, otherCommissions } = getOrderShippingCommissions(orderLike);
-  return shippingPrice + moneyTransferCommission + otherCommissions;
-};
 
 const getOrderDeliveryMethod = (orderLike: any) => String(orderLike?.deliveryMethod || "").trim() || "غير محدد";
 

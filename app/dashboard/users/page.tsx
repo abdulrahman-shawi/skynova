@@ -1048,7 +1048,6 @@ const UserManagement: React.FunctionComponent = () => {
           wage: data.wage ?? 0,
           permissions: data.permission.id || "", // الربط مع ID الصلاحية
         });
-        console.log("data", data);
         setIsOpen(true);
       }
     },
