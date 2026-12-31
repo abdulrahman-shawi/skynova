@@ -20,6 +20,15 @@ import { getProduct } from '@/server/product';
 import PhoneInput from 'react-phone-number-input';
 import { Controller } from 'react-hook-form';
 import { getLocalMonthRange } from '@/orders/orderHelpers';
+import { getGeneralSettings } from '@/server/general-settings';
+
+type FinancialReportCurrency = "USD" | "TRY" | "SYP";
+
+const FINANCIAL_REPORT_CURRENCIES: Record<FinancialReportCurrency, { label: string; symbol: string }> = {
+  USD: { label: "الدولار الأمريكي", symbol: "$" },
+  TRY: { label: "الليرة التركية", symbol: "₺" },
+  SYP: { label: "الليرة السورية", symbol: "ل.س" },
+};
 
 const userSchema = z.object({
   username: z.string().min(3, "اسم المستخدم مطلوب"),
@@ -148,6 +157,8 @@ const UserManagement: React.FunctionComponent = () => {
   const [isFinancialReportOpen, setIsFinancialReportOpen] = React.useState(false);
   const [financialReportUser, setFinancialReportUser] = React.useState<any>(null);
   const [financialReportMonth, setFinancialReportMonth] = React.useState<string>(getCurrentMonthKey);
+  const [financialReportCurrency, setFinancialReportCurrency] = React.useState<FinancialReportCurrency>("USD");
+  const [financialReportRates, setFinancialReportRates] = React.useState<Record<FinancialReportCurrency, number>>({ USD: 1, TRY: 0, SYP: 0 });
   const [financialReportLoading, setFinancialReportLoading] = React.useState(false);
   const [isFinancialReportPdfExporting, setIsFinancialReportPdfExporting] = React.useState(false);
   const [financialReportNotes, setFinancialReportNotes] = React.useState("");
@@ -686,6 +697,12 @@ const UserManagement: React.FunctionComponent = () => {
     return users.some((row: any) => String(row?.parentId || "") === String(user?.id || ""));
   }, [user, users]);
 
+  const financialReportRate = financialReportRates[financialReportCurrency];
+  const formatFinancialMoney = React.useCallback((value: number | undefined | null): string => {
+    if (!Number.isFinite(financialReportRate) || financialReportRate <= 0) return "—";
+    return `${formatMoney(Number(value || 0) * financialReportRate)} ${FINANCIAL_REPORT_CURRENCIES[financialReportCurrency].symbol}`;
+  }, [financialReportCurrency, financialReportRate]);
+
   const loadFinancialReport = React.useCallback(async (employee: any, monthKey: string) => {
     setFinancialReportLoading(true);
     try {
@@ -695,11 +712,20 @@ const UserManagement: React.FunctionComponent = () => {
         return;
       }
 
-      const [targetRes, adjustmentsRes, monthlyNoteRes] = await Promise.all([
+      const [targetRes, adjustmentsRes, monthlyNoteRes, settingsRes] = await Promise.all([
         GetUserTargetProgress(employeeId, monthKey, getLocalMonthRange(monthKey)),
         getEmployeeSalaryAdjustments(monthKey),
         getEmployeeMonthlyNote(employeeId, monthKey),
+        getGeneralSettings(),
       ]);
+
+      const tryRate = Number(settingsRes.data?.usdToTryRate || 0);
+      const sypRate = Number(settingsRes.data?.usdToSypRate || 0);
+      setFinancialReportRates({
+        USD: 1,
+        TRY: Number.isFinite(tryRate) && tryRate > 0 ? tryRate : 0,
+        SYP: Number.isFinite(sypRate) && sypRate > 0 ? sypRate : 0,
+      });
 
       if (!targetRes?.success) {
         toast.error(targetRes?.error || "فشل في تحميل التقرير المالي");
@@ -761,6 +787,7 @@ const UserManagement: React.FunctionComponent = () => {
     const monthKey = getCurrentMonthKey();
     setFinancialReportUser(employee);
     setFinancialReportMonth(monthKey);
+    setFinancialReportCurrency("USD");
     setIsFinancialReportOpen(true);
     loadFinancialReport(employee, monthKey);
   };
@@ -809,6 +836,11 @@ const UserManagement: React.FunctionComponent = () => {
       return;
     }
 
+    if (financialReportRate <= 0) {
+      toast.error("يرجى ضبط سعر صرف العملة المختارة في الإعدادات العامة");
+      return;
+    }
+
     setIsFinancialReportPdfExporting(true);
 
     try {
@@ -824,7 +856,7 @@ const UserManagement: React.FunctionComponent = () => {
                   <div style="font-weight:700;color:#0f172a;">${row.sourceType === "TRY_CONVERTED" ? "طلبات تركيا" : row.sourceType === "SYP_CONVERTED" ? "طلبات سوريا" : "طلبات USD مباشرة"}</div>
                   <div style="color:#475569;">${row.exchangeRate === null ? "-" : row.label}</div>
                   <div style="color:#475569;">${Number(row.ordersCount || 0).toLocaleString()}</div>
-                  <div style="font-weight:800;color:#2563eb;">${formatMoney(row.netRevenue)} $</div>
+                  <div style="font-weight:800;color:#2563eb;">${formatFinancialMoney(row.netRevenue)}</div>
                 </div>
               `
             )
@@ -840,7 +872,7 @@ const UserManagement: React.FunctionComponent = () => {
                     <div style="font-weight:700;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:235px;">${row.productName}</div>
                     <div style="font-size:10px;color:#64748b;">الكمية ${Number(row.quantity || 0).toLocaleString()} | الطلبات ${Number(row.ordersCount || 0).toLocaleString()}</div>
                   </div>
-                  <div style="font-weight:800;color:#059669;white-space:nowrap;">${formatMoney(row.revenue)} $</div>
+                  <div style="font-weight:800;color:#059669;white-space:nowrap;">${formatFinancialMoney(row.revenue)}</div>
                 </div>
               `
             )
@@ -855,7 +887,7 @@ const UserManagement: React.FunctionComponent = () => {
                   <div style="font-weight:700;color:#0f172a;">${new Date(row.date).toLocaleDateString("ar-EG")}</div>
                   <div style="color:#475569;">${Number(row.quantity || 0).toLocaleString()}</div>
                   <div style="color:#475569;">${Number(row.ordersCount || 0).toLocaleString()}</div>
-                  <div style="font-weight:800;color:#2563eb;">${formatMoney(row.revenue)} $</div>
+                  <div style="font-weight:800;color:#2563eb;">${formatFinancialMoney(row.revenue)}</div>
                 </div>
               `
             )
@@ -870,7 +902,7 @@ const UserManagement: React.FunctionComponent = () => {
                     <div style="font-weight:700;color:#0f172a;">${row.status}</div>
                     <div style="font-size:10px;color:#64748b;">الطلبات ${Number(row.count || 0).toLocaleString()}</div>
                   </div>
-                  <div style="font-weight:800;color:#7c3aed;white-space:nowrap;">${formatMoney(row.amount)} $</div>
+                  <div style="font-weight:800;color:#7c3aed;white-space:nowrap;">${formatFinancialMoney(row.amount)}</div>
                 </div>
               `
         )
@@ -897,32 +929,34 @@ const UserManagement: React.FunctionComponent = () => {
           </div>
           <div style="text-align:left;font-size:11px;color:#475569;line-height:1.6;">
             <div><strong>الشهر:</strong> ${monthLabel}</div>
+            <div><strong>العملة:</strong> ${FINANCIAL_REPORT_CURRENCIES[financialReportCurrency].label}</div>
+            ${financialReportCurrency === "USD" ? "" : `<div><strong>سعر الصرف الحالي:</strong> 1 $ = ${formatMoney(financialReportRate)} ${FINANCIAL_REPORT_CURRENCIES[financialReportCurrency].symbol}</div>`}
             <div><strong>تاريخ التصدير:</strong> ${new Date().toLocaleDateString("ar-EG")}</div>
           </div>
         </div>
 
         <div style="display:grid;grid-template-columns:repeat(6, minmax(0, 1fr));gap:8px;margin-bottom:12px;">
-          <div style="border:1px solid #cbd5e1;border-radius:12px;padding:10px;background:#f8fafc;"><div style="font-size:10px;color:#64748b;">البدل الثابت</div><div style="font-size:16px;font-weight:900;color:#0f172a;margin-top:4px;">${formatMoney(financialReportData.fixedSalary)}</div></div>
-          <div style="border:1px solid #cbd5e1;border-radius:12px;padding:10px;background:#f8fafc;"><div style="font-size:10px;color:#64748b;">عمولة المبيعات</div><div style="font-size:16px;font-weight:900;color:#059669;margin-top:4px;">${formatMoney(financialReportData.totalCommissionAmount)}</div></div>
-          <div style="border:1px solid #cbd5e1;border-radius:12px;padding:10px;background:#f8fafc;"><div style="font-size:10px;color:#64748b;">مكافأة المبيعات</div><div style="font-size:16px;font-weight:900;color:#b45309;margin-top:4px;">${formatMoney(financialReportData.totalSalesRewardAmount)}</div></div>
-          <div style="border:1px solid #cbd5e1;border-radius:12px;padding:10px;background:#f8fafc;"><div style="font-size:10px;color:#64748b;">مكافأة المنتجات</div><div style="font-size:16px;font-weight:900;color:#7c3aed;margin-top:4px;">${formatMoney(financialReportData.totalProductRewardAmount)}</div></div>
-          <div style="border:1px solid #cbd5e1;border-radius:12px;padding:10px;background:#eff6ff;"><div style="font-size:10px;color:#64748b;">المستحق الافتراضي</div><div style="font-size:16px;font-weight:900;color:#1d4ed8;margin-top:4px;">${formatMoney(financialReportData.totalDefaultSalary)}</div></div>
-          <div style="border:1px solid #cbd5e1;border-radius:12px;padding:10px;background:#ecfeff;"><div style="font-size:10px;color:#64748b;">الراتب النهائي</div><div style="font-size:16px;font-weight:900;color:#0f766e;margin-top:4px;">${formatMoney(financialReportData.payableSalary)}</div></div>
+          <div style="border:1px solid #cbd5e1;border-radius:12px;padding:10px;background:#f8fafc;"><div style="font-size:10px;color:#64748b;">البدل الثابت</div><div style="font-size:16px;font-weight:900;color:#0f172a;margin-top:4px;">${formatFinancialMoney(financialReportData.fixedSalary)}</div></div>
+          <div style="border:1px solid #cbd5e1;border-radius:12px;padding:10px;background:#f8fafc;"><div style="font-size:10px;color:#64748b;">عمولة المبيعات</div><div style="font-size:16px;font-weight:900;color:#059669;margin-top:4px;">${formatFinancialMoney(financialReportData.totalCommissionAmount)}</div></div>
+          <div style="border:1px solid #cbd5e1;border-radius:12px;padding:10px;background:#f8fafc;"><div style="font-size:10px;color:#64748b;">مكافأة المبيعات</div><div style="font-size:16px;font-weight:900;color:#b45309;margin-top:4px;">${formatFinancialMoney(financialReportData.totalSalesRewardAmount)}</div></div>
+          <div style="border:1px solid #cbd5e1;border-radius:12px;padding:10px;background:#f8fafc;"><div style="font-size:10px;color:#64748b;">مكافأة المنتجات</div><div style="font-size:16px;font-weight:900;color:#7c3aed;margin-top:4px;">${formatFinancialMoney(financialReportData.totalProductRewardAmount)}</div></div>
+          <div style="border:1px solid #cbd5e1;border-radius:12px;padding:10px;background:#eff6ff;"><div style="font-size:10px;color:#64748b;">المستحق الافتراضي</div><div style="font-size:16px;font-weight:900;color:#1d4ed8;margin-top:4px;">${formatFinancialMoney(financialReportData.totalDefaultSalary)}</div></div>
+          <div style="border:1px solid #cbd5e1;border-radius:12px;padding:10px;background:#ecfeff;"><div style="font-size:10px;color:#64748b;">الراتب النهائي</div><div style="font-size:16px;font-weight:900;color:#0f766e;margin-top:4px;">${formatFinancialMoney(financialReportData.payableSalary)}</div></div>
         </div>
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
           <div style="border:1px solid #cbd5e1;border-radius:12px;padding:10px;background:#ffffff;">
             <div style="font-size:13px;font-weight:900;margin-bottom:6px;">تفاصيل المبيعات</div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;font-size:11px;color:#334155;line-height:1.7;">
-              <div>إجمالي المبيعات: <strong>${formatMoney(financialReportData.totalSalesAmount)}</strong></div>
-              <div>إجمالي الشحن: <strong>${formatMoney(financialReportData.totalShippingAmount)}</strong></div>
-              <div>صافي المبيعات للعمولة: <strong>${formatMoney(financialReportData.netSalesForCommission)}</strong></div>
+              <div>إجمالي المبيعات: <strong>${formatFinancialMoney(financialReportData.totalSalesAmount)}</strong></div>
+              <div>إجمالي الشحن: <strong>${formatFinancialMoney(financialReportData.totalShippingAmount)}</strong></div>
+              <div>صافي المبيعات للعمولة: <strong>${formatFinancialMoney(financialReportData.netSalesForCommission)}</strong></div>
               <div>الطلبات الكلية: <strong>${Number(financialReportData.totalOrdersCount || 0).toLocaleString()}</strong></div>
               <div>الطلبات المرتبطة بالشحن: <strong>${Number(financialReportData.shippedOrdersCount || 0).toLocaleString()}</strong></div>
               ${getStatusBreakdownForReport(financialReportData.statusBreakdown)
                 .map(
                   (row) =>
-                    `<div>${row.status}: <strong>${Number(row.count || 0).toLocaleString()}</strong> — بقيمة ${formatMoney(row.amount)} $</div>`
+                    `<div>${row.status}: <strong>${Number(row.count || 0).toLocaleString()}</strong> — بقيمة ${formatFinancialMoney(row.amount)}</div>`
                 )
                 .join("")}
               <div>نسبة العمولة: <strong>${formatMoney(financialReportData.assignedCommissionPercent)}%</strong></div>
@@ -931,12 +965,12 @@ const UserManagement: React.FunctionComponent = () => {
           <div style="border:1px solid #cbd5e1;border-radius:12px;padding:10px;background:#ffffff;">
             <div style="font-size:13px;font-weight:900;margin-bottom:6px;">تفاصيل الراتب</div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;font-size:11px;color:#334155;line-height:1.7;">
-              <div>البدل الثابت: <strong>${formatMoney(financialReportData.fixedSalary)}</strong></div>
-              <div>عمولة المبيعات: <strong>${formatMoney(financialReportData.totalCommissionAmount)}</strong></div>
-              <div>مكافأة المبيعات: <strong>${formatMoney(financialReportData.totalSalesRewardAmount)}</strong></div>
-              <div>مكافأة المنتجات: <strong>${formatMoney(financialReportData.totalProductRewardAmount)}</strong></div>
-              <div>المستحق الافتراضي: <strong>${formatMoney(financialReportData.totalDefaultSalary)}</strong></div>
-              <div>الراتب المعدل: <strong>${financialReportData.editedSalary === null ? "لا يوجد تعديل" : formatMoney(financialReportData.editedSalary)}</strong></div>
+              <div>البدل الثابت: <strong>${formatFinancialMoney(financialReportData.fixedSalary)}</strong></div>
+              <div>عمولة المبيعات: <strong>${formatFinancialMoney(financialReportData.totalCommissionAmount)}</strong></div>
+              <div>مكافأة المبيعات: <strong>${formatFinancialMoney(financialReportData.totalSalesRewardAmount)}</strong></div>
+              <div>مكافأة المنتجات: <strong>${formatFinancialMoney(financialReportData.totalProductRewardAmount)}</strong></div>
+              <div>المستحق الافتراضي: <strong>${formatFinancialMoney(financialReportData.totalDefaultSalary)}</strong></div>
+              <div>الراتب المعدل: <strong>${financialReportData.editedSalary === null ? "لا يوجد تعديل" : formatFinancialMoney(financialReportData.editedSalary)}</strong></div>
             </div>
           </div>
         </div>
@@ -996,7 +1030,7 @@ const UserManagement: React.FunctionComponent = () => {
     } finally {
       setIsFinancialReportPdfExporting(false);
     }
-  }, [financialReportLoading, financialReportData, financialReportUser, financialReportMonth, financialReportNotes]);
+  }, [financialReportLoading, financialReportData, financialReportUser, financialReportMonth, financialReportNotes, formatFinancialMoney, financialReportCurrency, financialReportRate]);
 
   // هذا الجزء يستخدم عادة داخل مكون الجدول (DataTable)
   const tableActions: any[] = [
@@ -1194,8 +1228,24 @@ const UserManagement: React.FunctionComponent = () => {
       >
         <div className="p-4 space-y-4">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-            <div className="text-sm text-slate-500 dark:text-slate-300">اختر الشهر لعرض التقرير المالي للموظف</div>
+            <div className="text-sm text-slate-500 dark:text-slate-300">اختر الشهر والعملة لعرض التقرير المالي للموظف</div>
             <div className="flex flex-col gap-2 sm:items-end">
+              <div className="flex flex-col gap-1">
+                <label htmlFor="financial-report-currency" className="text-xs font-semibold text-slate-600 dark:text-slate-300">العملة</label>
+                <select
+                  id="financial-report-currency"
+                  value={financialReportCurrency}
+                  onChange={(e) => setFinancialReportCurrency(e.target.value as FinancialReportCurrency)}
+                  disabled={financialReportLoading}
+                  className="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
+                >
+                  {(Object.keys(FINANCIAL_REPORT_CURRENCIES) as FinancialReportCurrency[]).map((currency) => (
+                    <option key={currency} value={currency} disabled={financialReportRates[currency] <= 0}>
+                      {FINANCIAL_REPORT_CURRENCIES[currency].label}{financialReportRates[currency] <= 0 ? " (سعر الصرف غير محدد)" : ""}
+                    </option>
+                  ))}
+                </select>
+              </div>
               <div className="flex flex-col gap-1">
                 <label className="text-xs font-semibold text-slate-600 dark:text-slate-300">الشهر</label>
                 <input
@@ -1208,7 +1258,7 @@ const UserManagement: React.FunctionComponent = () => {
               <Button
                 type="button"
                 onClick={exportFinancialReportPdf}
-                disabled={financialReportLoading || !financialReportData || isFinancialReportPdfExporting}
+                disabled={financialReportLoading || !financialReportData || isFinancialReportPdfExporting || financialReportRate <= 0}
                 className="inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-white"
               >
                 <Download size={16} />
@@ -1216,6 +1266,17 @@ const UserManagement: React.FunctionComponent = () => {
               </Button>
             </div>
           </div>
+
+          {financialReportCurrency !== "USD" && financialReportRate > 0 && (
+            <div className="text-xs text-slate-500 dark:text-slate-300">
+              التحويل حسب سعر الصرف الحالي في الإعدادات العامة: 1 $ = {formatMoney(financialReportRate)} {FINANCIAL_REPORT_CURRENCIES[financialReportCurrency].symbol}
+            </div>
+          )}
+          {!financialReportLoading && (financialReportRates.TRY <= 0 || financialReportRates.SYP <= 0) && (
+            <div className="text-xs text-amber-600 dark:text-amber-400">
+              لتفعيل العملات غير المتاحة، يرجى ضبط أسعار صرفها في الإعدادات العامة.
+            </div>
+          )}
 
           {financialReportLoading ? (
             <div className="rounded-lg border border-slate-200 bg-slate-50 p-6 text-center text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-900">
@@ -1230,16 +1291,16 @@ const UserManagement: React.FunctionComponent = () => {
               <div className="grid gap-3 sm:grid-cols-3">
                 <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
                   <div className="text-xs text-slate-500 dark:text-slate-300">الراتب الثابت</div>
-                  <div className="mt-1 text-lg font-black text-slate-700 dark:text-slate-100">{formatMoney(financialReportData.fixedSalary)}</div>
+                  <div className="mt-1 text-lg font-black text-slate-700 dark:text-slate-100">{formatFinancialMoney(financialReportData.fixedSalary)}</div>
                 </div>
                 <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
                   <div className="text-xs text-slate-500 dark:text-slate-300">عمولة المبيعات</div>
-                  <div className="mt-1 text-lg font-black text-emerald-600">{formatMoney(financialReportData.totalCommissionAmount)}</div>
+                  <div className="mt-1 text-lg font-black text-emerald-600">{formatFinancialMoney(financialReportData.totalCommissionAmount)}</div>
                   <div className="text-[11px] text-slate-500 dark:text-slate-300">النسبة المعتمدة: {formatMoney(financialReportData.assignedCommissionPercent)}%</div>
                 </div>
                 <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
                   <div className="text-xs text-slate-500 dark:text-slate-300">المستحق النهائي</div>
-                  <div className="mt-1 text-lg font-black text-blue-600">{formatMoney(financialReportData.payableSalary)}</div>
+                  <div className="mt-1 text-lg font-black text-blue-600">{formatFinancialMoney(financialReportData.payableSalary)}</div>
                 </div>
               </div>
 
@@ -1247,9 +1308,9 @@ const UserManagement: React.FunctionComponent = () => {
                 <div className="rounded-xl border border-slate-200 bg-white p-4 text-sm dark:border-slate-800 dark:bg-slate-900">
                   <div className="mb-2 font-black text-slate-700 dark:text-slate-100">تفاصيل المبيعات</div>
                   <div className="space-y-1 text-slate-600 dark:text-slate-300">
-                    <div>إجمالي المبيعات: <span className="font-bold">{formatMoney(financialReportData.totalSalesAmount)}</span></div>
-                    <div>إجمالي الشحن: <span className="font-bold">{formatMoney(financialReportData.totalShippingAmount)}</span></div>
-                    <div>صافي المبيعات للعمولة: <span className="font-bold">{formatMoney(financialReportData.netSalesForCommission)}</span></div>
+                    <div>إجمالي المبيعات: <span className="font-bold">{formatFinancialMoney(financialReportData.totalSalesAmount)}</span></div>
+                    <div>إجمالي الشحن: <span className="font-bold">{formatFinancialMoney(financialReportData.totalShippingAmount)}</span></div>
+                    <div>صافي المبيعات للعمولة: <span className="font-bold">{formatFinancialMoney(financialReportData.netSalesForCommission)}</span></div>
                     <div>إجمالي الطلبات: <span className="font-bold">{Number(financialReportData.totalOrdersCount || 0).toLocaleString()}</span></div>
                     <div>الطلبات المرتبطة بالشحن: <span className="font-bold">{Number(financialReportData.shippedOrdersCount || 0).toLocaleString()}</span></div>
                     <div className="pt-1">
@@ -1259,7 +1320,7 @@ const UserManagement: React.FunctionComponent = () => {
                           <div key={row.status} className="flex items-center justify-between gap-2">
                             <span className="text-slate-600 dark:text-slate-300">{row.status}:</span>
                             <span className="font-bold">{Number(row.count || 0).toLocaleString()}</span>
-                            <span className="text-xs text-slate-500 dark:text-slate-300">بقيمة {formatMoney(row.amount)} $</span>
+                            <span className="text-xs text-slate-500 dark:text-slate-300">بقيمة {formatFinancialMoney(row.amount)}</span>
                           </div>
                         ))}
                       </div>
@@ -1270,16 +1331,16 @@ const UserManagement: React.FunctionComponent = () => {
                 <div className="rounded-xl border border-slate-200 bg-white p-4 text-sm dark:border-slate-800 dark:bg-slate-900">
                   <div className="mb-2 font-black text-slate-700 dark:text-slate-100">تفاصيل الراتب</div>
                   <div className="space-y-1 text-slate-600 dark:text-slate-300">
-                    <div>البدل الثابت: <span className="font-bold">{formatMoney(financialReportData.fixedSalary)}</span></div>
-                    <div>عمولة المبيعات: <span className="font-bold text-emerald-600">{formatMoney(financialReportData.totalCommissionAmount)}</span></div>
-                    <div>مكافأة المبيعات: <span className="font-bold text-amber-600">{formatMoney(financialReportData.totalSalesRewardAmount)}</span></div>
-                    <div>مكافأة المنتجات: <span className="font-bold text-violet-600">{formatMoney(financialReportData.totalProductRewardAmount)}</span></div>
-                    <div>المستحق الافتراضي: <span className="font-bold">{formatMoney(financialReportData.totalDefaultSalary)}</span></div>
+                    <div>البدل الثابت: <span className="font-bold">{formatFinancialMoney(financialReportData.fixedSalary)}</span></div>
+                    <div>عمولة المبيعات: <span className="font-bold text-emerald-600">{formatFinancialMoney(financialReportData.totalCommissionAmount)}</span></div>
+                    <div>مكافأة المبيعات: <span className="font-bold text-amber-600">{formatFinancialMoney(financialReportData.totalSalesRewardAmount)}</span></div>
+                    <div>مكافأة المنتجات: <span className="font-bold text-violet-600">{formatFinancialMoney(financialReportData.totalProductRewardAmount)}</span></div>
+                    <div>المستحق الافتراضي: <span className="font-bold">{formatFinancialMoney(financialReportData.totalDefaultSalary)}</span></div>
                     <div>
                       الراتب المعدل:
-                      <span className="font-bold"> {financialReportData.editedSalary === null ? "لا يوجد تعديل" : formatMoney(financialReportData.editedSalary)}</span>
+                      <span className="font-bold"> {financialReportData.editedSalary === null ? "لا يوجد تعديل" : formatFinancialMoney(financialReportData.editedSalary)}</span>
                     </div>
-                    <div>الراتب النهائي المعتمد: <span className="font-bold text-blue-600">{formatMoney(financialReportData.payableSalary)}</span></div>
+                    <div>الراتب النهائي المعتمد: <span className="font-bold text-blue-600">{formatFinancialMoney(financialReportData.payableSalary)}</span></div>
                   </div>
                 </div>
               </div>
@@ -1343,9 +1404,9 @@ const UserManagement: React.FunctionComponent = () => {
                             <td className="px-3 py-2 font-bold text-slate-800 dark:text-slate-100">{row.sourceType === "TRY_CONVERTED" ? "طلبات تركيا" : row.sourceType === "SYP_CONVERTED" ? "طلبات سوريا" : "طلبات USD مباشرة"}</td>
                             <td className="px-3 py-2 text-slate-700 dark:text-slate-200">{row.exchangeRate === null ? "-" : row.label}</td>
                             <td className="px-3 py-2 text-slate-700 dark:text-slate-200">{Number(row.ordersCount || 0).toLocaleString()}</td>
-                            <td className="px-3 py-2 font-bold text-emerald-600">{formatMoney(row.revenue)}</td>
-                            <td className="px-3 py-2 text-slate-700 dark:text-slate-200">{formatMoney(row.shipping)}</td>
-                            <td className="px-3 py-2 font-bold text-blue-600">{formatMoney(row.netRevenue)}</td>
+                            <td className="px-3 py-2 font-bold text-emerald-600">{formatFinancialMoney(row.revenue)}</td>
+                            <td className="px-3 py-2 text-slate-700 dark:text-slate-200">{formatFinancialMoney(row.shipping)}</td>
+                            <td className="px-3 py-2 font-bold text-blue-600">{formatFinancialMoney(row.netRevenue)}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -1368,7 +1429,7 @@ const UserManagement: React.FunctionComponent = () => {
                         <div key={row.productId} className="rounded-lg border border-slate-100 p-3 dark:border-slate-800">
                           <div className="flex items-center justify-between gap-3">
                             <div className="font-bold text-slate-800 dark:text-slate-100">{row.productName}</div>
-                            <div className="text-sm font-black text-emerald-600">{formatMoney(row.revenue)} $</div>
+                            <div className="text-sm font-black text-emerald-600">{formatFinancialMoney(row.revenue)}</div>
                           </div>
                           <div className="mt-1 text-xs text-slate-500 dark:text-slate-300">
                             الكمية: {Number(row.quantity || 0).toLocaleString()} | الطلبات: {Number(row.ordersCount || 0).toLocaleString()}
@@ -1403,7 +1464,7 @@ const UserManagement: React.FunctionComponent = () => {
                               <td className="px-3 py-2 font-medium text-slate-800 dark:text-slate-100">{new Date(row.date).toLocaleDateString("ar-EG")}</td>
                               <td className="px-3 py-2 text-slate-700 dark:text-slate-200">{Number(row.quantity || 0).toLocaleString()}</td>
                               <td className="px-3 py-2 text-slate-700 dark:text-slate-200">{Number(row.ordersCount || 0).toLocaleString()}</td>
-                              <td className="px-3 py-2 font-bold text-blue-600">{formatMoney(row.revenue)}</td>
+                              <td className="px-3 py-2 font-bold text-blue-600">{formatFinancialMoney(row.revenue)}</td>
                             </tr>
                           ))}
                         </tbody>
@@ -1426,7 +1487,7 @@ const UserManagement: React.FunctionComponent = () => {
                       <div key={row.status} className="rounded-lg border border-slate-100 p-3 dark:border-slate-800">
                         <div className="font-bold text-slate-800 dark:text-slate-100">{row.status}</div>
                         <div className="mt-1 text-xs text-slate-500 dark:text-slate-300">الطلبات: {Number(row.count || 0).toLocaleString()}</div>
-                        <div className="text-sm font-black text-violet-600">{formatMoney(row.amount)} $</div>
+                        <div className="text-sm font-black text-violet-600">{formatFinancialMoney(row.amount)}</div>
                       </div>
                     ))}
                   </div>
