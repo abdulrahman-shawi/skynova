@@ -116,7 +116,7 @@ export const useWholesaleOrderFilters = (orders: any[], user?: User, warehouses:
 
   React.useEffect(() => {
     setPage(1);
-  }, [statusFilter]);
+  }, [statusFilter, monthFilterType, customMonth]);
 
   return {
     searchQuery,

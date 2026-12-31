@@ -67,7 +67,7 @@ export const getCurrentMonthKey = () => getMonthKey(new Date());
 
 export const getPreviousMonthKey = () => {
   const date = new Date();
-  date.setMonth(date.getMonth() - 1);
+  date.setMonth(date.getMonth() - 1, 1);
   return getMonthKey(date);
 };
 

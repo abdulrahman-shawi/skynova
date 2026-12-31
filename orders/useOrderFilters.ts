@@ -129,7 +129,7 @@ export const useOrderFilters = (orders: any[], user?: User, warehouses: any[] = 
 
   React.useEffect(() => {
     setPage(1);
-  }, [statusFilter]);
+  }, [statusFilter, monthFilterType, customMonth]);
 
   return {
     // الحالات

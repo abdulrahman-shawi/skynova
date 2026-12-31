@@ -95,7 +95,7 @@ export const getLocalMonthRange = (monthKey: string) => {
 
 export const getPreviousMonthKey = () => {
   const date = new Date();
-  date.setMonth(date.getMonth() - 1);
+  date.setMonth(date.getMonth() - 1, 1);
   return getMonthKey(date);
 };
 
